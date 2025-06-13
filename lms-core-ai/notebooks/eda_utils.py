@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from wordcloud import WordCloud
 from typing import Optional
+import os
 
 # Logging Configuration
 logging.basicConfig(level=logging.INFO)
@@ -71,10 +72,15 @@ class BaseEDA:
         plt.tight_layout()
         plt.show()
 
-# Example usage (commented out):
-# eda = BaseEDA(df, label_column="Profile Category")
-# eda.get_basic_info()
-# eda.plot_class_distribution()
-# eda.plot_missing_values()
-# eda.plot_correlation_matrix()
-# eda.generate_wordcloud()  # Will be skipped if no text column
+
+#le usage (commented out):
+
+# Using relative path from workspace root
+file_path = os.path.join('lms-core-ai', 'dataset', 'raw', 'synthetic_student_dataset.csv')
+df = pd.read_csv(file_path)
+eda = BaseEDA(df, label_column="Profile Category")
+eda.get_basic_info()
+eda.plot_class_distribution()
+eda.plot_missing_values()
+eda.plot_correlation_matrix()
+eda.generate_wordcloud()  # Will be skipped if no text column
