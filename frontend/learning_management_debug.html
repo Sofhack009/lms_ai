@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Management System (Debug Mode)</title>
+    <style>
+        /* ... existing styles ... */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-content {
+            padding: 20px;
+            display: none;
+        }
+
+        .section.active .section-content {
+            display: block;
+        }
+
+        /* Debug-specific styles */
+        .debug-panel {
+            background: #2c3e50;
+            color: #fff;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .debug-panel h2 {
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+
+        .debug-info {
+            background: #34495e;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 5px 0;
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        .debug-log {
+            max-height: 200px;
+            overflow-y: auto;
+            background: #1a1a1a;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .debug-log-entry {
+            margin: 5px 0;
+            padding: 5px;
+            border-bottom: 1px solid #333;
+        }
+
+        .debug-log-entry.info { color: #3498db; }
+        .debug-log-entry.success { color: #2ecc71; }
+        .debug-log-entry.warning { color: #f1c40f; }
+        .debug-log-entry.error { color: #e74c3c; }
+
+        .state-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+
+        .state-active { background-color: #2ecc71; }
+        .state-inactive { background-color: #e74c3c; }
+
+        /* Form styles with debug feedback */
+        .form-group {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .form-group.valid::after {
+            content: '✓';
+            color: #2ecc71;
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .form-group.invalid::after {
+            content: '✗';
+            color: #e74c3c;
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* Existing styles continue... */
+        .checkbox-group {
+            margin: 10px 0;
+        }
+
+        .checkbox-item {
+            margin: 8px 0;
+            padding: 5px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .checkbox-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .checkbox-item.checked {
+            background-color: #e8f4f8;
+        }
+
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .result-block {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            margin-top: 15px;
+            font-family: monospace;
+        }
+
+        .content-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .content-item {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 10px;
+            transition: transform 0.3s;
+        }
+
+        .content-item:hover {
+            transform: translateX(5px);
+        }
+
+        .learning-path {
+            background: #e8f4f8;
+            border-radius: 4px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .path-item {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .path-item:hover {
+            transform: translateX(5px);
+        }
+
+        .arrow {
+            transition: transform 0.3s;
+        }
+
+        .section.active .arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Add new styles for API status */
+        .api-status {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            padding: 10px;
+            border-radius: 4px;
+            background: #2c3e50;
+            color: white;
+            font-size: 12px;
+            z-index: 1000;
+        }
+
+        .api-status.connected { background: #27ae60; }
+        .api-status.disconnected { background: #c0392b; }
+        .api-status.loading { background: #f39c12; }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Add API Status Indicator -->
+    <div class="api-status" id="api-status">
+        <span class="status-icon"></span>
+        <span class="status-text">Connecting to API...</span>
+    </div>
+
+    <div class="container">
+        <h1 style="text-align: center; margin-bottom: 30px; color: #2c3e50;">
+            Learning Management System (Debug Mode)
+        </h1>
+
+        <!-- Debug Panel -->
+        <div class="debug-panel">
+            <h2>Debug Information</h2>
+            <div class="debug-info">
+                <strong>Current State:</strong>
+                <span id="debug-state">Initializing...</span>
+            </div>
+            <div class="debug-info">
+                <strong>Profile Status:</strong>
+                <span id="debug-profile-status">
+                    <span class="state-indicator state-inactive"></span>
+                    No Profile Created
+                </span>
+            </div>
+            <div class="debug-info">
+                <strong>Content Items:</strong>
+                <span id="debug-content-count">0</span>
+            </div>
+            <div class="debug-log" id="debug-log">
+                <div class="debug-log-entry info">System initialized</div>
+            </div>
+        </div>
+
+        <!-- Student Profile Section -->
+        <div class="section" id="profile-section">
+            <div class="section-header" onclick="toggleSection('profile-section')">
+                <h2>Student Profile Creation</h2>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="section-content">
+                <form id="profile-form" onsubmit="handleProfileSubmit(event)">
+                    <div class="form-group">
+                        <label for="student-name">Student Name:</label>
+                        <input type="text" id="student-name" required 
+                               oninput="validateInput(this, 'name')"
+                               onblur="validateInput(this, 'name')">
+                    </div>
+                    <div class="checkbox-group">
+                        <h3>Learning Style Assessment:</h3>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="q1" value="Visual content" 
+                                   onchange="updateCheckboxState(this)">
+                            <label for="q1">Do you enjoy visual content?</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="q2" value="Practice" 
+                                   onchange="updateCheckboxState(this)">
+                            <label for="q2">Do you prefer practice over theory?</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="q3" value="Distraction" 
+                                   onchange="updateCheckboxState(this)">
+                            <label for="q3">Do you get distracted easily?</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="q4" value="Revision" 
+                                   onchange="updateCheckboxState(this)">
+                            <label for="q4">Do you need frequent revision?</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="q5" value="Challenges" 
+                                   onchange="updateCheckboxState(this)">
+                            <label for="q5">Do you like challenges?</label>
+                        </div>
+                    </div>
+                    <button type="submit" id="profile-submit-btn">Generate Profile</button>
+                </form>
+                <div id="profile-result" class="result-block" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Content Creation Section -->
+        <div class="section" id="content-section">
+            <div class="section-header" onclick="toggleSection('content-section')">
+                <h2>Content Creation</h2>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="section-content">
+                <form id="content-form" onsubmit="handleContentSubmit(event)">
+                    <div class="form-group">
+                        <label for="topic-title">Topic Title:</label>
+                        <input type="text" id="topic-title" required 
+                               oninput="validateInput(this, 'title')"
+                               onblur="validateInput(this, 'title')">
+                    </div>
+                    <div class="form-group">
+                        <label for="topic-description">Topic Description:</label>
+                        <textarea id="topic-description" rows="4" required 
+                                  oninput="validateInput(this, 'description')"
+                                  onblur="validateInput(this, 'description')"></textarea>
+                    </div>
+                    <button type="submit" id="content-submit-btn">Add Content</button>
+                </form>
+                <div id="content-list" class="content-list"></div>
+            </div>
+        </div>
+
+        <!-- Learning Path Section -->
+        <div class="section" id="path-section">
+            <div class="section-header" onclick="toggleSection('path-section')">
+                <h2>Learning Path Viewer</h2>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="section-content">
+                <button onclick="generateLearningPath()" id="generate-path-btn">Generate Learning Path</button>
+                <div id="learning-path" class="learning-path" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Debug logging system
+        const debugLog = {
+            log: function(message, type = 'info') {
+                const logEntry = document.createElement('div');
+                logEntry.className = `debug-log-entry ${type}`;
+                logEntry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+                document.getElementById('debug-log').appendChild(logEntry);
+                document.getElementById('debug-log').scrollTop = document.getElementById('debug-log').scrollHeight;
+            },
+            updateState: function(state) {
+                document.getElementById('debug-state').textContent = state;
+                this.log(`State changed to: ${state}`);
+            },
+            updateProfileStatus: function(hasProfile) {
+                const status = document.getElementById('debug-profile-status');
+                const indicator = status.querySelector('.state-indicator');
+                if (hasProfile) {
+                    indicator.className = 'state-indicator state-active';
+                    status.innerHTML = indicator.outerHTML + ' Profile Created';
+                } else {
+                    indicator.className = 'state-indicator state-inactive';
+                    status.innerHTML = indicator.outerHTML + ' No Profile Created';
+                }
+            },
+            updateContentCount: function(count) {
+                document.getElementById('debug-content-count').textContent = count;
+            }
+        };
+
+        // Mock data storage with debug logging
+        let studentProfile = null;
+        let contentList = [];
+
+        // Learning paths for different profile types
+        const learningPaths = {
+            "Basic Learner": [
+                "Watch animated intro videos",
+                "Practice 3 easy examples",
+                "Take a short quiz",
+                "Review key concepts",
+                "Complete basic exercises"
+            ],
+            "Good Learner": [
+                "Watch topic video",
+                "Do practice exercises",
+                "Take short quiz",
+                "Review advanced concepts",
+                "Complete medium difficulty exercises"
+            ],
+            "Intermediate Learner": [
+                "Read topic notes",
+                "Do exercises",
+                "Revise concepts",
+                "Complete advanced problems",
+                "Work on mini-projects"
+            ],
+            "Expert Learner": [
+                "Skip basics",
+                "Work on advanced problem sets",
+                "Build a mini project",
+                "Create a tutorial",
+                "Solve complex challenges"
+            ]
+        };
+
+        // Input validation
+        function validateInput(input, type) {
+            const formGroup = input.closest('.form-group');
+            if (input.value.trim().length > 0) {
+                formGroup.classList.add('valid');
+                formGroup.classList.remove('invalid');
+                debugLog.log(`Validated ${type} input: ${input.value}`, 'success');
+            } else {
+                formGroup.classList.add('invalid');
+                formGroup.classList.remove('valid');
+                debugLog.log(`Invalid ${type} input`, 'warning');
+            }
+        }
+
+        // Checkbox state update
+        function updateCheckboxState(checkbox) {
+            const checkboxItem = checkbox.closest('.checkbox-item');
+            if (checkbox.checked) {
+                checkboxItem.classList.add('checked');
+                debugLog.log(`Selected: ${checkbox.value}`, 'success');
+            } else {
+                checkboxItem.classList.remove('checked');
+                debugLog.log(`Deselected: ${checkbox.value}`, 'info');
+            }
+        }
+
+        // Toggle section visibility
+        function toggleSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.classList.toggle('active');
+            debugLog.log(`Toggled section: ${sectionId}`, 'info');
+        }
+
+        // API Configuration
+        const API_CONFIG = {
+            baseUrl: 'http://localhost:5000', // Backend API URL
+            endpoints: {
+                profile: '/api/profile/analyze',
+                learningPath: '/api/learning-path/generate'
+            }
+        };
+
+        // API Status Management
+        const apiStatus = {
+            element: document.getElementById('api-status'),
+            setStatus: function(status, message) {
+                this.element.className = `api-status ${status}`;
+                this.element.querySelector('.status-text').textContent = message;
+                debugLog.log(`API Status: ${message}`, status === 'connected' ? 'success' : 'warning');
+            },
+            showLoading: function() {
+                this.element.className = 'api-status loading';
+                this.element.innerHTML = `
+                    <span class="loading-spinner"></span>
+                    <span class="status-text">Processing...</span>
+                `;
+            }
+        };
+
+        // Mock API Service
+        const apiService = {
+            async analyzeProfile(profileData) {
+                apiStatus.showLoading();
+                try {
+                    debugLog.log(`Sending profile data to backend: ${JSON.stringify(profileData)}`, 'info');
+                    
+                    const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.profile}`, {
+                        method: 'POST',
+                        headers: { 
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(profileData)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    debugLog.log(`Received profile analysis: ${JSON.stringify(result)}`, 'success');
+                    return result;
+                } catch (error) {
+                    debugLog.log(`API Error: ${error.message}`, 'error');
+                    throw error;
+                }
+            },
+
+            async generateLearningPath(profileType) {
+                apiStatus.showLoading();
+                try {
+                    debugLog.log(`Requesting learning path for profile: ${profileType}`, 'info');
+                    
+                    const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.learningPath}`, {
+                        method: 'POST',
+                        headers: { 
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({ profile_type: profileType })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    debugLog.log(`Received learning path: ${JSON.stringify(result)}`, 'success');
+                    return result.path_data;
+                } catch (error) {
+                    debugLog.log(`API Error: ${error.message}`, 'error');
+                    throw error;
+                }
+            }
+        };
+
+        // Update profile submission handler
+        async function handleProfileSubmit(event) {
+            event.preventDefault();
+            debugLog.updateState('Processing Profile Submission');
+            
+            const name = document.getElementById('student-name').value;
+            const responses = [];
+            const checkboxes = document.querySelectorAll('#profile-form input[type="checkbox"]');
+            
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    responses.push(checkbox.value);
+                }
+            });
+
+            try {
+                const profileData = {
+                    name: name,
+                    responses: responses,
+                    timestamp: new Date().toISOString()
+                };
+
+                debugLog.log(`Submitting profile data to backend API`, 'info');
+                const analysisResult = await apiService.analyzeProfile(profileData);
+                
+                // Store profile with ML analysis
+                studentProfile = {
+                    ...profileData,
+                    profile: analysisResult.profile_type,
+                    ml_analysis: analysisResult.ml_analysis
+                };
+
+                // Update debug panel
+                debugLog.updateProfileStatus(true);
+                debugLog.updateState('Profile Created with ML Analysis');
+                apiStatus.setStatus('connected', 'Profile Analyzed Successfully');
+
+                // Display result
+                const resultDiv = document.getElementById('profile-result');
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = `
+                    <h3>Profile Analysis Results:</h3>
+                    <pre>${JSON.stringify(studentProfile, null, 2)}</pre>
+                    <div class="ml-analysis">
+                        <h4>ML Model Analysis:</h4>
+                        <p>Confidence Score: ${(analysisResult.ml_analysis.confidence_score * 100).toFixed(1)}%</p>
+                        <p>Recommended Approach: ${analysisResult.ml_analysis.recommended_approach.content_delivery}</p>
+                        <p>Learning Style:</p>
+                        <ul>
+                            ${Object.entries(analysisResult.ml_analysis.learning_style)
+                                .map(([key, value]) => `<li>${key}: ${(value * 100).toFixed(1)}%</li>`)
+                                .join('')}
+                        </ul>
+                    </div>
+                `;
+            } catch (error) {
+                debugLog.log(`Profile analysis failed: ${error.message}`, 'error');
+                apiStatus.setStatus('disconnected', 'Profile Analysis Failed');
+                alert('Failed to analyze profile. Please try again.');
+            }
+        }
+
+        // Handle content form submission
+        function handleContentSubmit(event) {
+            event.preventDefault();
+            debugLog.updateState('Processing Content Submission');
+            
+            const title = document.getElementById('topic-title').value;
+            const description = document.getElementById('topic-description').value;
+
+            debugLog.log(`Content submission - Title: ${title}`, 'info');
+
+            // Add to content list
+            contentList.push({
+                title: title,
+                description: description,
+                timestamp: new Date().toISOString()
+            });
+
+            // Update debug panel
+            debugLog.updateContentCount(contentList.length);
+            debugLog.updateState('Content Added');
+
+            // Update display
+            updateContentList();
+            
+            // Reset form
+            event.target.reset();
+            document.querySelectorAll('.form-group').forEach(group => {
+                group.classList.remove('valid', 'invalid');
+            });
+        }
+
+        // Update content list display
+        function updateContentList() {
+            const contentListDiv = document.getElementById('content-list');
+            contentListDiv.innerHTML = contentList.map(content => `
+                <div class="content-item">
+                    <h3>${content.title}</h3>
+                    <p>${content.description}</p>
+                    <small>Added: ${new Date(content.timestamp).toLocaleString()}</small>
+                </div>
+            `).join('');
+        }
+
+        // Update learning path generation
+        async function generateLearningPath() {
+            debugLog.updateState('Generating Learning Path');
+            
+            if (!studentProfile) {
+                debugLog.log('Attempted to generate path without profile', 'error');
+                alert('Please create a student profile first!');
+                return;
+            }
+
+            try {
+                const pathData = await apiService.generateLearningPath(studentProfile.profile);
+                
+                const pathDiv = document.getElementById('learning-path');
+                pathDiv.style.display = 'block';
+                pathDiv.innerHTML = `
+                    <h3>Learning Path for ${studentProfile.name} (${studentProfile.profile})</h3>
+                    <div class="path-details">
+                        <p><strong>Path Type:</strong> ${pathData.path_type}</p>
+                        <p><strong>Content Type:</strong> ${pathData.recommendations.content_type}</p>
+                        <p><strong>Pace:</strong> ${pathData.recommendations.pace}</p>
+                        <p><strong>Difficulty:</strong> ${pathData.recommendations.difficulty}</p>
+                        <p><strong>Revision Frequency:</strong> ${pathData.recommendations.revision_frequency}</p>
+                    </div>
+                    <div class="path-steps">
+                        ${pathData.steps.map((step, index) => `
+                            <div class="path-item">
+                                <strong>Step ${index + 1}:</strong> ${step}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+
+                debugLog.updateState('Learning Path Generated');
+                apiStatus.setStatus('connected', 'Learning Path Generated');
+            } catch (error) {
+                debugLog.log(`Learning path generation failed: ${error.message}`, 'error');
+                apiStatus.setStatus('disconnected', 'Path Generation Failed');
+                alert('Failed to generate learning path. Please try again.');
+            }
+        }
+
+        // Initialize debug panel
+        debugLog.updateState('System Ready');
+        debugLog.updateProfileStatus(false);
+        debugLog.updateContentCount(0);
+
+        // Initialize API status
+        apiStatus.setStatus('connected', 'Connected to API');
+    </script>
+</body>
+</html> 

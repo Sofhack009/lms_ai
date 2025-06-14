@@ -1,0 +1,70 @@
+{
+    "model_responses": {
+        "profile_analysis": {
+            "Basic Learner": {
+                "confidence_score": 0.85,
+                "learning_style": {
+                    "visual_preference": 0.7,
+                    "practical_learning": 0.6,
+                    "attention_span": 0.4,
+                    "revision_need": 0.8,
+                    "challenge_preference": 0.3
+                },
+                "recommended_approach": {
+                    "content_delivery": "visual-first",
+                    "pace": "gradual",
+                    "assessment_frequency": "high",
+                    "support_level": "extensive"
+                }
+            },
+            "Good Learner": {
+                "confidence_score": 0.82,
+                "learning_style": {
+                    "visual_preference": 0.5,
+                    "practical_learning": 0.7,
+                    "attention_span": 0.6,
+                    "revision_need": 0.5,
+                    "challenge_preference": 0.6
+                },
+                "recommended_approach": {
+                    "content_delivery": "balanced",
+                    "pace": "moderate",
+                    "assessment_frequency": "medium",
+                    "support_level": "moderate"
+                }
+            },
+            "Intermediate Learner": {
+                "confidence_score": 0.88,
+                "learning_style": {
+                    "visual_preference": 0.4,
+                    "practical_learning": 0.8,
+                    "attention_span": 0.7,
+                    "revision_need": 0.4,
+                    "challenge_preference": 0.7
+                },
+                "recommended_approach": {
+                    "content_delivery": "text-first",
+                    "pace": "accelerated",
+                    "assessment_frequency": "medium",
+                    "support_level": "minimal"
+                }
+            },
+            "Expert Learner": {
+                "confidence_score": 0.90,
+                "learning_style": {
+                    "visual_preference": 0.3,
+                    "practical_learning": 0.9,
+                    "attention_span": 0.9,
+                    "revision_need": 0.2,
+                    "challenge_preference": 0.9
+                },
+                "recommended_approach": {
+                    "content_delivery": "project-based",
+                    "pace": "fast",
+                    "assessment_frequency": "low",
+                    "support_level": "minimal"
+                }
+            }
+        }
+    }
+} 

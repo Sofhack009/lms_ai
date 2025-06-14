@@ -41,7 +41,7 @@ class Settings(BaseSettings):
     LOG_FILE: Path = Path("logs/lms.log")
     
     # CORS
-    BACKEND_CORS_ORIGINS: List[str] = ["http://localhost:3000", "http://localhost:8000"]
+    BACKEND_CORS_ORIGINS: List[str] = ["*"]  # Allow all origins during development
     
     # Cache
     REDIS_URL: Optional[str] = None

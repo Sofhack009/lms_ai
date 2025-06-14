@@ -8,8 +8,11 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 import logging
-from typing import Dict, Any
+from typing import Dict, Any, List
 import uvicorn
+from pydantic import BaseModel
+import json
+from datetime import datetime
 
 # Add the project root to Python path
 project_root = str(Path(__file__).parent.parent)
@@ -22,15 +25,14 @@ from backend.core.config import settings
 
 # Configure logging
 logging.basicConfig(
-    level=settings.LOG_LEVEL,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    level=logging.DEBUG,
+    format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler(settings.LOG_FILE),
-        logging.StreamHandler()
+        logging.StreamHandler(),
+        logging.FileHandler('backend_debug.log')
     ]
 )
-
-logger = logging.getLogger(__name__)
+logger = logging.getLogger('LMSBackend')
 
 # Initialize FastAPI app
 app = FastAPI(
@@ -44,7 +46,7 @@ app = FastAPI(
 # Configure CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.BACKEND_CORS_ORIGINS,
+    allow_origins=["*"],  # In production, replace with specific origins
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -69,24 +71,108 @@ app.include_router(
     tags=["training"]
 )
 
-@app.get("/")
-async def root() -> Dict[str, Any]:
-    """
-    Root endpoint returning API information.
-    """
-    return {
-        "app_name": settings.APP_NAME,
-        "version": "1.0.0",
-        "status": "operational",
-        "docs_url": "/docs"
-    }
+# Load mock ML model responses
+def load_ml_responses():
+    try:
+        dataset_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'dataset', 'ml_model_responses.json')
+        logger.debug(f"Loading ML responses from: {dataset_path}")
+        with open(dataset_path, 'r') as f:
+            return json.load(f)
+    except Exception as e:
+        logger.error(f"Error loading ML responses: {str(e)}")
+        raise HTTPException(status_code=500, detail="Error loading ML model data")
 
-@app.get("/health")
-async def health_check() -> Dict[str, str]:
-    """
-    Health check endpoint.
-    """
-    return {"status": "healthy"}
+# Load learning paths
+def load_learning_paths():
+    try:
+        dataset_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'dataset', 'learning_paths.json')
+        logger.debug(f"Loading learning paths from: {dataset_path}")
+        with open(dataset_path, 'r') as f:
+            return json.load(f)
+    except Exception as e:
+        logger.error(f"Error loading learning paths: {str(e)}")
+        raise HTTPException(status_code=500, detail="Error loading learning paths")
+
+# Load the data
+ml_responses = load_ml_responses()
+learning_paths = load_learning_paths()
+
+class ProfileRequest(BaseModel):
+    name: str
+    responses: List[str]
+    timestamp: str
+
+class LearningPathRequest(BaseModel):
+    profile_type: str
+
+@app.get("/")
+async def root():
+    logger.debug("Root endpoint accessed")
+    return {"message": "LMS Backend API is running"}
+
+@app.post("/api/profile/analyze")
+async def analyze_profile(profile: ProfileRequest):
+    logger.debug(f"Profile analysis request received: {profile.dict()}")
+    
+    try:
+        # Determine profile type based on number of responses
+        response_count = len(profile.responses)
+        profile_type = determine_profile_type(response_count)
+        logger.debug(f"Determined profile type: {profile_type}")
+
+        # Get ML model response for this profile type
+        ml_analysis = ml_responses['model_responses']['profile_analysis'][profile_type]
+        logger.debug(f"ML analysis retrieved: {ml_analysis}")
+
+        # Prepare response
+        response = {
+            "profile_type": profile_type,
+            "ml_analysis": ml_analysis,
+            "timestamp": datetime.now().isoformat()
+        }
+        
+        logger.info(f"Profile analysis completed for {profile.name}")
+        return response
+
+    except Exception as e:
+        logger.error(f"Error in profile analysis: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.post("/api/learning-path/generate")
+async def generate_learning_path(request: LearningPathRequest):
+    logger.debug(f"Learning path request received for profile: {request.profile_type}")
+    
+    try:
+        # Get learning path for the profile type
+        path_data = learning_paths['learning_paths'][request.profile_type]
+        logger.debug(f"Learning path retrieved: {path_data}")
+
+        # Prepare response
+        response = {
+            "path_data": path_data,
+            "generated_at": datetime.now().isoformat()
+        }
+        
+        logger.info(f"Learning path generated for {request.profile_type}")
+        return response
+
+    except KeyError:
+        logger.error(f"Invalid profile type: {request.profile_type}")
+        raise HTTPException(status_code=400, detail="Invalid profile type")
+    except Exception as e:
+        logger.error(f"Error generating learning path: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+def determine_profile_type(response_count: int) -> str:
+    """Determine profile type based on number of responses"""
+    if response_count <= 1:
+        return "Basic Learner"
+    elif response_count <= 3:
+        return "Good Learner"
+    elif response_count == 4:
+        return "Intermediate Learner"
+    else:
+        return "Expert Learner"
 
 @app.exception_handler(HTTPException)
 async def http_exception_handler(request, exc: HTTPException) -> JSONResponse:
@@ -113,9 +199,10 @@ async def general_exception_handler(request, exc: Exception) -> JSONResponse:
 if __name__ == "__main__":
     # Ensure we're in the correct directory
     os.chdir(Path(__file__).parent)
+    logger.info("Starting LMS Backend API")
     uvicorn.run(
         "main:app",
         host="0.0.0.0",
-        port=8000,
+        port=5000,
         reload=settings.DEBUG
     ) 
