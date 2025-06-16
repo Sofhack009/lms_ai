@@ -1,11 +1,14 @@
+# backend/app/routers/profiling.py
+
 from fastapi import APIRouter
-from backend.app.schemas import ResultResponse
+from app.models.schema import StructuredInput, ResultResponse 
 
 router = APIRouter()
 
 @router.post("/submit-answers")
-def submit_answers(answers: dict):
-    return {"message": "Answers submitted successfully"}
+def submit_answers(answers: StructuredInput):
+    # For now, just echo back the validated input
+    return {"message": "Answers submitted successfully", "data": answers.dict()}
 
 @router.get("/get-result", response_model=ResultResponse)
 def get_result():
