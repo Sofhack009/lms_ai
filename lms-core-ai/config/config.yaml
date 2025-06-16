@@ -1,0 +1,10 @@
+model_type: "neural_net"
+input_dim: 128
+hidden_units: [64, 32]
+dropout: 0.3
+epochs: 20
+batch_size: 32
+learning_rate: 0.001
+data:
+  train_path: "dataset/processed/x_train_sentiment.csv"
+  label_path: "dataset/processed/y_train_sentiment.csv"
