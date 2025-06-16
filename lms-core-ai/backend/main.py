@@ -13,6 +13,8 @@ import uvicorn
 from pydantic import BaseModel
 import json
 from datetime import datetime
+from ss.lms.core.eda.base_eda import BaseEDA
+import pandas as pd
 
 # Add the project root to Python path
 project_root = str(Path(__file__).parent.parent)
@@ -196,6 +198,20 @@ async def general_exception_handler(request, exc: Exception) -> JSONResponse:
         content={"detail": "Internal server error"}
     )
 
+def main():
+    # Example DataFrame
+    df = pd.DataFrame({
+        "A": [1, 2, None, 4],
+        "B": [None, 2, 3, 4],
+        "Profile Category": ["X", "Y", "X", "Z"]
+    })
+
+    eda = BaseEDA(df, label_column="Profile Category")
+    eda.get_basic_info()
+    eda.plot_class_distribution()
+    eda.plot_missing_values()
+    eda.plot_correlation_matrix()
+
 if __name__ == "__main__":
     # Ensure we're in the correct directory
     os.chdir(Path(__file__).parent)
@@ -205,4 +221,5 @@ if __name__ == "__main__":
         host="0.0.0.0",
         port=5000,
         reload=settings.DEBUG
-    ) 
+    )
+    main() 

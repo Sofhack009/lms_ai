@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Exploratory Data Analysis (EDA) Module
 by : @anushka
@@ -70,17 +69,4 @@ class BaseEDA:
         sns.heatmap(corr, annot=True, cmap='coolwarm', fmt=".2f")
         plt.title("Feature Correlation Matrix")
         plt.tight_layout()
-        plt.show()
-
-
-#le usage (commented out):
-
-# Using relative path from workspace root
-file_path = os.path.join('lms-core-ai', 'dataset', 'raw', 'synthetic_student_dataset.csv')
-df = pd.read_csv(file_path)
-eda = BaseEDA(df, label_column="Profile Category")
-eda.get_basic_info()
-eda.plot_class_distribution()
-eda.plot_missing_values()
-eda.plot_correlation_matrix()
-eda.generate_wordcloud()  # Will be skipped if no text column
+        plt.show() 
