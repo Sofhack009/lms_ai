@@ -2,88 +2,6 @@
 
 An intelligent Learning Management System leveraging Neural Networks and Large Language Models for student profiling, content recommendation, and personalized feedback.
 
-## Project Structure
-
-```
-lms-core-ai/
-├── backend/                    # FastAPI backend service
-│   ├── api/                   # API endpoints and routers
-│   │   ├── routes/           # Route handlers
-│   │   │   ├── student.py    # Student profiling endpoints
-│   │   │   ├── content.py    # Content recommendation endpoints
-│   │   │   └── training.py   # Model training endpoints
-│   │   └── dependencies.py   # Shared API dependencies
-│   ├── core/                 # Core backend functionality
-│   │   ├── config.py        # Application configuration
-│   │   └── security.py      # Authentication and security
-│   └── main.py              # FastAPI application entry point
-│
-├── ml_pipeline/              # Machine Learning Pipeline
-│   ├── models/              # ML model implementations
-│   │   ├── base.py         # Base model interface
-│   │   ├── neural/         # Neural network models
-│   │   │   ├── profiler.py # StudentProfilerNN implementation
-│   │   │   └── trainer.py  # Model training utilities
-│   │   └── llm/            # LLM-based models
-│   │       ├── chat.py     # Chat analysis models
-│   │       └── summarizer.py # Content summarization
-│   ├── preprocessing/       # Data preprocessing
-│   │   ├── base.py        # Base preprocessor interface
-│   │   ├── text.py        # Text preprocessing
-│   │   └── numerical.py   # Numerical feature processing
-│   └── evaluation/         # Model evaluation
-│       ├── metrics.py     # Custom evaluation metrics
-│       └── visualizer.py  # Result visualization
-│
-├── services/                # Business logic and services
-│   ├── student/            # Student-related services
-│   │   ├── profiling.py   # Student profiling service
-│   │   └── feedback.py    # Feedback generation
-│   ├── content/           # Content-related services
-│   │   ├── recommender.py # Content recommendation
-│   │   └── analyzer.py    # Content analysis
-│   └── llm/              # LLM service integrations
-│       ├── openai.py     # OpenAI integration
-│       └── huggingface.py # HuggingFace integration
-│
-├── utils/                  # Utility modules
-│   ├── logging.py         # Custom logging configuration
-│   ├── config.py          # Configuration management
-│   └── data_utils.py      # Data processing utilities
-│
-├── tests/                 # Test suite
-│   ├── unit/             # Unit tests
-│   │   ├── models/       # Model tests
-│   │   ├── services/     # Service tests
-│   │   └── api/         # API endpoint tests
-│   └── integration/      # Integration tests
-│
-├── notebooks/             # Jupyter notebooks
-│   ├── eda/              # Exploratory data analysis
-│   ├── experiments/      # Model experiments
-│   └── tutorials/        # Usage tutorials
-│
-├── dataset/              # Data storage
-│   ├── raw/             # Raw datasets
-│   ├── processed/       # Processed datasets
-│   └── models/          # Saved model artifacts
-│
-├── docs/                 # Documentation
-│   ├── api/             # API documentation
-│   ├── models/          # Model documentation
-│   └── setup/           # Setup guides
-│
-├── requirements/         # Dependency management
-│   ├── base.txt         # Base requirements
-│   ├── dev.txt          # Development requirements
-│   └── prod.txt         # Production requirements
-│
-├── .env.example         # Example environment variables
-├── docker-compose.yml   # Docker compose configuration
-├── setup.py            # Package setup script
-└── README.md           # Project documentation
-```
-
 ## Setup Instructions
 
 1. Clone the repository:
@@ -92,8 +10,9 @@ git clone https://github.com/your-org/shiksha-sutram-lms-ai-core.git
 cd shiksha-sutram-lms-ai-core
 ```
 
-2. Create and activate a virtual environment:
+2. Create and activate a virtual environment: [Optional]
 ```bash
+cd lms-core-ai
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 ```
@@ -115,6 +34,31 @@ cd backend
 uvicorn main:app --reload
 ```
 
+## Train the Model
+
+### ⚙️ Set Config (Optional)
+
+Edit the file: `config/config.yaml` to update the following:
+
+- `train_path`, `label_path`
+- `input_dim`, `hidden_units`, etc.
+
+## Run Training
+
+```bash
+PYTHONPATH=. python3 scripts/main.py
+```
+
+## Run FastAPI Inference Server
+```bash
+uvicorn fastapi_app.app:app --reload
+```
+
+## Test the Code [Optional]
+```bash
+pytest tests/
+```
+
 ## Key Features
 
 - **Student Profiling**: Neural network and LLM-based student profiling
@@ -133,6 +77,3 @@ uvicorn main:app --reload
 4. **Version Control**: Use feature branches and PRs
 5. **Environment**: Use virtual environments for development
 
-## License
-
-[Your License Here]
