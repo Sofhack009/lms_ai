@@ -6,11 +6,7 @@
 # by: @anushka
 This notebook uses `eda_utils.py` to perform EDA on the cleaned student dataset.
 """
-
-#upload dataset
-
 import pandas as pd
-
 # Load the Excel file
 df = pd.read_excel('Stundent_Response_Sheet.xlsx')
 
@@ -126,7 +122,6 @@ print("\nTotal rows:", len(result))
 
 # Save to Excel in the current Colab environment
 result.to_excel("Processed_Student_Scores.xlsx", index=False)
-
 from sklearn.model_selection import train_test_split
 
 # Split into 75% train and 25% test
