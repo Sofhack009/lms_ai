@@ -13,3 +13,4 @@
 *.map
 *.mjs
 /lms-core-ai/frontend/node_modules
+/lms-core-ai/dataset/processed
