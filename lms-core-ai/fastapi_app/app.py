@@ -14,10 +14,10 @@ def root():
     return {"message": "Model Inference API is running"}
 
 
-@app.post("/predict")
+@app.get("/predict")
 def predict(request: PredictRequest):
     x = np.array(request.features).reshape(1, -1)
     preds = model.predict(x)
     class_idx = np.argmax(preds, axis=1)[0]
     labels = ['A', 'B', 'C', 'D']
-    return {"prediction": labels[class_idx]}
+    return {"prediction": labels[class_idx] , }

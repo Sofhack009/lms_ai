@@ -13,7 +13,7 @@ def main():
     logger.info("Loading data...")
     dataset, num_classes = DataLoader(config).load_data()
     # infer input_dim from dataset element spec
-    for X_batch, _ in dataset.take(1):
+    for X_batch, _ in dataset.take(1): # type: ignore
         input_dim = X_batch.shape[1]
 
     logger.info("Building model...")
@@ -24,7 +24,7 @@ def main():
 
     logger.info("Evaluating model...")
     eval_results = Evaluator(model, dataset).evaluate()
-    logger.info(f"Evaluation Accuracy: {eval_results['accuracy']}")
+    logger.info(f"\n\nEvaluation Accuracy: {eval_results['accuracy']}")
 
 if __name__ == "__main__":
     main()

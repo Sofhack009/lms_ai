@@ -21,7 +21,14 @@ def dataset():
 
 def test_train_runs(dataset, tmp_path):
     model = DummyModel()
-    config = {'epochs': 1, 'checkpoint_path': str(tmp_path / 'ckpt.h5'), 'use_early_stopping': False, 'tensorboard_log_dir': '/tmp/logs'}
+    model.compile(optimizer='adam', loss='sparse_categorical_crossentropy', metrics=['accuracy'])  # ✅ Add this line
+
+    config = {
+        'epochs': 1,
+        'checkpoint_path': str(tmp_path / 'ckpt.h5'),
+        'use_early_stopping': False,
+        'tensorboard_log_dir': '/tmp/logs'
+    }
+
     trainer = Trainer(model, dataset, config)
-    # Should complete without error
-    trainer.train()
+    trainer.train()  # ✅ Should now run without error

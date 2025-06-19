@@ -5,7 +5,7 @@ epochs: 20
 batch_size: 32
 learning_rate: 0.001
 data:
-  train_path: "dataset/raw/synthetic_student_dataset(update).csv"
+  train_path: dataset/processed/synthetic_student_dataset.csv
   label_column: "Profile Category"
 use_early_stopping: true
 checkpoint_path: "model_checkpoint.h5"
