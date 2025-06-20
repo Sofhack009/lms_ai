@@ -1,4 +1,4 @@
-from tensorflow.keras import Sequential
+from tensorflow.keras import Sequential, Input
 from tensorflow.keras.layers import Dense, Dropout
 from tensorflow.keras.optimizers import Adam
 
@@ -14,7 +14,11 @@ class ModelFactory:
         learning_rate = self.config.get('learning_rate', 0.001)
 
         model = Sequential()
-        model.add(Dense(hidden_units[0], activation='relu', input_shape=(self.input_dim,)))
+        # model.add(Dense(hidden_units[0], activation='relu', input_shape=(self.input_dim,)))
+        model.add(Input(shape=(self.input_dim,)))
+        model.add(Dense(hidden_units[0], activation='relu'))
+
+
         for units in hidden_units[1:]:
             model.add(Dense(units, activation='relu'))
             if dropout_rate > 0:

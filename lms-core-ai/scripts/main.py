@@ -12,8 +12,9 @@ def main():
 
     logger.info("Loading data...")
     dataset, num_classes = DataLoader(config).load_data()
+
     # infer input_dim from dataset element spec
-    for X_batch, _ in dataset.take(1): # type: ignore
+    for X_batch, _ in dataset.take(1):  # type: ignore
         input_dim = X_batch.shape[1]
 
     logger.info("Building model...")
