@@ -1,79 +1,99 @@
-# Shiksha Sutram - AI-Powered Learning Management System
+![Build Status](https://img.shields.io/github/actions/workflow/status/your-org/shiksha-sutram-lms-ai-core/ci.yml?branch=main)
+![Coverage](https://img.shields.io/codecov/c/gh/your-org/shiksha-sutram-lms-ai-core)
+![License](https://img.shields.io/github/license/your-org/shiksha-sutram-lms-ai-core)
 
-An intelligent Learning Management System leveraging Neural Networks and Large Language Models for student profiling, content recommendation, and personalized feedback.
+# Shiksha Sutram: AI-Powered LMS Core
 
-## Setup Instructions
+> An intelligent Learning Management System leveraging Neural Networks and LLMs for student profiling, content recommendation, and personalized feedback.
 
-1. Clone the repository:
+## 🚀 Quick Start
+
 ```bash
+# Clone and enter the repo
 git clone https://github.com/your-org/shiksha-sutram-lms-ai-core.git
 cd shiksha-sutram-lms-ai-core
-```
 
-2. Create and activate a virtual environment: [Optional]
-```bash
-cd lms-core-ai
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-```
+# (Optional) Create virtual environment
+python3 -m venv venv && source venv/bin/activate
 
-3. Install dependencies:
-```bash
+# Install dependencies
 pip install -r requirements/dev.txt
-```
 
-4. Set up environment variables:
-```bash
-cp .env.example .env
-# Edit .env with your configuration
-```
+# Copy and configure environment variables
+cp .env.example .env  # edit .env as needed
 
-5. Run the development server:
-```bash
-cd backend
-uvicorn main:app --reload
-```
+# Setup the project using setup.py
+python setup.py develop
 
-## Train the Model
+# Start backend server
+cd backend && uvicorn main:app --reload
 
-### ⚙️ Set Config (Optional)
-
-Edit the file: `config/config.yaml` to update the following:
-
-- `train_path`, `label_path`
-- `input_dim`, `hidden_units`, etc.
-
-## Run Training
-
-```bash
-PYTHONPATH=. python3 scripts/main.py
-```
-
-## Run FastAPI Inference Server
-```bash
+# Start inference API
 uvicorn fastapi_app.app:app --reload
 ```
 
-## Test the Code [Optional]
-```bash
-pytest tests/
+## 📝 Prerequisites
+
+* Python 3.9+
+* Docker & Docker Compose (optional)
+* Git
+
+## ⚙️ Configuration
+
+1. Edit `config/config.yaml` to set paths (`train_path`, `label_path`), model hyperparameters, and checkpoint settings.
+2. Update `.env` for database URLs, API keys, and other secrets.
+
+## 📂 Project Structure
+
+```
+├── backend/                  # Core FastAPI backend
+├── fastapi_app/             # Inference service
+├── ml_pipeline/             # Training & evaluation scripts
+├── config/                  # YAML configuration
+├── dataset/                 # Raw and processed data
+├── docs/                    # Architecture & model docs
+├── notebooks/               # Exploratory analysis
+├── services/                # LLM & recommendation modules
+├── ss/                      # Core LMS AI library
+├── tests/                   # Pytest suite
+├── model_checkpoint.h5      # Trained model artifact
+├── docker-compose.yml       # Orchestration for services
+├── setup.py                 # Project installation script
+└── README.md                # This document
 ```
 
-## Key Features
+## 🎯 Key Features
 
-- **Student Profiling**: Neural network and LLM-based student profiling
-- **Content Recommendation**: AI-powered content recommendation system
-- **Feedback Generation**: Automated feedback using LLMs
-- **RESTful API**: FastAPI-based backend with comprehensive endpoints
-- **Modular Architecture**: Easily extensible and maintainable codebase
-- **Testing**: Comprehensive test suite with pytest
-- **Documentation**: Detailed API and model documentation
+* **Student Profiling**: Neural Network + LLM-based profiling engine
+* **Content Recommendation**: AI-driven learning path suggestions
+* **Feedback Generation**: Automated feedback via LLMs
+* **Inference API**: FastAPI endpoints for real-time predictions
+* **Modular Design**: Clear separation of concerns (API, core lib, pipelines)
+* **Testing & CI**: Pytest suite + GitHub Actions integration
 
-## Development Guidelines
+## 📈 Roadmap
 
-1. **Code Style**: Follow PEP 8 guidelines
-2. **Testing**: Write tests for all new features
-3. **Documentation**: Update docs for API changes
-4. **Version Control**: Use feature branches and PRs
-5. **Environment**: Use virtual environments for development
+* [ ] TF Serving integration for scalable inference
+* [ ] Batch-processing queue for high-throughput predictions
+* [ ] UI dashboard for monitoring student progress
+* [ ] Enhanced metrics & Prometheus exporters
 
+## 🧪 Testing
+
+Run the full test suite with coverage reporting:
+
+```bash
+pytest --cov=ss
+```
+
+## 🤝 Contributing
+
+1. Fork the repo and create a branch (`feature/XYZ`)
+2. Commit your changes and push to your working branch.
+3. Open a Pull Request against `feature/development` and request a review
+
+Please follow our [Code of Conduct](docs/code_of_conduct.md) and review the [Contributing Guidelines](docs/contributing.md).
+
+## 📞 Contact & License
+
+For questions or support, reach out to team memeber on slack, jira.

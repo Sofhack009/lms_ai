@@ -11,6 +11,6 @@ class Evaluator:
         X = np.vstack(X_list)
         y_true = np.argmax(np.vstack(y_list), axis=1)
         y_pred = np.argmax(self.model.predict(X), axis=1)
-        report = classification_report(y_true, y_pred, output_dict=True)
+        report = classification_report(y_true, y_pred, output_dict=True) or {}
         acc = accuracy_score(y_true, y_pred)
         return {'accuracy': acc, 'report': report}
