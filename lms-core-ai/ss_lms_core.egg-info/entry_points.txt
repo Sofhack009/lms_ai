@@ -1,3 +1,0 @@
-[console_scripts]
-student-eda = notebooks.student_profile_eda:main
-train-ml = scripts.main:main
