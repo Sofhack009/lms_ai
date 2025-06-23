@@ -14,3 +14,7 @@ checkpoint_path: "model_checkpoint.h5"
 tensorboard_log_dir: "logs"
 shuffle: true
 random_seed: 42
+validation_split: 0.2
+normalize: true
+eval:
+  metrics: ["accuracy"]

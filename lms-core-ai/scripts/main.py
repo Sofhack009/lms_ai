@@ -6,6 +6,7 @@ from ss.lms.core.model.dataloader import DataLoader
 from ss.lms.core.model.model_factory import ModelFactory
 from ss.lms.core.model.trainer import Trainer
 from ss.lms.core.model.evaluator import Evaluator
+from tensorflow.keras.models import load_model
 
 def train(args):
     logger = get_logger("train")
@@ -13,17 +14,18 @@ def train(args):
     config = ConfigLoader.load_config(args.config)
 
     logger.info("Loading data...")
-    dataset, num_classes = DataLoader(config).load_data()
+    dataloader = DataLoader(config)
+    train_ds, val_ds, num_classes = dataloader.load_data()
 
-    # infer input_dim from dataset element spec
-    for X_batch, _ in dataset.take(1):  # type: ignore
+    # Infer input dimension from training data
+    for X_batch, _ in train_ds.take(1):
         input_dim = X_batch.shape[1]
 
     logger.info("Building model...")
     model = ModelFactory(config, input_dim, num_classes).build_model()
 
     logger.info("Starting training for %d epochs...", config.get("epochs"))
-    Trainer(model, dataset, config).train()
+    Trainer(model, train_ds, val_ds, config).train()
     logger.info("Training complete. Model saved to %s", config.get("checkpoint_path"))
 
 
@@ -32,44 +34,35 @@ def evaluate(args):
     logger.info("Loading configuration from %s", args.config)
     config = ConfigLoader.load_config(args.config)
 
-    # Load model
-    from tensorflow.keras.models import load_model
+    logger.info("Loading model...")
     model = load_model(config.get("checkpoint_path"))
 
-    logger.info("Loading data for evaluation...")
-    dataset, num_classes = DataLoader(config).load_data()
+    logger.info("Loading evaluation data...")
+    dataloader = DataLoader(config)
+    _, val_ds, _ = dataloader.load_data()
 
     logger.info("Evaluating model...")
-    results = Evaluator(model, dataset).evaluate()
+    evaluator = Evaluator(model, val_ds, dataloader.get_label_encoder())
+    results = evaluator.evaluate()
 
     # Extract accuracy
-    if isinstance(results, dict) and "accuracy" in results:
-        accuracy = results["accuracy"]
-    else:
-        accuracy = results if isinstance(results, (float, int)) else None
-
+    accuracy = results.get("accuracy")
     if accuracy is not None:
         logger.info("Accuracy: %.4f", accuracy)
     else:
-        logger.warning("No accuracy value returned from Evaluator")
+        logger.warning("No accuracy value returned.")
 
-    # If there's a detailed report, log it
-    report = results.get("report") if isinstance(results, dict) else None
-    if isinstance(report, dict):
-        for label, metrics in report.items():
-            if isinstance(metrics, dict):  # Avoid 'accuracy' float entry
-                logger.info(
-                    "%s -> precision: %.4f, recall: %.4f, f1-score: %.4f",
-                    label,
-                    metrics.get("precision", 0.0),
-                    metrics.get("recall", 0.0),
-                    metrics.get("f1-score", 0.0),
-                )
-            else:
-                logger.debug(f"Skipping non-dict entry: {label} = {metrics}")
-
-    else:
-        logger.debug("No detailed classification report available.")
+    # Log detailed classification report
+    report = results.get("report", {})
+    for label, metrics in report.items():
+        if isinstance(metrics, dict):
+            logger.info(
+                "%s -> precision: %.4f, recall: %.4f, f1-score: %.4f",
+                label,
+                metrics.get("precision", 0.0),
+                metrics.get("recall", 0.0),
+                metrics.get("f1-score", 0.0)
+            )
 
 
 def main():
@@ -80,10 +73,9 @@ def main():
         "-c", "--config", default="config/config.yaml",
         help="Path to YAML configuration file"
     )
-    sub = parser.add_subparsers(dest="command", required=True)
-
-    sub.add_parser("train", help="Train the model")
-    sub.add_parser("evaluate", help="Evaluate the trained model")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+    subparsers.add_parser("train", help="Train the model")
+    subparsers.add_parser("evaluate", help="Evaluate the trained model")
 
     args = parser.parse_args()
 
