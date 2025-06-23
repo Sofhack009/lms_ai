@@ -18,6 +18,9 @@ setup(
         "wordcloud",
         "numpy",
         "scikit-learn",
+        "tensorflow",
+        "fastapi",
+        "uvicorn"
     ],
     extras_require={
         "dev": [
@@ -46,6 +49,9 @@ setup(
     entry_points={
         "console_scripts": [
             # "ss-lms=ss.lms.core.cli:main",  # Uncomment if you add CLI tools
+            # "student-eda=ss.lms.core.eda.student_profile_eda:main", Uncomment if eda add to core
+            "student-eda=notebooks.student_profile_eda:main", #run eda
+            "train-ml=scripts.main:main",  # To model training
         ],
     },
 ) 

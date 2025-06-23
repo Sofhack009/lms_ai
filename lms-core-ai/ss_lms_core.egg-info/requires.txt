@@ -4,6 +4,9 @@ seaborn
 wordcloud
 numpy
 scikit-learn
+tensorflow
+fastapi
+uvicorn
 
 [dev]
 pytest

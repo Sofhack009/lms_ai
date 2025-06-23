@@ -1,138 +1,99 @@
-# Shiksha Sutram - AI-Powered Learning Management System
+![Build Status](https://img.shields.io/github/actions/workflow/status/your-org/shiksha-sutram-lms-ai-core/ci.yml?branch=main)
+![Coverage](https://img.shields.io/codecov/c/gh/your-org/shiksha-sutram-lms-ai-core)
+![License](https://img.shields.io/github/license/your-org/shiksha-sutram-lms-ai-core)
 
-An intelligent Learning Management System leveraging Neural Networks and Large Language Models for student profiling, content recommendation, and personalized feedback.
+# Shiksha Sutram: AI-Powered LMS Core
 
-## Project Structure
+> An intelligent Learning Management System leveraging Neural Networks and LLMs for student profiling, content recommendation, and personalized feedback.
 
-```
-lms-core-ai/
-├── backend/                    # FastAPI backend service
-│   ├── api/                   # API endpoints and routers
-│   │   ├── routes/           # Route handlers
-│   │   │   ├── student.py    # Student profiling endpoints
-│   │   │   ├── content.py    # Content recommendation endpoints
-│   │   │   └── training.py   # Model training endpoints
-│   │   └── dependencies.py   # Shared API dependencies
-│   ├── core/                 # Core backend functionality
-│   │   ├── config.py        # Application configuration
-│   │   └── security.py      # Authentication and security
-│   └── main.py              # FastAPI application entry point
-│
-├── ml_pipeline/              # Machine Learning Pipeline
-│   ├── models/              # ML model implementations
-│   │   ├── base.py         # Base model interface
-│   │   ├── neural/         # Neural network models
-│   │   │   ├── profiler.py # StudentProfilerNN implementation
-│   │   │   └── trainer.py  # Model training utilities
-│   │   └── llm/            # LLM-based models
-│   │       ├── chat.py     # Chat analysis models
-│   │       └── summarizer.py # Content summarization
-│   ├── preprocessing/       # Data preprocessing
-│   │   ├── base.py        # Base preprocessor interface
-│   │   ├── text.py        # Text preprocessing
-│   │   └── numerical.py   # Numerical feature processing
-│   └── evaluation/         # Model evaluation
-│       ├── metrics.py     # Custom evaluation metrics
-│       └── visualizer.py  # Result visualization
-│
-├── services/                # Business logic and services
-│   ├── student/            # Student-related services
-│   │   ├── profiling.py   # Student profiling service
-│   │   └── feedback.py    # Feedback generation
-│   ├── content/           # Content-related services
-│   │   ├── recommender.py # Content recommendation
-│   │   └── analyzer.py    # Content analysis
-│   └── llm/              # LLM service integrations
-│       ├── openai.py     # OpenAI integration
-│       └── huggingface.py # HuggingFace integration
-│
-├── utils/                  # Utility modules
-│   ├── logging.py         # Custom logging configuration
-│   ├── config.py          # Configuration management
-│   └── data_utils.py      # Data processing utilities
-│
-├── tests/                 # Test suite
-│   ├── unit/             # Unit tests
-│   │   ├── models/       # Model tests
-│   │   ├── services/     # Service tests
-│   │   └── api/         # API endpoint tests
-│   └── integration/      # Integration tests
-│
-├── notebooks/             # Jupyter notebooks
-│   ├── eda/              # Exploratory data analysis
-│   ├── experiments/      # Model experiments
-│   └── tutorials/        # Usage tutorials
-│
-├── dataset/              # Data storage
-│   ├── raw/             # Raw datasets
-│   ├── processed/       # Processed datasets
-│   └── models/          # Saved model artifacts
-│
-├── docs/                 # Documentation
-│   ├── api/             # API documentation
-│   ├── models/          # Model documentation
-│   └── setup/           # Setup guides
-│
-├── requirements/         # Dependency management
-│   ├── base.txt         # Base requirements
-│   ├── dev.txt          # Development requirements
-│   └── prod.txt         # Production requirements
-│
-├── .env.example         # Example environment variables
-├── docker-compose.yml   # Docker compose configuration
-├── setup.py            # Package setup script
-└── README.md           # Project documentation
-```
+## 🚀 Quick Start
 
-## Setup Instructions
-
-1. Clone the repository:
 ```bash
+# Clone and enter the repo
 git clone https://github.com/your-org/shiksha-sutram-lms-ai-core.git
 cd shiksha-sutram-lms-ai-core
-```
 
-2. Create and activate a virtual environment:
-```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-```
+# (Optional) Create virtual environment
+python3 -m venv venv && source venv/bin/activate
 
-3. Install dependencies:
-```bash
+# Install dependencies
 pip install -r requirements/dev.txt
+
+# Copy and configure environment variables
+cp .env.example .env  # edit .env as needed
+
+# Setup the project using setup.py
+python setup.py develop
+
+# Start backend server
+cd backend && uvicorn main:app --reload
+
+# Start inference API
+uvicorn fastapi_app.app:app --reload
 ```
 
-4. Set up environment variables:
+## 📝 Prerequisites
+
+* Python 3.9+
+* Docker & Docker Compose (optional)
+* Git
+
+## ⚙️ Configuration
+
+1. Edit `config/config.yaml` to set paths (`train_path`, `label_path`), model hyperparameters, and checkpoint settings.
+2. Update `.env` for database URLs, API keys, and other secrets.
+
+## 📂 Project Structure
+
+```
+├── backend/                  # Core FastAPI backend
+├── fastapi_app/             # Inference service
+├── ml_pipeline/             # Training & evaluation scripts
+├── config/                  # YAML configuration
+├── dataset/                 # Raw and processed data
+├── docs/                    # Architecture & model docs
+├── notebooks/               # Exploratory analysis
+├── services/                # LLM & recommendation modules
+├── ss/                      # Core LMS AI library
+├── tests/                   # Pytest suite
+├── model_checkpoint.h5      # Trained model artifact
+├── docker-compose.yml       # Orchestration for services
+├── setup.py                 # Project installation script
+└── README.md                # This document
+```
+
+## 🎯 Key Features
+
+* **Student Profiling**: Neural Network + LLM-based profiling engine
+* **Content Recommendation**: AI-driven learning path suggestions
+* **Feedback Generation**: Automated feedback via LLMs
+* **Inference API**: FastAPI endpoints for real-time predictions
+* **Modular Design**: Clear separation of concerns (API, core lib, pipelines)
+* **Testing & CI**: Pytest suite + GitHub Actions integration
+
+## 📈 Roadmap
+
+* [ ] TF Serving integration for scalable inference
+* [ ] Batch-processing queue for high-throughput predictions
+* [ ] UI dashboard for monitoring student progress
+* [ ] Enhanced metrics & Prometheus exporters
+
+## 🧪 Testing
+
+Run the full test suite with coverage reporting:
+
 ```bash
-cp .env.example .env
-# Edit .env with your configuration
+pytest --cov=ss
 ```
 
-5. Run the development server:
-```bash
-cd backend
-uvicorn main:app --reload
-```
+## 🤝 Contributing
 
-## Key Features
+1. Fork the repo and create a branch (`feature/XYZ`)
+2. Commit your changes and push to your working branch.
+3. Open a Pull Request against `feature/development` and request a review
 
-- **Student Profiling**: Neural network and LLM-based student profiling
-- **Content Recommendation**: AI-powered content recommendation system
-- **Feedback Generation**: Automated feedback using LLMs
-- **RESTful API**: FastAPI-based backend with comprehensive endpoints
-- **Modular Architecture**: Easily extensible and maintainable codebase
-- **Testing**: Comprehensive test suite with pytest
-- **Documentation**: Detailed API and model documentation
+Please follow our [Code of Conduct](docs/code_of_conduct.md) and review the [Contributing Guidelines](docs/contributing.md).
 
-## Development Guidelines
+## 📞 Contact & License
 
-1. **Code Style**: Follow PEP 8 guidelines
-2. **Testing**: Write tests for all new features
-3. **Documentation**: Update docs for API changes
-4. **Version Control**: Use feature branches and PRs
-5. **Environment**: Use virtual environments for development
-
-## License
-
-[Your License Here]
+For questions or support, reach out to team memeber on slack, jira.
