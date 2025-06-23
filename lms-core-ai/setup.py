@@ -9,7 +9,7 @@ with open(readme_path, "r", encoding="utf-8") as f:
 setup(
     name="ss-lms-core",
     version="0.1.0",
-    packages=find_packages(),
+    packages=find_packages(include=["ss*", "scripts*", "notebooks*", "tests*"]),
     package_dir={"": "."},  # This tells setuptools that packages are in the current directory
     install_requires=[
         "pandas",
@@ -18,7 +18,7 @@ setup(
         "wordcloud",
         "numpy",
         "scikit-learn",
-        "tensorflow",
+        "tensorflow",  # Or current known working range,
         "fastapi",
         "uvicorn"
     ],
@@ -35,7 +35,7 @@ setup(
     description="Core package for Shiksha Sutram Learning Management System",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/yourusername/shiksha-sutram-lms",
+    url="https://github.com/bpanda23/shiksha-sutram-lms",
     classifiers=[
         "Development Status :: 3 - Alpha",
         "Intended Audience :: Education",
@@ -47,11 +47,10 @@ setup(
     python_requires=">=3.8",
     # Add entry points if you have any command-line tools
     entry_points={
-        "console_scripts": [
-            # "ss-lms=ss.lms.core.cli:main",  # Uncomment if you add CLI tools
-            # "student-eda=ss.lms.core.eda.student_profile_eda:main", Uncomment if eda add to core
-            "student-eda=notebooks.student_profile_eda:main", #run eda
-            "train-ml=scripts.main:main",  # To model training
-        ],
+    "console_scripts": [
+        "student-eda=notebooks.student_profile_eda:main",
+        "train-ml=scripts.main:main",
+        "serve-ml=backend.app.main:app",  # Uncomment if desired
+    ],
     },
 ) 
