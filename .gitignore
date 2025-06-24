@@ -1,1 +1,16 @@
+/.venv
+/lms-core-ai/frontend/node_modules
+/lms-core-ai/frontend/node_modules
+/lms-core-ai/frontend/node_modules
+/lms-core-ai/frontend/node_modules
+*.ps1
+/lms-core-ai/frontend/node_modules
+/lms-core-ai/frontend
+/lms-core-ai/frontend/node_modules/.bin
+/lms-core-ai/frontend/node_modules
+/lms-core-ai/frontend/node_modules
+*.cjs
+*.map
+*.mjs
+/lms-core-ai/frontend/node_modules
 /lms-core-ai/dataset/processed

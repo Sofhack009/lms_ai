@@ -4,6 +4,7 @@ __pycache__/
 *.class
 
 # Virtual environments
+.venv/
 venv/
 .env
 .env.*
@@ -21,8 +22,13 @@ venv/
 .idea/
 
 # Logs
+log/
 *.log
 
 # OS files
 .DS_Store
 Thumbs.db
+dev_1.txt
+
+#setup/file
+*.toml

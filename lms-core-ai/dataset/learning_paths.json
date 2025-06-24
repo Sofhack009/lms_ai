@@ -1,0 +1,68 @@
+{
+    "learning_paths": {
+        "Basic Learner": {
+            "path_type": "slow-paced",
+            "steps": [
+                "Watch animated intro videos",
+                "Practice 3 easy examples",
+                "Take a short quiz",
+                "Review key concepts",
+                "Complete basic exercises"
+            ],
+            "recommendations": {
+                "content_type": "visual",
+                "pace": "slow",
+                "difficulty": "basic",
+                "revision_frequency": "high"
+            }
+        },
+        "Good Learner": {
+            "path_type": "moderate",
+            "steps": [
+                "Watch topic video",
+                "Do practice exercises",
+                "Take short quiz",
+                "Review advanced concepts",
+                "Complete medium difficulty exercises"
+            ],
+            "recommendations": {
+                "content_type": "mixed",
+                "pace": "moderate",
+                "difficulty": "intermediate",
+                "revision_frequency": "medium"
+            }
+        },
+        "Intermediate Learner": {
+            "path_type": "fast-paced",
+            "steps": [
+                "Read topic notes",
+                "Do exercises",
+                "Revise concepts",
+                "Complete advanced problems",
+                "Work on mini-projects"
+            ],
+            "recommendations": {
+                "content_type": "text",
+                "pace": "fast",
+                "difficulty": "advanced",
+                "revision_frequency": "low"
+            }
+        },
+        "Expert Learner": {
+            "path_type": "challenging",
+            "steps": [
+                "Skip basics",
+                "Work on advanced problem sets",
+                "Build a mini project",
+                "Create a tutorial",
+                "Solve complex challenges"
+            ],
+            "recommendations": {
+                "content_type": "project-based",
+                "pace": "very-fast",
+                "difficulty": "expert",
+                "revision_frequency": "minimal"
+            }
+        }
+    }
+} 
