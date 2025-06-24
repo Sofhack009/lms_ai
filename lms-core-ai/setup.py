@@ -9,18 +9,17 @@ with open(readme_path, "r", encoding="utf-8") as f:
 setup(
     name="ss-lms-core",
     version="0.1.0",
-    packages=find_packages(include=["ss*", "scripts*", "notebooks*", "tests*"]),
+    packages=find_packages(include=["ss*"]),
     package_dir={"": "."},  # This tells setuptools that packages are in the current directory
     install_requires=[
-        "pandas",
-        "matplotlib",
-        "seaborn",
-        "wordcloud",
-        "numpy",
-        "scikit-learn",
-        "tensorflow",  # Or current known working range,
-        "fastapi",
-        "uvicorn"
+        "pandas>=1.0.0",
+        "numpy>=1.20.0",
+        "scikit-learn>=1.0",
+        "tensorflow>=2.8.0",
+        "matplotlib>=3.0.0",
+        "seaborn>=0.11.0",
+        "wordcloud>=1.8.0",
+        "openpyxl>=3.0.0"
     ],
     extras_require={
         "dev": [
@@ -47,10 +46,8 @@ setup(
     python_requires=">=3.8",
     # Add entry points if you have any command-line tools
     entry_points={
-    "console_scripts": [
-        "student-eda=notebooks.student_profile_eda:main",
-        "train-ml=scripts.main:main",
-        "serve-ml=backend.app.main:app",  # Uncomment if desired
-    ],
+        "console_scripts": [
+            "ss-train=scripts.main:main",
+        ],
     },
 ) 

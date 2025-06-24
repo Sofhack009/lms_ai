@@ -24,12 +24,24 @@ class BaseEDA:
         self.text_column = text_column
         self.label_column = label_column
 
-    def get_basic_info(self) -> None:
-        logging.info(f"Shape of DataFrame: {self.df.shape}")
-        logging.info(f"Column Names: {self.df.columns.tolist()}")
-        logging.info(f"Data Types:\n{self.df.dtypes}")
-        logging.info(f"Missing Values:\n{self.df.isnull().sum()}")
-        logging.info(f"Statistical Summary:\n{self.df.describe(include='all')}")
+    def get_basic_info(self, return_dict: bool = False) -> Optional[dict]:
+        info = {
+            "shape": self.df.shape,
+            "columns": self.df.columns.tolist(),
+            "dtypes": self.df.dtypes.to_string(),
+            "missing_values": self.df.isnull().sum().to_string(),
+            "statistical_summary": self.df.describe(include='all').to_string()
+        }
+        
+        if return_dict:
+            return info
+        
+        logging.info(f"Shape of DataFrame: {info['shape']}")
+        logging.info(f"Column Names: {info['columns']}")
+        logging.info(f"Data Types:\n{info['dtypes']}")
+        logging.info(f"Missing Values:\n{info['missing_values']}")
+        logging.info(f"Statistical Summary:\n{info['statistical_summary']}")
+        return None
 
     def plot_class_distribution(self) -> None:
         if self.label_column:

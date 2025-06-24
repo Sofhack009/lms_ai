@@ -1,7 +1,7 @@
 # backend/app/routers/profiling.py
 
 from fastapi import APIRouter
-from app.models.schema import StructuredInput, ResultResponse 
+from app.models.schema import StructuredInput, ResultResponse
 
 router = APIRouter()
 
