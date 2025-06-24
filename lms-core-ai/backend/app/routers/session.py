@@ -1,5 +1,6 @@
 from fastapi import APIRouter
-from backend.app.schemas import SessionResponse
+from app.schemas import SessionResponse
+
 
 router = APIRouter()
 
