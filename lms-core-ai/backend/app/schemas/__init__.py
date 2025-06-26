@@ -7,3 +7,8 @@ class SessionResponse(BaseModel):
 class ResultResponse(BaseModel):
     user_id: str
     score: float
+
+class UserBase(BaseModel):
+    username: str
+    email: str
+    full_name: str | None = None

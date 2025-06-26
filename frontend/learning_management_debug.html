@@ -261,7 +261,7 @@
 
         /* Profile Analysis Results Styles */
         .profile-analysis-section {
-            background: #ffffff;
+            background: #f4f6f9;
             border-radius: 12px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             margin: 20px 0;
@@ -406,9 +406,57 @@
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
+        .form-group-with-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group-with-button label {
+            flex-shrink: 0;
+        }
+
+        .form-group-with-button .input-with-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .form-group-with-button input {
+            flex-grow: 1;
+        }
+
+        #train-btn {
+            background: #27ae60;
+            padding: 8px 15px;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        #train-btn:hover {
+            background: #229954;
+        }
+
+        .input-wrapper {
+            width: 100%;
+        }
+
+        .train-message {
+            margin-top: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            min-height: 20px; /* Prevents layout shift */
+        }
+
+        /* Section-specific backgrounds */
+        #profile-section .section-content {
+            background-color: #f2f8ff;
+        }
+
         /* Content Generation Styles */
         .content-generation-section {
-            background: #ffffff;
+            background: #fefcf5;
             border-radius: 12px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             margin: 20px 0;
@@ -542,6 +590,112 @@
                 width: 100%;
             }
         }
+
+        .profile-creation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: start;
+            margin-bottom: 20px;
+        }
+
+        .weighted-scores-group h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .weighted-scores-group .form-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .weighted-scores-group label {
+            flex-basis: 70%;
+            font-size: 14px;
+        }
+
+        .weighted-scores-group input {
+            flex-basis: 25%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-align: center;
+        }
+        
+        #total-score {
+            font-weight: bold;
+            background-color: #ecf0f1;
+        }
+
+        .assessment-table-container {
+            margin-bottom: 20px;
+            max-height: 450px;
+            overflow-y: auto;
+            border: 1px solid #e0e0e0;
+            padding: 15px;
+            background-color: #fdfdfd;
+            border-radius: 8px;
+        }
+
+        .assessment-table-container table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #ddd;
+        }
+
+        .assessment-table-container th, 
+        .assessment-table-container td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .assessment-table-container th {
+            background-color: #f8f9fa;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+
+        .assessment-table-container td:first-child {
+            font-weight: 500;
+            color: #34495e;
+            vertical-align: middle;
+            text-align: center;
+        }
+        
+        .assessment-options .option-item {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .assessment-options .option-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .assessment-options input[type="radio"] {
+            margin-right: 8px;
+        }
+
+        .category-cognitive { background-color: #eaf2f8; }
+        .category-learning-fit { background-color: #e8f6f3; }
+        .category-behavioral { background-color: #fef5e7; }
+        .category-motivational { background-color: #fdedec; }
+        .category-creativity { background-color: #f4ecf7; }
+
+        /* Learning Path Section */
+        #path-section .section-content {
+            background-color: #f5fef7;
+        }
+
+        .learning-path {
+            background: #e8f4f8;
+            border-radius: 4px;
+            padding: 15px;
+            margin-top: 15px;
+        }
     </style>
 </head>
 <body>
@@ -587,38 +741,312 @@
             </div>
             <div class="section-content">
                 <form id="profile-form" onsubmit="handleProfileSubmit(event)">
-                    <div class="form-group">
+                    <div class="form-group form-group-with-button">
                         <label for="student-name">Student Name:</label>
-                        <input type="text" id="student-name" required 
-                               oninput="validateInput(this, 'name')"
-                               onblur="validateInput(this, 'name')">
+                        <div class="input-wrapper">
+                            <div class="input-with-button">
+                                <input type="text" id="student-name" required 
+                                       oninput="validateInput(this, 'name')"
+                                       onblur="validateInput(this, 'name')">
+                                <button type="button" onclick="handleTrainModel()" id="train-btn">Train</button>
+                            </div>
+                            <div id="train-message" class="train-message"></div>
+                        </div>
                     </div>
-                    <div class="checkbox-group">
-                        <h3>Learning Style Assessment:</h3>
-                        <div class="checkbox-item">
-                            <input type="checkbox" id="q1" value="Visual content" 
-                                   onchange="updateCheckboxState(this)">
-                            <label for="q1">Do you enjoy visual content?</label>
+
+                    <div class="profile-creation-grid">
+                        <div class="assessment-table-container">
+                            <h3>Learning Style Assessment:</h3>
+                            <table>
+                                <thead>
+                                    <tr class="category-cognitive">
+                                        <td rowspan="6">Cognitive Ability</td>
+                                        <td>Academic Strengths and Weaknesses</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="academic" value="1" checked><span>Understands main ideas but struggles with step-by-step procedures.</span></div>
+                                            <div class="option-item"><input type="radio" name="academic" value="2"><span>Good at solving problems but forgets formulas.</span></div>
+                                            <div class="option-item"><input type="radio" name="academic" value="3"><span>Finds basic concepts challenging and needs extra help.</span></div>
+                                            <div class="option-item"><input type="radio" name="academic" value="4"><span>Comfortable with most aspects.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-cognitive">
+                                        <td>Quiz Scores</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="quiz_scores" value="1" checked><span>Consistently scores below 50%.</span></div>
+                                            <div class="option-item"><input type="radio" name="quiz_scores" value="2"><span>Scores between 50-75%.</span></div>
+                                            <div class="option-item"><input type="radio" name="quiz_scores" value="3"><span>Scores between 75-90%.</span></div>
+                                            <div class="option-item"><input type="radio" name="quiz_scores" value="4"><span>Consistently scores above 90%.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-cognitive">
+                                        <td>Confidence Level</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="confidence" value="1" checked><span>Not at all confident, avoids participation.</span></div>
+                                            <div class="option-item"><input type="radio" name="confidence" value="2"><span>Not very confident, hesitant to ask questions.</span></div>
+                                            <div class="option-item"><input type="radio" name="confidence" value="3"><span>Somewhat confident, participates when comfortable.</span></div>
+                                            <div class="option-item"><input type="radio" name="confidence" value="4"><span>Very confident, actively engages and asks questions.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-cognitive">
+                                        <td>Problem-Solving Skills</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="problem_solving" value="1" checked><span>Needs step-by-step guidance for most problems.</span></div>
+                                            <div class="option-item"><input type="radio" name="problem_solving" value="2"><span>Can solve with some hints or examples.</span></div>
+                                            <div class="option-item"><input type="radio" name="problem_solving" value="3"><span>Solves most problems independently but struggles with complex ones.</span></div>
+                                            <div class="option-item"><input type="radio" name="problem_solving" value="4"><span>Can solve complex problems independently and creatively.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-cognitive">
+                                        <td>Memory Retention Rate</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="memory" value="1" checked><span>Forgets concepts shortly after learning.</span></div>
+                                            <div class="option-item"><input type="radio" name="memory" value="2"><span>Retains information if reviewed multiple times.</span></div>
+                                            <div class="option-item"><input type="radio" name="memory" value="3"><span>Good retention with occasional review.</span></div>
+                                            <div class="option-item"><input type="radio" name="memory" value="4"><span>Excellent retention, remembers details long-term.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-cognitive">
+                                        <td>Self-Assessment Scores</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="self_assessment" value="1" checked><span>Believes they need significant improvement.</span></div>
+                                            <div class="option-item"><input type="radio" name="self_assessment" value="2"><span>Thinks they meet the basic expectations.</span></div>
+                                            <div class="option-item"><input type="radio" name="self_assessment" value="3"><span>Feels they are doing well in most areas.</span></div>
+                                            <div class="option-item"><input type="radio" name="self_assessment" value="4"><span>Confident they are exceeding expectations.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-learning-fit">
+                                        <td rowspan="3">Learning Style Fit</td>
+                                        <td>Preferred Learning Style</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="preferred_style" value="1" checked><span>Learns best through pictures, diagrams, videos.</span></div>
+                                            <div class="option-item"><input type="radio" name="preferred_style" value="2"><span>Learns best by listening.</span></div>
+                                            <div class="option-item"><input type="radio" name="preferred_style" value="3"><span>Learns best by doing.</span></div>
+                                            <div class="option-item"><input type="radio" name="preferred_style" value="4"><span>Learns best by reading and writing.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-learning-fit">
+                                        <td>Visual vs Verbal Preference</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="visual_verbal" value="1" checked><span>Learns best visually (pictures, diagrams).</span></div>
+                                            <div class="option-item"><input type="radio" name="visual_verbal" value="2"><span>Learns best verbally (reading, hearing).</span></div>
+                                            <div class="option-item"><input type="radio" name="visual_verbal" value="3"><span>Learns well both ways.</span></div>
+                                            <div class="option-item"><input type="radio" name="visual_verbal" value="4"><span>Struggles both visually and verbally.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-learning-fit">
+                                        <td>Subject Preferences</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="subject_preference" value="1" checked><span>Likes Math more than Science.</span></div>
+                                            <div class="option-item"><input type="radio" name="subject_preference" value="2"><span>Likes Science more than Math.</span></div>
+                                            <div class="option-item"><input type="radio" name="subject_preference" value="3"><span>Likes both equally.</span></div>
+                                            <div class="option-item"><input type="radio" name="subject_preference" value="4"><span>Doesn't enjoy either.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-behavioral">
+                                        <td rowspan="7">Behavioral Discipline</td>
+                                        <td>Attention Span</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="attention_span" value="1" checked><span>Focuses for a long time.</span></div>
+                                            <div class="option-item"><input type="radio" name="attention_span" value="2"><span>Focuses for a while but needs breaks.</span></div>
+                                            <div class="option-item"><input type="radio" name="attention_span" value="3"><span>Gets easily distracted.</span></div>
+                                            <div class="option-item"><input type="radio" name="attention_span" value="4"><span>Very hard to focus.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-behavioral">
+                                        <td>Homework Submission Timeliness</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="homework_timeliness" value="1" checked><span>Always on time.</span></div>
+                                            <div class="option-item"><input type="radio" name="homework_timeliness" value="2"><span>Usually on time but sometimes late.</span></div>
+                                            <div class="option-item"><input type="radio" name="homework_timeliness" value="3"><span>Often late.</span></div>
+                                            <div class="option-item"><input type="radio" name="homework_timeliness" value="4"><span>Rarely submitted.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-behavioral">
+                                        <td>Classroom Participation</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="participation" value="1" checked><span>Often raises hand, asks questions.</span></div>
+                                            <div class="option-item"><input type="radio" name="participation" value="2"><span>Participates when asked.</span></div>
+                                            <div class="option-item"><input type="radio" name="participation" value="3"><span>Mostly listens.</span></div>
+                                            <div class="option-item"><input type="radio" name="participation" value="4"><span>Feels uncomfortable participating.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-behavioral">
+                                        <td>Focus Level in Class</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="focus_level" value="1" checked><span>Pays attention throughout.</span></div>
+                                            <div class="option-item"><input type="radio" name="focus_level" value="2"><span>Focuses but mind sometimes wanders.</span></div>
+                                            <div class="option-item"><input type="radio" name="focus_level" value="3"><span>Finds it hard to focus.</span></div>
+                                            <div class="option-item"><input type="radio" name="focus_level" value="4"><span>Struggles to focus entirely.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-behavioral">
+                                        <td>Need for Repetition</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="repetition" value="1" checked><span>Understands quickly without repetition.</span></div>
+                                            <div class="option-item"><input type="radio" name="repetition" value="2"><span>Needs some repetition.</span></div>
+                                            <div class="option-item"><input type="radio" name="repetition" value="3"><span>Needs a lot of repetition.</span></div>
+                                            <div class="option-item"><input type="radio" name="repetition" value="4"><span>Repetition does not help much.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-behavioral">
+                                        <td>Completion Rate of Assignments</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="completion_rate" value="1" checked><span>Always finishes.</span></div>
+                                            <div class="option-item"><input type="radio" name="completion_rate" value="2"><span>Usually finishes.</span></div>
+                                            <div class="option-item"><input type="radio" name="completion_rate" value="3"><span>Finishes some.</span></div>
+                                            <div class="option-item"><input type="radio" name="completion_rate" value="4"><span>Rarely finishes.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-behavioral">
+                                        <td>Behavioral Consistency</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="consistency" value="1" checked><span>Consistently engaged.</span></div>
+                                            <div class="option-item"><input type="radio" name="consistency" value="2"><span>Usually engaged.</span></div>
+                                            <div class="option-item"><input type="radio" name="consistency" value="3"><span>Inconsistent engagement.</span></div>
+                                            <div class="option-item"><input type="radio" name="consistency" value="4"><span>Often not engaged.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-motivational">
+                                        <td rowspan="6">Motivation & Emotional</td>
+                                        <td>Emotional State</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="emotional_state" value="1" checked><span>Feels positive and interested.</span></div>
+                                            <div class="option-item"><input type="radio" name="emotional_state" value="2"><span>Sometimes worried or frustrated.</span></div>
+                                            <div class="option-item"><input type="radio" name="emotional_state" value="3"><span>Often unmotivated.</span></div>
+                                            <div class="option-item"><input type="radio" name="emotional_state" value="4"><span>Quite stressed or upset.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-motivational">
+                                        <td>Motivation Trends</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="motivation_trends" value="1" checked><span>Motivated by subject interest.</span></div>
+                                            <div class="option-item"><input type="radio" name="motivation_trends" value="2"><span>Motivated by grades and praise.</span></div>
+                                            <div class="option-item"><input type="radio" name="motivation_trends" value="3"><span>Motivation fluctuates.</span></div>
+                                            <div class="option-item"><input type="radio" name="motivation_trends" value="4"><span>Not motivated.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-motivational">
+                                        <td>Stress Level</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="stress_level" value="1" checked><span>Rarely stressed.</span></div>
+                                            <div class="option-item"><input type="radio" name="stress_level" value="2"><span>Sometimes stressed (exams).</span></div>
+                                            <div class="option-item"><input type="radio" name="stress_level" value="3"><span>Often stressed.</span></div>
+                                            <div class="option-item"><input type="radio" name="stress_level" value="4"><span>Very stressed.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-motivational">
+                                        <td>Energy Levels</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="energy_levels" value="1" checked><span>High energy.</span></div>
+                                            <div class="option-item"><input type="radio" name="energy_levels" value="2"><span>Steady energy.</span></div>
+                                            <div class="option-item"><input type="radio" name="energy_levels" value="3"><span>Fluctuating energy.</span></div>
+                                            <div class="option-item"><input type="radio" name="energy_levels" value="4"><span>Low energy.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-motivational">
+                                        <td>Help-Seeking Behavior</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="help_seeking" value="1" checked><span>Asks for help immediately when struggling.</span></div>
+                                            <div class="option-item"><input type="radio" name="help_seeking" value="2"><span>Tries on own first, asks when stuck.</span></div>
+                                            <div class="option-item"><input type="radio" name="help_seeking" value="3"><span>Rarely asks for help.</span></div>
+                                            <div class="option-item"><input type="radio" name="help_seeking" value="4"><span>Avoids asking for help.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-motivational">
+                                        <td>Improvement Trends</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="improvement_trends" value="1" checked><span>Constantly improving.</span></div>
+                                            <div class="option-item"><input type="radio" name="improvement_trends" value="2"><span>Gradual improvement.</span></div>
+                                            <div class="option-item"><input type="radio" name="improvement_trends" value="3"><span>No improvement.</span></div>
+                                            <div class="option-item"><input type="radio" name="improvement_trends" value="4"><span>Understanding has decreased.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-creativity">
+                                        <td rowspan="6">Creativity & Social</td>
+                                        <td>Curiosity Index</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="curiosity" value="1" checked><span>Very curious and asks a lot.</span></div>
+                                            <div class="option-item"><input type="radio" name="curiosity" value="2"><span>Somewhat curious.</span></div>
+                                            <div class="option-item"><input type="radio" name="curiosity" value="3"><span>Rarely curious.</span></div>
+                                            <div class="option-item"><input type="radio" name="curiosity" value="4"><span>Not curious at all.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-creativity">
+                                        <td>Team Collaboration Skills</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="collaboration" value="1" checked><span>Works very well with others.</span></div>
+                                            <div class="option-item"><input type="radio" name="collaboration" value="2"><span>Works well in teams.</span></div>
+                                            <div class="option-item"><input type="radio" name="collaboration" value="3"><span>Prefers working alone.</span></div>
+                                            <div class="option-item"><input type="radio" name="collaboration" value="4"><span>Struggles in teams.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-creativity">
+                                        <td>Creativity Score</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="creativity_score" value="1" checked><span>Highly creative.</span></div>
+                                            <div class="option-item"><input type="radio" name="creativity_score" value="2"><span>Sometimes creative.</span></div>
+                                            <div class="option-item"><input type="radio" name="creativity_score" value="3"><span>Follows standard ways.</span></div>
+                                            <div class="option-item"><input type="radio" name="creativity_score" value="4"><span>Finds creative thinking difficult.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-creativity">
+                                        <td>Adaptability to New Topics</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="adaptability" value="1" checked><span>Quickly adapts and enjoys learning new topics.</span></div>
+                                            <div class="option-item"><input type="radio" name="adaptability" value="2"><span>Learns new topics but needs time.</span></div>
+                                            <div class="option-item"><input type="radio" name="adaptability" value="3"><span>Struggles with new topics.</span></div>
+                                            <div class="option-item"><input type="radio" name="adaptability" value="4"><span>Finds it hard to adapt.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-creativity">
+                                        <td>Language Proficiency</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="language_proficiency" value="1" checked><span>Understands language well.</span></div>
+                                            <div class="option-item"><input type="radio" name="language_proficiency" value="2"><span>Some minor struggles.</span></div>
+                                            <div class="option-item"><input type="radio" name="language_proficiency" value="3"><span>Difficulty understanding.</span></div>
+                                            <div class="option-item"><input type="radio" name="language_proficiency" value="4"><span>Major struggles with language.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-creativity">
+                                        <td>Preferred Feedback Tone</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="feedback_tone" value="1" checked><span>Likes direct improvement feedback.</span></div>
+                                            <div class="option-item"><input type="radio" name="feedback_tone" value="2"><span>Likes encouraging feedback.</span></div>
+                                            <div class="option-item"><input type="radio" name="feedback_tone" value="3"><span>Likes balanced feedback.</span></div>
+                                            <div class="option-item"><input type="radio" name="feedback_tone" value="4"><span>Likes gentle supportive feedback.</span></div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
-                        <div class="checkbox-item">
-                            <input type="checkbox" id="q2" value="Practice" 
-                                   onchange="updateCheckboxState(this)">
-                            <label for="q2">Do you prefer practice over theory?</label>
-                        </div>
-                        <div class="checkbox-item">
-                            <input type="checkbox" id="q3" value="Distraction" 
-                                   onchange="updateCheckboxState(this)">
-                            <label for="q3">Do you get distracted easily?</label>
-                        </div>
-                        <div class="checkbox-item">
-                            <input type="checkbox" id="q4" value="Revision" 
-                                   onchange="updateCheckboxState(this)">
-                            <label for="q4">Do you need frequent revision?</label>
-                        </div>
-                        <div class="checkbox-item">
-                            <input type="checkbox" id="q5" value="Challenges" 
-                                   onchange="updateCheckboxState(this)">
-                            <label for="q5">Do you like challenges?</label>
+
+                        <div class="weighted-scores-group">
+                            <h3>Manual Score Input:</h3>
+                            <div class="form-group">
+                                <label for="cognitive-score">1. Cognitive Ability Weighted Score</label>
+                                <input type="number" id="cognitive-score" class="score-input" min="1" max="10" value="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="learning-style-score">2. Learning Style Fit Weighted Score</label>
+                                <input type="number" id="learning-style-score" class="score-input" min="1" max="10" value="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="behavioral-score">3. Behavioral Discipline Weighted Score</label>
+                                <input type="number" id="behavioral-score" class="score-input" min="1" max="10" value="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="motivation-score">4. Motivation & Emotional Weighted Score</label>
+                                <input type="number" id="motivation-score" class="score-input" min="1" max="10" value="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="creativity-score">5. Creativity & Social Weighted Score</label>
+                                <input type="number" id="creativity-score" class="score-input" min="1" max="10" value="5">
+                            </div>
+                            <hr style="margin: 15px 0;">
+                            <div class="form-group">
+                                <label for="total-score">6. (Auto) Total Score calculation</label>
+                                <input type="number" id="total-score" readonly disabled>
+                            </div>
                         </div>
                     </div>
                     <button type="submit" id="profile-submit-btn">Generate Profile</button>
@@ -914,12 +1342,13 @@
             
             const name = document.getElementById('student-name').value;
             const responses = [];
-            const checkboxes = document.querySelectorAll('#profile-form input[type="checkbox"]');
+            const assessmentDiv = document.querySelector('.assessment-table-container');
+            const checkedRadios = assessmentDiv.querySelectorAll('input[type="radio"]:checked');
             
-            checkboxes.forEach(checkbox => {
-                if (checkbox.checked) {
-                    responses.push(checkbox.value);
-                }
+            checkedRadios.forEach(radio => {
+                const questionTitle = radio.closest('tr').querySelector('td:nth-child(2)').textContent;
+                const optionText = radio.nextElementSibling.textContent;
+                responses.push(`${questionTitle}: ${optionText} (Weight: ${radio.value})`);
             });
 
             try {
@@ -1103,6 +1532,19 @@
             }
         }
 
+        function calculateTotalScore() {
+            const scoreInputs = document.querySelectorAll('.score-input');
+            let total = 0;
+            scoreInputs.forEach(input => {
+                const value = parseInt(input.value, 10);
+                if (!isNaN(value)) {
+                    total += value;
+                }
+            });
+            document.getElementById('total-score').value = total;
+            debugLog.log(`Total score updated: ${total}`, 'info');
+        }
+
         // Initialize debug panel
         debugLog.updateState('System Ready');
         debugLog.updateProfileStatus(false);
@@ -1110,6 +1552,14 @@
 
         // Initialize API status
         apiStatus.setStatus('connected', 'Connected to API');
+
+        // Add event listeners for score calculation
+        document.querySelectorAll('.score-input').forEach(input => {
+            input.addEventListener('input', calculateTotalScore);
+        });
+
+        // Initial calculation on page load
+        calculateTotalScore();
 
         // Mock content data
         const mockContentData = {
@@ -1465,6 +1915,42 @@
             }
         `;
         document.head.appendChild(styleSheet);
+
+        // Add new function to handle training model
+        async function handleTrainModel() {
+            debugLog.updateState('Training Model');
+            apiStatus.showLoading();
+            const trainMessageEl = document.getElementById('train-message');
+            trainMessageEl.textContent = ''; // Clear previous message
+
+            try {
+                const response = await fetch(`${API_CONFIG.baseUrl}/api/v1/model/train`, {
+                    method: 'POST',
+                    headers: { 
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.detail || `HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                debugLog.log(`Training response: ${result.message}`, 'success');
+                apiStatus.setStatus('connected', 'Training Completed');
+                
+                trainMessageEl.textContent = result.message;
+                trainMessageEl.style.color = '#27ae60';
+
+            } catch (error) {
+                debugLog.log(`Training failed: ${error.message}`, 'error');
+                apiStatus.setStatus('disconnected', 'Training Failed');
+                
+                trainMessageEl.textContent = `Training failed: ${error.message}`;
+                trainMessageEl.style.color = '#e74c3c';
+            }
+        }
     </script>
 </body>
 </html> 
