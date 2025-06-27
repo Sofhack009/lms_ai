@@ -1,3 +1,32 @@
+
+# Byte-compiled / optimized / DLL files
+*.class
+dev_1.txt
+dist/
+.DS_Store
+.env
+.env.*
+*.h5
+.idea/
+.ipynb_checkpoints
+# Jupyter Notebook checkpoints
+*.log
+log/
+# Logs
+# Model artifacts
+# OS files
+*.pkl
+*.pt
+__pycache__/
+*.py[cod]
+#setup/file
+Thumbs.db
+*.toml
+.venv/
+venv/
+# Virtual environments
+.vscode/
+# VSCode / PyCharm
 /.venv
 /.spyproject
 /lms-core-ai/frontend/node_modules

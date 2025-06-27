@@ -1,29 +1,42 @@
+from dataclasses import dataclass
+from typing import Optional
 import os
 import pandas as pd
 import numpy as np
 import tensorflow as tf
-from sklearn.preprocessing import LabelEncoder
 from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder
 import logging
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
 
+@dataclass
+class DataBundle:
+    train_ds: tf.data.Dataset
+    val_ds: tf.data.Dataset
+    num_classes: int
+
+    def __iter__(self):
+        yield self.train_ds
+        yield self.val_ds
+        yield self.num_classes
+
+
 class DataLoader:
-    def __init__(self, config):
-        self.train_path = config['data']['train_path']
-        self.label_col = config['data']['label_column']
-        self.batch_size = config.get('batch_size', 32)
-        self.shuffle = config.get('shuffle', True)
-        self.seed = config.get('random_seed', 42)
-        self.validation_split = config.get('validation_split', 0.2)
-        self.normalize_features = config.get('normalize', True)
+    def __init__(self, config: dict):
+        self.train_path: str = config['data']['train_path']
+        self.label_col: str = config['data']['label_column']
+        self.batch_size: int = config.get('batch_size', 32)
+        self.shuffle: bool = config.get('shuffle', True)
+        self.seed: int = config.get('random_seed', 42)
+        self.validation_split: float = config.get('validation_split', 0.2)
+        self.normalize_features: bool = config.get('normalize', True)
 
-        self.label_encoder = None
-        self.class_names = []
+        self.label_encoder: Optional[LabelEncoder] = None
+        self.class_names: list[str] = []
 
-    def load_data(self):
-        # Load file
+    def load_data(self) -> DataBundle:
         _, ext = os.path.splitext(self.train_path)
         if ext == '.csv':
             df = pd.read_csv(self.train_path)
@@ -35,56 +48,59 @@ class DataLoader:
         if self.label_col not in df.columns:
             raise ValueError(f"Label column '{self.label_col}' not found in data")
 
-        # Select numeric features only
         numeric_cols = df.select_dtypes(include=[np.number]).columns.tolist()
         feature_cols = [col for col in numeric_cols if col != self.label_col]
-
         if not feature_cols:
             raise ValueError("No numeric feature columns found")
 
-        # Drop rows with NaNs in features or label
+        # Drop rows with NaNs
         original_len = len(df)
         df = df.dropna(subset=feature_cols + [self.label_col])
         dropped = original_len - len(df)
         if dropped > 0:
             logger.warning(f"Dropped {dropped} rows due to missing values.")
 
-        # Extract features and labels
+        # Feature + Label Extraction
         X = df[feature_cols].to_numpy(dtype=np.float32)
         y_raw = df[self.label_col].to_numpy()
 
-        # Normalize features
+        # Normalization
         if self.normalize_features:
             X_mean = X.mean(axis=0)
             X_std = X.std(axis=0)
             X = (X - X_mean) / (X_std + 1e-8)
             logger.info("Feature normalization applied using z-score.")
 
-        # Encode labels
+        # Encode Labels
         self.label_encoder = LabelEncoder()
         y_int = self.label_encoder.fit_transform(y_raw)
-        self.class_names = self.label_encoder.classes_
+        self.class_names = self.label_encoder.classes_.tolist()
         num_classes = len(self.class_names)
         y = tf.keras.utils.to_categorical(y_int, num_classes).astype(np.float32)
 
-        # Split dataset
+        # Train-Val Split
         X_train, X_val, y_train, y_val = train_test_split(
             X, y, test_size=self.validation_split, random_state=self.seed, stratify=y_int
         )
 
         logger.info(f"Loaded {len(X_train)} training samples and {len(X_val)} validation samples from {self.train_path}.")
-        logger.info(f"Detected {num_classes} class(es): {self.class_names.tolist()}")
+        logger.info(f"Detected {num_classes} class(es): {self.class_names}")
 
+        # Create TF datasets
         train_ds = tf.data.Dataset.from_tensor_slices((X_train, y_train))
         val_ds = tf.data.Dataset.from_tensor_slices((X_val, y_val))
 
         if self.shuffle:
             train_ds = train_ds.shuffle(buffer_size=len(X_train), seed=self.seed)
 
-        return train_ds.batch(self.batch_size), val_ds.batch(self.batch_size), num_classes
+        return DataBundle(
+            train_ds=train_ds.batch(self.batch_size),
+            val_ds=val_ds.batch(self.batch_size),
+            num_classes=num_classes
+        )
 
-    def get_label_encoder(self):
+    def get_label_encoder(self) -> Optional[LabelEncoder]:
         return self.label_encoder
 
-    def get_class_names(self):
+    def get_class_names(self) -> list[str]:
         return self.class_names
