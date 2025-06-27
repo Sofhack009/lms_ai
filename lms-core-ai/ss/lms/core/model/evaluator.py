@@ -1,6 +1,11 @@
-from sklearn.metrics import classification_report, accuracy_score
+"""
+Author: LMS-AI Team
+Description: This module is part of the ss.lms.core package for structured student modeling and prediction.
+"""
+
 import numpy as np
 import logging
+from sklearn.metrics import classification_report, accuracy_score
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)

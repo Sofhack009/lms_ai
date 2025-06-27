@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from app.routers import session, profiling   # ✅ FIXED import
+from backend.app.routers import session, profiling   # ✅ FIXED import
 from backend.api.routes import content, student, training, predictor  # ← Include predictor
 from app.config import settings
 from ..api.routes import student, content, predictor, training, model

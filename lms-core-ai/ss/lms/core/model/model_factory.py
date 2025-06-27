@@ -1,3 +1,8 @@
+"""
+Author: LMS-AI Team
+Description: This module is part of the ss.lms.core package for structured student modeling and prediction.
+"""
+
 from tensorflow.keras import Sequential, Input
 from tensorflow.keras.layers import Dense, Dropout
 from tensorflow.keras.optimizers import Adam

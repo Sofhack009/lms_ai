@@ -1,3 +1,8 @@
+"""
+Author: LMS-AI Team
+Description: This module is part of the ss.lms.core package for structured student modeling and prediction.
+"""
+
 import yaml
 import os
 import logging
@@ -14,7 +19,7 @@ DEFAULT_CONFIG = {
     "batch_size": 32,
     "learning_rate": 0.001,
     "use_early_stopping": False,
-    "checkpoint_path": "model_checkpoint.h5",
+    "checkpoint_path": "model_checkpoint.keras",
     "tensorboard_log_dir": "logs",
     "shuffle": True,
     "random_seed": 42,
@@ -52,3 +57,17 @@ class ConfigLoader:
             else:
                 result[key] = value
         return result
+    
+    @staticmethod
+    def get_checkpoint_path(config: Dict) -> str:
+        """
+        Safely retrieves the model checkpoint path from the config.
+        Falls back to default if missing or of invalid type.
+        """
+        path = config.get("checkpoint_path")
+        if not isinstance(path, str) or not path.strip():
+            fallback = DEFAULT_CONFIG["checkpoint_path"]
+            logger.warning("Invalid or missing checkpoint_path in config. Falling back to default: %s", fallback)
+            return fallback
+        return path
+
