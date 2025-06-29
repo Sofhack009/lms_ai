@@ -85,3 +85,13 @@ def test_learning_path_generation():
 
 def test_env_config():
     assert config.settings is not None
+    
+def test_vector_prediction():
+    payload = {"features": [60, 70, 80, 90, 100]}
+    response = client.post("/", json=payload)
+    assert response.status_code in [200, 503]  # Depends on model availability
+
+def test_structured_prediction_missing_field():
+    payload = {"score_1": 60, "score_2": 70}
+    response = client.post("/predict", json=payload)
+    assert response.status_code in [400, 503]  # 400 if predictor ready, else 503

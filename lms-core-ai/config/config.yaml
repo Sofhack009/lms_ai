@@ -6,20 +6,20 @@ model:
   loss: "categorical_crossentropy"
   optimizer: "adam"
   epochs: 30
-  input_dim: 7
-  checkpoint_path: "model_checkpoint.h5"
+  input_dim: 5
+  checkpoint_path: "model_checkpoint.keras"
 
 data:
   train_path: "dataset/processed/weighted_scores.xlsx"
   test_path: "dataset/processed/test_dataset.xlsx"
   valid_path: "dataset/processed/weighted_scores.xlsx"
   label_column: "Student_Profile"
+  labels: ["A", "B", "C", "D"]
   batch_size: 16
   shuffle: true
   normalize: true
   validation_split: 0.2
   random_seed: 42
-  labels: ["A", "B", "C", "D"]
 
 callbacks:
   use_early_stopping: true
@@ -27,4 +27,3 @@ callbacks:
 
 eval:
   metrics: ["accuracy"]
-  #threshold: 0.5
