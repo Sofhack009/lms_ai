@@ -6,12 +6,25 @@ Description: Safe model loader with support for modern '.keras' format and fallb
 import os
 import logging
 from tensorflow.keras.models import load_model
+from ss.lms.core.model.config_loader import ModelConfig
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
 
-
 class ModelLoader:
+    @staticmethod
+    def load_from_config(config: ModelConfig):
+        """
+        Load model from path specified in ModelConfig.
+
+        Args:
+            config (ModelConfig): Pydantic model configuration containing checkpoint path.
+
+        Returns:
+            model (tf.keras.Model): Loaded model instance
+        """
+        return ModelLoader.load(config.checkpoint_path)
+
     @staticmethod
     def load(checkpoint_path: str):
         """
@@ -23,7 +36,6 @@ class ModelLoader:
         Returns:
             model (tf.keras.Model): Loaded model instance
         """
-        # Ensure extension is valid
         base_path, ext = os.path.splitext(checkpoint_path)
         valid_exts = [".keras", ".h5"]
 
@@ -31,7 +43,6 @@ class ModelLoader:
             logger.warning("Unsupported extension '%s'. Switching to '.keras'", ext)
             checkpoint_path = base_path + ".keras"
 
-        # Check if file exists, else fallback
         if not os.path.exists(checkpoint_path):
             fallback = base_path + ".keras"
             if os.path.exists(fallback):
@@ -42,3 +53,5 @@ class ModelLoader:
 
         logger.info("Loading model from: %s", checkpoint_path)
         return load_model(checkpoint_path)
+# End of file
+# This code provides a robust model loading mechanism that supports both '.keras' and '.h5

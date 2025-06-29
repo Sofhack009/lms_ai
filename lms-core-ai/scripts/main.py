@@ -2,9 +2,6 @@
 # -----------------------------------
 # Author: Lokesh / LMS-AI Team
 # Description: CLI interface to train or evaluate the structured neural network model using a YAML config.
-# Usage:
-#   python main.py -c config/config.yaml train 
-#   python main.py -c config/config.yaml evaluate 
 # -----------------------------------
 
 import argparse
@@ -25,36 +22,30 @@ def train(args):
 
     logger.info("Loading data...")
     dataloader = DataLoader(config)
-
     data_bundle = dataloader.load_data()
     train_ds = data_bundle.train_ds
     val_ds = data_bundle.val_ds
     num_classes = data_bundle.num_classes
     class_weights = data_bundle.class_weights
 
-    # Infer model input dimension from first training batch
+    # Infer input dimension from one batch
     input_dim = None
     for X_batch, _ in train_ds.take(1):  # type: ignore
         if X_batch is None:
             raise ValueError("Training dataset is empty")
         input_dim = X_batch.shape[1]
-
     if input_dim is None:
         raise ValueError("Unable to infer input dimension from training data")
 
-
     logger.info("Building model...")
-    model = ModelFactory(config, input_dim, num_classes).build_model() 
+    model = ModelFactory(config.model, input_dim, num_classes).build_model()
 
-    logger.info("Starting training for %d epochs...", config.get("epochs"))
+    logger.info("Starting training for %d epochs...", config.model.epochs)
     Trainer(model, train_ds, val_ds, config, class_weights).train()
-    logger.info("Training complete. Model saved to %s", config.get("checkpoint_path"))
-
+    logger.info("Training complete. Model saved to %s", config.model.checkpoint_path)
 
 def evaluate(args):
-    
     """Evaluate the trained model using validation set and print classification report."""
-
     logger = get_logger("evaluate")
     logger.info("Loading configuration from %s", args.config)
     config = ConfigLoader.load_config(args.config)
@@ -68,17 +59,17 @@ def evaluate(args):
     _, val_ds, _ = dataloader.load_data()
 
     logger.info("Evaluating model...")
-    evaluator = Evaluator(model, val_ds, dataloader.get_label_encoder())
+    evaluator = Evaluator(model, val_ds, config, label_encoder=dataloader.get_label_encoder())
     results = evaluator.evaluate()
 
-    # Accuracy
+    # Print accuracy
     accuracy = results.get("accuracy")
     if accuracy is not None:
         logger.info("Accuracy: %.4f", accuracy)
     else:
         logger.warning("No accuracy value returned.")
 
-    # Classification report
+    # Print classification report
     report = results.get("report", {})
     for label, metrics in report.items():
         if isinstance(metrics, dict):
@@ -89,7 +80,6 @@ def evaluate(args):
                 metrics.get("recall", 0.0),
                 metrics.get("f1-score", 0.0)
             )
-
 
 def main():
     """Entry point for command-line interface (CLI)."""
@@ -113,7 +103,6 @@ def main():
     else:
         parser.print_help()
         sys.exit(1)
-
 
 if __name__ == "__main__":
     main()

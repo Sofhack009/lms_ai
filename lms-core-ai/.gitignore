@@ -1,0 +1,111 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pkl
+*.pt
+*.h5
+
+# Virtual environments
+.venv/
+venv/
+
+# Jupyter
+*.ipynb
+.ipynb_checkpoints/
+
+# Logs
+*.log
+log/
+logs/
+backend_debug.log
+log.txt
+
+# Build / Packaging
+build/
+dist/
+*.egg-info/
+
+# Environment
+.env
+.env.*
+
+# IDEs
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Data (only ignore processed/checkpoints)
+dataset/processed/
+dataset/models/checkpoints/
+
+# Output artifacts
+model_checkpoint.keras
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

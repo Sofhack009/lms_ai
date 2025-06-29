@@ -144,6 +144,7 @@ async def general_exception_handler(request, exc: Exception) -> JSONResponse:
 
 # Run server
 if __name__ == "__main__":
+    # Change to the directory of this file
     os.chdir(Path(__file__).parent)
     logger.info("Starting LMS Backend API")
     uvicorn.run(

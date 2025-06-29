@@ -1,8 +1,6 @@
-# backend/api/routes/predictor.py
-
-from fastapi import APIRouter, HTTPException,  Request
+from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, root_validator
+from pydantic import BaseModel, Field, root_validator
 from typing import List, Union
 from backend.app.models.schema import StructuredInput
 from backend.app.schemas import ResultResponse
@@ -11,54 +9,52 @@ from ss.lms.core.preprocess.preprocessor import StudentProfilePreprocessor
 import os, traceback
 import logging
 
+# Initialize FastAPI router with a tag for automatic documentation grouping
 router = APIRouter(tags=["predictor"])
 logger = logging.getLogger(__name__)
 
 # ---------------------
-# Endpoint 1: Feature Vector Input
+# Request schema for raw feature vectors (1D or 2D list of floats)
 # ---------------------
 class PredictRequest(BaseModel):
-    features: Union[List[float], List[List[float]]]
+    features: Union[List[float], List[List[float]]] = Field(..., example=[[6, 7, 8, 5, 6]])
 
-    class Config:
-        schema_extra = {
-            "example": {"features": [[6, 7, 8, 5, 6]]}
-        }
-
+    # Normalize and validate incoming features using Pydantic v2's @model_validator
     @root_validator(pre=True, allow_reuse=True)
-    def normalize_input(cls, values):
+    def normalize_input(cls, values: dict):
         features = values.get("features")
 
-        # Reject None or empty
+        # Reject None or empty input
         if not features:
             raise ValueError("`features` cannot be empty")
 
-        # 1D case
+        # If input is 1D (e.g. [1, 2, 3, 4, 5]), convert to batch format
         if isinstance(features[0], (float, int)):
             values["features"] = [features]
         elif isinstance(features[0], list):
-            # Ensure each sublist is valid
+            # Check each row is valid
             for row in features:
                 if not all(isinstance(x, (float, int)) for x in row):
                     raise ValueError("Each feature must be numeric")
         else:
             raise ValueError("Invalid `features` format")
+
         return values
 
 # ---------------------
-# Pydantic Response Model
+# Response schema for predictions (label and confidence)
 # ---------------------
 class PredictionResponse(BaseModel):
     label: str
     confidence: float
 
 # ---------------------
-# Load Config Path (Safe for tests)
+# Load config path via environment or fallback to default
 # ---------------------
 CONFIG_PATH = os.getenv("PREDICTOR_CONFIG_PATH", "config/config.yaml")
 
 # ---------------------
-# Initialize Predictor Service
+# Initialize predictor service from config
 # ---------------------
 try:
     predictor_service = PredictorService(config_path=CONFIG_PATH)
@@ -67,12 +63,16 @@ except Exception as e:
     print(f"[WARNING] PredictorService not initialized: {e}")
 
 # ---------------------
-# Health Check Endpoint
+# Health check route for readiness probe or monitoring
 # ---------------------
 @router.get("/health")
 async def health_check():
     return {"status": "ok"}
 
+# ---------------------
+# POST endpoint for vector-based input prediction
+# Accepts 1D or 2D numeric arrays
+# ---------------------
 @router.post("/", response_model=List[PredictionResponse])
 async def predict_vector(request: PredictRequest):
     if predictor_service is None:
@@ -84,7 +84,8 @@ async def predict_vector(request: PredictRequest):
         raise HTTPException(status_code=500, detail=f"Prediction failed: {str(e)}")
 
 # ---------------------
-# Endpoint 2: Structured Profile Input
+# POST endpoint for structured profile input prediction
+# Accepts domain-specific input like score_1 to score_5
 # ---------------------
 @router.post("/predict", response_model=ResultResponse)
 def predict_profile(student: StructuredInput):
@@ -92,26 +93,22 @@ def predict_profile(student: StructuredInput):
         raise HTTPException(status_code=503, detail="Predictor not initialized")
 
     try:
-        preprocessor = StudentProfilePreprocessor(strict=True, auto_clip=False, raise_http=True)
-        processed = preprocessor.process(student.dict())
+        # Use the predictor service which handles preprocessing internally
+        result = predictor_service.predict_from_profile(student.dict())
 
-        # Step 1: Prepare input vector
-        input_vector = [[processed[f"score_{i}"] for i in range(1, 6)]]
-
-        # Step 2: Get model prediction (returns list of PredictionResponse)
-        prediction_result = predictor_service.predict(input_vector)[0]  # returns dict with label, confidence
-
-        # Step 3: Compute total or average score (optional)
-        avg_score = sum(processed[f"score_{i}"] for i in range(1, 6)) / 5
+        # Calculate average score for UI/reporting purposes
+        avg_score = sum(student.dict()[f"score_{i}"] for i in range(1, 6)) / 5
 
         return {
-            "label": prediction_result["label"],
-            "confidence": prediction_result["confidence"],
-            "user_id": processed.get("user_id", "anonymous"),
+            "label": result["prediction"],
+            "confidence": result["confidence"],
+            "user_id": student.dict().get("user_id", "anonymous"),
             "score": avg_score
         }
 
     except Exception as e:
-        import traceback
         traceback.print_exc()
         raise HTTPException(status_code=500, detail="Internal server error")
+# ---------------------
+# End of predictor routes
+# ---------------------

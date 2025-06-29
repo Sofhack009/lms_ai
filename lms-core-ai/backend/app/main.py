@@ -1,10 +1,9 @@
 from fastapi import FastAPI
 from backend.app.routers import session, profiling   # ✅ FIXED import
 from backend.api.routes import content, student, training, predictor  # ← Include predictor
-from app.config import settings
-from ..api.routes import student, content, predictor, training, model
-from .config import settings
-
+from backend.app.config import settings
+from backend.api.routes import student, content, predictor, training, model
+from backend.api.routes import predictor  # ← Import predictor router
 app = FastAPI(title=settings.PROJECT_NAME)
 
 # Register routes
