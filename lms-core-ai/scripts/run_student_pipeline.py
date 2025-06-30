@@ -18,6 +18,7 @@ if __name__ == "__main__":
     trainer.train(DATA_PATH)
 
     # Evaluate the model
+
     print("\n📊 Evaluating the model...")
     evaluator = Evaluator()
     report = evaluator.evaluate(DATA_PATH)
@@ -25,6 +26,7 @@ if __name__ == "__main__":
         print(f"{metric}: {scores}")
 
     # Predict a sample
+
     print("\n🔮 Making a prediction...")
     predictor = Predictor()
     sample_input = [12.4, 3.2, 1.1, 2.3]  # Make sure this matches your actual feature count
