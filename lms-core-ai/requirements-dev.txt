@@ -1,15 +1,46 @@
-# Development Tools
-jupyter>=1.0.0
-ipython>=7.0.0
-notebook>=6.4.0
-pytest-cov>=2.12.0
-pytest-asyncio>=0.15.0
-pytest-mock>=3.6.0
-black>=21.7b0
-isort>=5.9.0
-flake8>=3.9.0
-mypy>=0.910
-pre-commit>=2.15.0
-sphinx>=4.1.0
-sphinx-rtd-theme>=0.5.0 
+# requirements-dev.txt
+
+# === Core Scientific Stack ===
+numpy>=1.23
+pandas>=1.5
+scikit-learn>=1.2
+scipy>=1.10
+openpyxl>=3.1
+
+# === Neural Network / Deep Learning ===
+tensorflow>=2.11
+keras>=2.11
+
+# === Development Tools ===
+black>=23.0
+isort>=5.12.0
+flake8>=6.0.0
+mypy>=1.0
+pre-commit>=3.0.0
+
+# === Typing Support ===
+types-PyYAML>=6.0
+types-requests>=2.28
+
+# === Testing Tools ===
 pytest>=7.0
+pytest-cov>=4.0
+pytest-asyncio>=0.21
+pytest-mock>=3.11
+coverage>=6.0
+
+# === Notebooks / EDA ===
+jupyter>=1.0
+notebook>=6.5
+ipython>=8.0
+nbstripout>=0.6.0
+
+# === Documentation ===
+sphinx>=5.0
+sphinx-rtd-theme>=1.0.0
+
+# === Pydantic Schema Validation ===
+pydantic>=1.10,<2.0
+
+# Optional YAML parsing
+PyYAML>=6.0

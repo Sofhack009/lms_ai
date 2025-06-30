@@ -1,25 +1,29 @@
 model:
-  type: "neural_net"
+  type: "neural_net" # Options: "neural_net", "decision_tree", "random_forest", "svm"
+  model_name: "StudentPerformancePredictor"
+  input_shape: [5] # Number of features in the dataset
   hidden_units: [128, 64, 32]
   dropout: 0.4
   learning_rate: 0.0005
   loss: "categorical_crossentropy"
-  optimizer: "adam"
+  optimizer: "adam" # Options: "adam", "sgd", "rmsprop"
+  activation: "relu" # Options: "relu", "tanh", "sigmoid"
+  use_layer_norm: true 
   epochs: 30
-  input_dim: 7
-  checkpoint_path: "model_checkpoint.h5"
+  input_dim: 5
+  checkpoint_path: "model_checkpoint.keras"
 
 data:
   train_path: "dataset/processed/weighted_scores.xlsx"
   test_path: "dataset/processed/test_dataset.xlsx"
   valid_path: "dataset/processed/weighted_scores.xlsx"
   label_column: "Student_Profile"
+  labels: ["A", "B", "C", "D"]
   batch_size: 16
   shuffle: true
   normalize: true
   validation_split: 0.2
   random_seed: 42
-  labels: ["A", "B", "C", "D"]
 
 callbacks:
   use_early_stopping: true
@@ -27,4 +31,3 @@ callbacks:
 
 eval:
   metrics: ["accuracy"]
-  #threshold: 0.5

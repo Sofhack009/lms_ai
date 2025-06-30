@@ -20,3 +20,13 @@ def test_model_build_and_forward(model_config):
 
     output = model(dummy_input)
     assert output.shape[-1] == len(model_config['data']['labels']), "Output dim mismatch"
+
+def test_checkpoint_path_resolves():
+    config = {"checkpoint_path": "my_model.keras"}
+    assert ConfigLoader.get_checkpoint_path(config) == "my_model.keras"
+
+    config = {"checkpoint_path": None}
+    assert ConfigLoader.get_checkpoint_path(config) == "model_checkpoint.keras"
+
+    config = {}
+    assert ConfigLoader.get_checkpoint_path(config) == "model_checkpoint.keras"

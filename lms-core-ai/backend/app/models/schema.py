@@ -31,3 +31,10 @@ class StructuredInput(BaseModel):
 class ResultResponse(BaseModel):
     prediction: str = Field(..., description="Predicted suitable subject or category")
     confidence: float = Field(..., ge=0.0, le=1.0, description="Confidence score (0.0–1.0)")
+
+class ScoreOnlyInput(BaseModel):
+    score_1: float
+    score_2: float
+    score_3: float
+    score_4: float
+    score_5: float

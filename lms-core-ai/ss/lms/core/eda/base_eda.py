@@ -1,6 +1,13 @@
 """
 Exploratory Data Analysis (EDA) Module
-by : @anushka
+Author: @anushka
+
+BaseEDA handles standard EDA operations including:
+- Basic dataset insights
+- Class distributions
+- Missing values heatmap
+- Correlation matrix
+- Word cloud generation (for text data)
 """
 
 import logging
@@ -9,16 +16,12 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from wordcloud import WordCloud
 from typing import Optional
-import os
 
 # Logging Configuration
 logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 class BaseEDA:
-    """
-    BaseEDA handles standard EDA operations including basic info, 
-    class distribution, missing values, correlation matrix, and word cloud generation.
-    """
     def __init__(self, dataframe: pd.DataFrame, text_column: Optional[str] = None, label_column: Optional[str] = None):
         self.df = dataframe
         self.text_column = text_column
@@ -32,15 +35,10 @@ class BaseEDA:
             "missing_values": self.df.isnull().sum().to_string(),
             "statistical_summary": self.df.describe(include='all').to_string()
         }
-        
         if return_dict:
             return info
-        
-        logging.info(f"Shape of DataFrame: {info['shape']}")
-        logging.info(f"Column Names: {info['columns']}")
-        logging.info(f"Data Types:\n{info['dtypes']}")
-        logging.info(f"Missing Values:\n{info['missing_values']}")
-        logging.info(f"Statistical Summary:\n{info['statistical_summary']}")
+        for k, v in info.items():
+            logger.info(f"{k}:\n{v}")
         return None
 
     def plot_class_distribution(self) -> None:
@@ -52,7 +50,7 @@ class BaseEDA:
             plt.tight_layout()
             plt.show()
         else:
-            logging.warning("Label column not specified.")
+            logger.warning("Label column not specified.")
 
     def generate_wordcloud(self) -> None:
         if self.text_column:
@@ -65,7 +63,7 @@ class BaseEDA:
             plt.tight_layout()
             plt.show()
         else:
-            logging.info("Skipped: No text column provided.")
+            logger.info("Skipped: No text column provided.")
 
     def plot_missing_values(self) -> None:
         plt.figure(figsize=(10, 6))
@@ -81,4 +79,4 @@ class BaseEDA:
         sns.heatmap(corr, annot=True, cmap='coolwarm', fmt=".2f")
         plt.title("Feature Correlation Matrix")
         plt.tight_layout()
-        plt.show() 
+        plt.show()
