@@ -1,3 +1,9 @@
+# lms-core-ai/scripts/main.py
+# -----------------------------------
+# Author: Lokesh / LMS-AI Team
+# Description: CLI interface to train or evaluate the structured neural network model using a YAML config.
+# -----------------------------------
+
 import argparse
 import sys
 from ss.lms.core.utils.logger import get_logger
@@ -6,53 +12,64 @@ from ss.lms.core.model.dataloader import DataLoader
 from ss.lms.core.model.model_factory import ModelFactory
 from ss.lms.core.model.trainer import Trainer
 from ss.lms.core.model.evaluator import Evaluator
-from tensorflow.keras.models import load_model
+from ss.lms.core.model.model_loader import ModelLoader
 
 def train(args):
+    """Train the model using provided configuration."""
     logger = get_logger("train")
     logger.info("Loading configuration from %s", args.config)
     config = ConfigLoader.load_config(args.config)
 
     logger.info("Loading data...")
     dataloader = DataLoader(config)
-    train_ds, val_ds, num_classes = dataloader.load_data()
+    data_bundle = dataloader.load_data()
+    train_ds = data_bundle.train_ds
+    val_ds = data_bundle.val_ds
+    num_classes = data_bundle.num_classes
+    class_weights = data_bundle.class_weights
 
-    # Infer input dimension from training data
-    for X_batch, _ in train_ds.take(1):
+    # Infer input dimension from one batch
+    input_dim = None
+    for X_batch, _ in train_ds.take(1):  # type: ignore
+        if X_batch is None:
+            raise ValueError("Training dataset is empty")
         input_dim = X_batch.shape[1]
+    if input_dim is None:
+        raise ValueError("Unable to infer input dimension from training data")
 
     logger.info("Building model...")
-    model = ModelFactory(config, input_dim, num_classes).build_model()
+    model = ModelFactory(config.model, input_dim, num_classes).build_model()
 
-    logger.info("Starting training for %d epochs...", config.get("epochs"))
-    Trainer(model, train_ds, val_ds, config).train()
-    logger.info("Training complete. Model saved to %s", config.get("checkpoint_path"))
-
+    logger.info("Starting training for %d epochs...", config.model.epochs)
+    Trainer(model, train_ds, val_ds, config, class_weights).train()
+    logger.info("Training complete. Model saved to %s", config.model.checkpoint_path)
 
 def evaluate(args):
+    """Evaluate the trained model using validation set and print classification report."""
     logger = get_logger("evaluate")
     logger.info("Loading configuration from %s", args.config)
     config = ConfigLoader.load_config(args.config)
 
-    logger.info("Loading model...")
-    model = load_model(config.get("checkpoint_path"))
+    logger.info("Loading model from checkpoint...")
+    checkpoint_path = ConfigLoader.get_checkpoint_path(config)
+    model = ModelLoader.load(checkpoint_path)
 
     logger.info("Loading evaluation data...")
     dataloader = DataLoader(config)
     _, val_ds, _ = dataloader.load_data()
 
     logger.info("Evaluating model...")
-    evaluator = Evaluator(model, val_ds, dataloader.get_label_encoder())
+    evaluator = Evaluator(model, val_ds, config, label_encoder=dataloader.get_label_encoder())
     results = evaluator.evaluate()
 
-    # Extract accuracy
+    # Print accuracy
     accuracy = results.get("accuracy")
     if accuracy is not None:
         logger.info("Accuracy: %.4f", accuracy)
     else:
         logger.warning("No accuracy value returned.")
 
-    # Log detailed classification report
+    # Print classification report
     report = results.get("report", {})
     for label, metrics in report.items():
         if isinstance(metrics, dict):
@@ -64,10 +81,10 @@ def evaluate(args):
                 metrics.get("f1-score", 0.0)
             )
 
-
 def main():
+    """Entry point for command-line interface (CLI)."""
     parser = argparse.ArgumentParser(
-        description="ss-lms-core AI: train and evaluate your model"
+        description="ss-lms-core AI: Train or evaluate a student modeling network"
     )
     parser.add_argument(
         "-c", "--config", default="config/config.yaml",
@@ -86,7 +103,6 @@ def main():
     else:
         parser.print_help()
         sys.exit(1)
-
 
 if __name__ == "__main__":
     main()

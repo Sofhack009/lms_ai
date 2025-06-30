@@ -1,6 +1,8 @@
 import pytest
 import pandas as pd
-from ss.lms.core.model.dataloader import DataLoader
+import numpy as np
+import tensorflow as tf
+from ss.lms.core.model.dataloader import DataLoader, DataBundle
 
 @pytest.fixture
 def config():
@@ -10,28 +12,40 @@ def config():
             'label_column': 'Profile Category'
         },
         'batch_size': 16,
-        'shuffle': False
+        'shuffle': False,
+        'random_seed': 42,
+        'validation_split': 0.2,
+        'normalize': True
     }
 
-def test_load_data(config):
-    # Load dataset via DataLoader
-    dataset, num_classes = DataLoader(config).load_data()
+@pytest.fixture
+def fake_dataframe():
+    return pd.DataFrame({
+        'feature_1': np.random.rand(50),
+        'feature_2': np.random.rand(50),
+        'feature_3': np.random.rand(50),
+        'Profile Category': np.random.choice(['A', 'B', 'C', 'D'], size=50)
+    })
 
-    # Read data directly
-    df = pd.read_excel(config['data']['train_path'])
-    label_col = config['data']['label_column']
+def test_load_data(monkeypatch, config, fake_dataframe):
+    monkeypatch.setattr(pd, "read_excel", lambda *args, **kwargs: fake_dataframe)
 
-    # Ensure label column exists
-    assert label_col in df.columns
+    loader = DataLoader(config)
+    bundle: DataBundle = loader.load_data()
+    X, y = next(iter(bundle.train_ds))
 
-    # Determine expected feature count
-    expected_features = df.select_dtypes(include='number').drop(columns=[label_col]).shape[1]
+    # ✅ TensorFlow-safe assertions
+    tf.debugging.assert_all_finite(X, message="NaNs or Infs found in input features")
+    tf.debugging.assert_equal(tf.rank(X), 2, message="Input must be 2D tensor")
+    tf.debugging.assert_greater(tf.shape(X)[1], tf.constant(0), message="No input features found")
+    tf.debugging.assert_equal(tf.shape(y)[1], 4, message="Expected one-hot labels with 4 classes")
 
-    # Grab one batch
-    batch = next(iter(dataset))
-    X, y = batch
+    assert X.shape[1] == 3
+    assert y.shape[1] == 4
+    assert not np.any(tf.math.is_nan(X).numpy())
+    assert X.shape[0] <= config['batch_size']
 
-    # Assert shapes
-    assert X.shape[1] == expected_features, "Mismatch in number of input features"
-    assert y.shape[1] == num_classes, "Mismatch in number of label classes"
-    assert len(X) <= config['batch_size'], "Batch size exceeded"
+    class_names = loader.get_class_names()
+    assert set(class_names) == {'A', 'B', 'C', 'D'}
+    assert bundle.num_classes == len(class_names)
+    assert isinstance(bundle.train_ds, tf.data.Dataset)

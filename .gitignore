@@ -1,19 +1,159 @@
-/.venv
-/.spyproject
-/lms-core-ai/frontend/node_modules
-/lms-core-ai/frontend/node_modules
-/lms-core-ai/frontend/node_modules
-/lms-core-ai/frontend/node_modules
+# ----------------------
+# Python bytecode & cache
+# ----------------------
+__pycache__/
+*.py[cod]
+
+# ----------------------
+# Python packaging
+# ----------------------
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+*.tar.gz
+
+# ----------------------
+# Virtual environments
+# ----------------------
+.venv/
+venv/
+
+# ----------------------
+# Jupyter Notebook
+# ----------------------
+.ipynb_checkpoints
+*.ipynb
+
+# ----------------------
+# Logs
+# ----------------------
+*.log
+log/
+logs/
+lms-core-ai/backend_debug.log
+lms-core-ai/log.txt
+server_debug.log
+
+# ----------------------
+# Data outputs
+# ----------------------
+lms-core-ai/dataset/processed/
+lms-core-ai/dataset/models/checkpoints/
+dataset/models/checkpoints/
+
+# ----------------------
+# Environment variables
+# ----------------------
+.env
+.env.*
+
+# ----------------------
+# IDE / Editor settings
+# ----------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ----------------------
+# Node.js (frontend)
+# ----------------------
+lms-core-ai/frontend/node_modules/
+lms-core-ai/frontend/dist/
+
+# ----------------------
+# Miscellaneous
+# ----------------------
+*.pkl
+*.pt
+*.h5
 *.ps1
-/lms-core-ai/frontend/node_modules
-/lms-core-ai/frontend
-/lms-core-ai/frontend/node_modules/.bin
-/lms-core-ai/frontend/node_modules
-/lms-core-ai/frontend/node_modules
+*.toml
 *.cjs
 *.map
 *.mjs
-/lms-core-ai/frontend/node_modules
-/lms-core-ai/dataset/processed
 
-/lms-core-ai/logs
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
