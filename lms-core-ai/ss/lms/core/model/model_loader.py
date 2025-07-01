@@ -26,6 +26,21 @@ class ModelLoader:
         return ModelLoader.load(config.checkpoint_path)
 
     @staticmethod
+    def load_latest_model(checkpoint_dir: str):
+        models = [f for f in os.listdir(checkpoint_dir) if f.startswith("model_v") and f.endswith(".keras")]
+        if not models:
+            raise FileNotFoundError("No versioned models found.")
+        latest = sorted(models, key=lambda x: int(x.split("_v")[-1].split(".")[0]))[-1]
+        return load_model(os.path.join(checkpoint_dir, latest))
+
+    @staticmethod
+    def load_by_version(checkpoint_dir: str, version: int):
+        file = os.path.join(checkpoint_dir, f"model_v{version}.keras")
+        if not os.path.exists(file):
+            raise FileNotFoundError(f"Model version {version} not found.")
+        return load_model(file)
+    
+    @staticmethod
     def load(checkpoint_path: str):
         """
         Loads a Keras model from the given path, with fallback to '.keras' if needed.
@@ -53,5 +68,6 @@ class ModelLoader:
 
         logger.info("Loading model from: %s", checkpoint_path)
         return load_model(checkpoint_path)
+    
 # End of file
 # This code provides a robust model loading mechanism that supports both '.keras' and '.h5

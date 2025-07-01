@@ -1,10 +1,4 @@
-# Application Dependencies
-fastapi>=0.68.0
-uvicorn[standard]>=0.15.0
-python-dotenv>=0.19.0
-# For logging
-python-json-logger>=2.0.0
-
-# Install the local ss-lms-core library in editable mode
-# This makes changes to the library code available to the app without reinstalling
--e .
+pydantic==2.11.7
+pydantic-settings==2.10.1
+pydantic_core==2.33.2
+pydantic-settings==2.10.1

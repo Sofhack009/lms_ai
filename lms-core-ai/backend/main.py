@@ -12,7 +12,7 @@ import uvicorn
 from pydantic import BaseModel
 import json
 from datetime import datetime
-from backend.api.routes import student_router, content_router, training_router, predictor_router, predictor
+from backend.api.routes import student_router, content_router, training_router, predictor_router, predictor, model_version
 from backend.api.routes.model import router as model_router
 from backend.core.config import settings
 
@@ -52,6 +52,7 @@ app.include_router(training_router, prefix=f"{settings.API_V1_STR}/training", ta
 app.include_router(predictor_router, prefix=f"{settings.API_V1_STR}/predict", tags=["predictor"])
 app.include_router(model_router, prefix=f"{settings.API_V1_STR}/model", tags=["model"])
 app.include_router(predictor.router, prefix="/predictor")
+app.include_router(model_version.router, prefix=f"{settings.API_V1_STR}/model/version", tags=["model_version"])
 
 # Utility to load JSON files
 def load_json_file(filename: str) -> dict:
