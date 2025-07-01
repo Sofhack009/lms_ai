@@ -7,7 +7,7 @@ import os
 from io import StringIO
 
 # Replace this with actual import path to your Trainer
-from backend.app.core.trainer import Trainer  
+from backend.core.trainer import Trainer  
 
 
 
