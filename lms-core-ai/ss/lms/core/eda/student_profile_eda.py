@@ -63,7 +63,7 @@ class StudentResponseEDA(BaseEDA):
                 student_result: Dict[str, Any] = {'Student_ID': idx}
                 for cat in main_categories:
                     sub_cols = [col for col in self.raw_df.columns if col[0] == cat]
-                    sub_values = student_row[sub_cols] if sub_cols else []
+                    sub_values = student_row[sub_cols] if sub_cols else pd.Series(dtype=float)
                     sub_sum = sub_values.sum() if len(sub_cols) else 0
                     total_possible = len(sub_cols) * 4
                     percentage = (sub_sum / total_possible) * 100 if total_possible > 0 else 0

@@ -1,6 +1,7 @@
 """
 Base interface for LLM services in the LMS system.
 """
+import numpy as np
 from abc import ABC, abstractmethod
 from typing import Any, Dict, List, Optional, Union
 from pathlib import Path

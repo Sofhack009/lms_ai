@@ -3,7 +3,7 @@ import pandas as pd
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
-from typing import Union, List, Dict
+from typing import List, Optional
 import joblib
 import logging
 
@@ -16,7 +16,7 @@ class PreprocessService:
     """
 
     def __init__(self, numerical_features: List[str], categorical_features: List[str], 
-                 scaler_path: str = None, encoder_path: str = None):
+                 scaler_path: Optional[str] = None, encoder_path: Optional[str] = None):
         self.numerical_features = numerical_features
         self.categorical_features = categorical_features
         self.scaler_path = scaler_path
