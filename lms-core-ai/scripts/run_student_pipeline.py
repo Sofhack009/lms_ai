@@ -6,7 +6,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from backend.services.student.trainer import Trainer
 from backend.services.student.evaluator import Evaluator
-from backend.app.services.student.predictor import Predictor
+from backend.app.services.predictor import PredictorService as Predictor
 
 
 DATA_PATH = "dataset/processed/train_dataset.xlsx"
@@ -22,8 +22,7 @@ if __name__ == "__main__":
     print("\n📊 Evaluating the model...")
     evaluator = Evaluator()
     report = evaluator.evaluate(DATA_PATH)
-    for metric, scores in report.items():
-        print(f"{metric}: {scores}")
+    print(report)
 
     # Predict a sample
 
@@ -32,5 +31,5 @@ if __name__ == "__main__":
     sample_input = [12.4, 3.2, 1.1, 2.3]  # Make sure this matches your actual feature count
     prediction = predictor.predict(sample_input)
     print("Prediction Output:")
-    print(f"  Predicted Class: {prediction['predicted_class']}")
-    print(f"  Confidence Score: {prediction['confidence']}")
+    print(f"  Predicted Class: {prediction[0]}")
+    print(f"  Confidence Score: {prediction[1]}")
