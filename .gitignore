@@ -13,7 +13,8 @@
 *.cjs
 *.map
 *.mjs
+/lms-core-ai/ss_lms_core.egg-info/
 /lms-core-ai/frontend/node_modules
 /lms-core-ai/dataset/processed
-
+.vscode
 /lms-core-ai/logs
