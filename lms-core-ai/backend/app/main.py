@@ -1,6 +1,6 @@
 from fastapi import FastAPI
-from ..api.routes import student, content, predictor, training, model
-from .config import settings
+from backend.api.routes import student, content, predictor, training, model
+from backend.app.config import settings
 
 app = FastAPI(title=settings.PROJECT_NAME)
 

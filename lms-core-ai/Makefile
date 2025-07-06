@@ -1,54 +1,76 @@
-.PHONY: setup-dev setup-prod run-dev run-prod clean clean-frontend
+## Makefile
 
-# Development setup
+This Makefile streamlines development and production tasks, supporting version-tagged artifacts.
+
+````makefile
+# Makefile for Shiksha-Sutram-LMS-AI-Core
+
+# Variables (override via CLI):
+MODEL_VERSION ?= v1
+PYTHON = python
+PIP = pip
+VENV_DIR = .venv
+NODE_CMD = npm
+UI_DIR = frontend
+BACKEND_DIR = lms-core-ai/backend
+
+targets: help
+
+#################################
+# Setup
+#################################
+
+# Setup development environment
 setup-dev:
-	python -m venv .venv
-	.venv\Scripts\activate && pip install -r requirements.txt
-	cd frontend && npm install
+	$(PYTHON) -m venv $(VENV_DIR)
+	. $(VENV_DIR)/bin/activate && $(PIP) install -r requirements.txt -r requirements-dev.txt
+	cd $(UI_DIR) && $(NODE_CMD) install
 
-# Production setup
-setup-prod:
-	python -m venv .venv
-	.venv\Scripts\activate && pip install -r requirements.txt
-	cd frontend && npm install && npm run build
+# Setup production environment (build assets)
+setup-prod: setup-dev
+	cd $(UI_DIR) && $(NODE_CMD) install && $(NODE_CMD) run build
 
-# Run development environment
+#################################
+# Run
+#################################
+
+# Run backend and frontend for development
 run-dev:
-	@echo "Starting development servers..."
-	@echo "Backend server running at http://localhost:8000"
-	@echo "Frontend server running at http://localhost:3000"
-	@start cmd /k "cd backend && .venv\Scripts\activate && uvicorn main:app --reload --host 0.0.0.0 --port 8000"
-	@start cmd /k "cd frontend && npm start"
+	@echo "Starting backend on http://localhost:8000"
+	@cd $(BACKEND_DIR) && . $(VENV_DIR)/bin/activate && uvicorn app.main:app --reload --host 0.0.0.0 --port 8000 &
+	@echo "Starting frontend on http://localhost:3000"
+	@cd $(UI_DIR) && $(NODE_CMD) start
 
-# Run production environment
+# Run production servers
 run-prod:
-	@echo "Starting production servers..."
-	@echo "Backend server running at http://localhost:8000"
-	@echo "Frontend server running at http://localhost:3000"
-	@start cmd /k "cd backend && .venv\Scripts\activate && uvicorn main:app --host 0.0.0.0 --port 8000 --workers 4"
-	@start cmd /k "cd frontend && npm run build && serve -s build"
+	@echo "Deploying backend on port 8000"
+	@cd $(BACKEND_DIR) && . $(VENV_DIR)/bin/activate && uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4 &
+	@echo "Serving frontend build"
+	serve -s $(UI_DIR)/build
 
-# Clean up
+#################################
+# Clean
+#################################
+
 clean:
-	rm -rf .venv
-	rm -rf frontend/node_modules
-	rm -rf frontend/build
-	find . -type d -name "__pycache__" -exec rm -r {} +
+	rm -rf $(VENV_DIR)
+	rm -rf $(UI_DIR)/node_modules
+	rm -rf $(UI_DIR)/build
+	find . -type d -name "__pycache__" -exec rm -rf {} +
 	find . -type f -name "*.pyc" -delete
 
-# Clean and reinstall frontend
-clean-frontend:
-	@echo "Cleaning frontend dependencies..."
-	cd frontend && rm -rf node_modules package-lock.json
-	cd frontend && npm cache clean --force
-	cd frontend && npm install
-
+#################################
 # Help
+#################################
+
 help:
-	@echo "Available commands:"
-	@echo "  make setup-dev       - Set up development environment"
-	@echo "  make setup-prod      - Set up production environment"
-	@echo "  make run-dev         - Run development servers"
-	@echo "  make run-prod        - Run production servers"
-	@echo "  make clean           - Clean up all generated files"
-	@echo "  make clean-frontend  - Clean and reinstall frontend dependencies" 
+	@echo "Available make targets:"
+	@echo "  setup-dev    - Create venv, install deps, install UI"
+	@echo "  setup-prod   - Build UI after setup-dev"
+	@echo "  run-dev      - Launch backend & frontend dev servers"
+	@echo "  run-prod     - Launch servers in production mode"
+	@echo "  clean        - Remove virtualenv, caches, builds"
+"```
+
+````
+# End of Makefile

@@ -6,32 +6,6 @@
 
 > An intelligent Learning Management System leveraging Neural Networks and LLMs for student profiling, content recommendation, and personalized feedback.
 
-## 🚀 Quick Start
-
-```bash
-# Clone and enter the repo
-git clone https://github.com/your-org/shiksha-sutram-lms-ai-core.git
-cd shiksha-sutram-lms-ai-core
-
-# (Optional) Create virtual environment
-python3 -m venv venv && source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements/dev.txt
-
-# Copy and configure environment variables
-cp .env.example .env  # edit .env as needed
-
-# Setup the project using setup.py
-python setup.py develop
-
-# Start backend server
-cd backend && uvicorn main:app --reload
-
-# Start inference API
-uvicorn fastapi_app.app:app --reload
-```
-
 ## 📝 Prerequisites
 
 * Python 3.9+
