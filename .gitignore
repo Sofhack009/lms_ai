@@ -15,6 +15,6 @@
 *.mjs
 /lms-core-ai/ss_lms_core.egg-info/
 /lms-core-ai/frontend/node_modules
-/lms-core-ai/dataset/processed
+/lms-core-ai/dataset/
 .vscode
 /lms-core-ai/logs
