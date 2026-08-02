@@ -54,10 +54,30 @@
 
 ## 🧪 Testing
 
-Run the full test suite with coverage reporting:
+Tests are implemented with pytest and pytest-cov.
 
-```bash
-pytest --cov=ss
+Run all tests:
+
+pytest tests/ --disable-warnings
+
+Coverage report:
+
+pytest --cov=backend --cov=ss --cov-report=term-missing
+
+Key test modules:
+
+tests/test_dataloader.py: Verifies data loading, normalization, batching.
+
+tests/test_model.py & test_model_factory.py: Model-building and forward-pass.
+
+tests/test_trainer.py: Trainer behavior.
+
+tests/test_api.py: FastAPI unit tests covering prediction, profile, and learning-path routes.
+
+tests/test_integration_predict.py: End-to-end profile analysis integration tests.
+
+Aim for 80%+ coverage on core ML and API layers.
+
 ```
 
 ## 🤝 Contributing

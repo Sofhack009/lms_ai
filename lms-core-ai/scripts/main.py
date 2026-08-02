@@ -15,7 +15,10 @@ def train(args):
 
     logger.info("Loading data...")
     dataloader = DataLoader(config)
-    train_ds, val_ds, num_classes = dataloader.load_data()
+    data_bundle = dataloader.load_data()
+    train_ds = data_bundle.train_ds
+    val_ds = data_bundle.val_ds
+    num_classes = data_bundle.num_classes
 
     # Infer input dimension from training data
     for X_batch, _ in train_ds.take(1):

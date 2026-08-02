@@ -22,8 +22,12 @@ if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
 # Now we can import our modules
+<<<<<<< HEAD
+from backend.api.routes import student_router, content_router, training_router, predictor_router
+=======
 from backend.api.routes import student_router, content_router, training_router
 from backend.api.routes.model import router as model_router
+>>>>>>> ec38aca14ece14b38df240f01e7794c7b8750169
 from backend.core.config import settings
 
 # Configure logging
@@ -75,9 +79,16 @@ app.include_router(
 )
 
 app.include_router(
+    predictor_router, 
+    prefix=f"{settings.API_V1_STR}/predict", 
+    tags=["predictor"]
+)
+
+app.include_router(
     model_router,
     prefix=f"{settings.API_V1_STR}/model",
     tags=["model"]
+
 )
 
 # Load mock ML model responses
