@@ -1,0 +1,6 @@
+{
+  "python.analysis.extraPaths": [
+    "./lms-core-ai/backend"
+  ],
+  "python.pythonPath": ".venv/bin/python"
+}
