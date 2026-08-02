@@ -1,9 +1,17 @@
 from fastapi import FastAPI
+<<<<<<< HEAD
 
 from backend.api.routes import student, content, predictor, training, model
 from backend.app.config import settings
 from app.routers import session, profiling
 
+=======
+from backend.app.routers import session, profiling   # ✅ FIXED import
+from backend.api.routes import content, student, training, predictor  # ← Include predictor
+from backend.app.config import settings
+from backend.api.routes import student, content, predictor, training, model
+from backend.api.routes import predictor  # ← Import predictor router
+>>>>>>> LMSDB-66-Model-Versioning-and-Dynamic-Loader
 app = FastAPI(title=settings.PROJECT_NAME)
 
 # LMSDB-28 routes

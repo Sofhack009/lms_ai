@@ -50,4 +50,7 @@ setup(
             "ss-train=scripts.main:main",
         ],
     },
+
+
+    
 ) 

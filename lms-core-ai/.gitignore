@@ -1,35 +1,44 @@
-# Byte-compiled / optimized / DLL files
+# Python
 __pycache__/
 *.py[cod]
-*.class
+*.pkl
+*.pt
+*.h5
 
 # Virtual environments
-.venv/
+.lms-env/
 venv/
+
+# Jupyter
+*.ipynb
+.ipynb_checkpoints/
+
+# Logs
+*.log
+log/
+logs/
+backend_debug.log
+log.txt
+
+# Build / Packaging
+build/
+dist/
+*.egg-info/
+
+# Environment
 .env
 .env.*
 
-# Jupyter Notebook checkpoints
-.ipynb_checkpoints
-
-# Model artifacts
-*.h5
-*.pt
-*.pkl
-
-# VSCode / PyCharm
+# IDEs
 .vscode/
 .idea/
-
-# Logs
-log/
-*.log
-
-# OS files
 .DS_Store
 Thumbs.db
-dev_1.txt
 
-#setup/file
-*.toml
-dist/
+# Data (only ignore processed/checkpoints)
+dataset/processed/
+dataset/models/checkpoints/
+
+# Output artifacts
+model_checkpoint.keras
+

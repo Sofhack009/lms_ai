@@ -2,7 +2,7 @@
 
 import pytest
 from fastapi.testclient import TestClient
-from backend.main import app
+from backend.app.main import app
 from backend.api.routes.predictor import predictor_service
 from backend.app import config
 
@@ -16,7 +16,7 @@ expected_dim = predictor_service.input_dim
 # ----------------------------
 @pytest.mark.parametrize("endpoint", [
     "/api/v1/predict/health",
-    "/"
+    "/predictor/predict",
 ])
 def test_health_endpoints(endpoint):
     response = client.get(endpoint)
@@ -85,3 +85,13 @@ def test_learning_path_generation():
 
 def test_env_config():
     assert config.settings is not None
+    
+def test_vector_prediction():
+    payload = {"features": [60, 70, 80, 90, 100]}
+    response = client.post("/", json=payload)
+    assert response.status_code in [200, 503]  # Depends on model availability
+
+def test_structured_prediction_missing_field():
+    payload = {"score_1": 60, "score_2": 70}
+    response = client.post("/predictor/predict", json=payload)
+    assert response.status_code in [400, 503]  # 400 if predictor ready, else 503
