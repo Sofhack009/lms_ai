@@ -1,0 +1,73 @@
+![Build Status](https://img.shields.io/github/actions/workflow/status/your-org/shiksha-sutram-lms-ai-core/ci.yml?branch=main)
+![Coverage](https://img.shields.io/codecov/c/gh/your-org/shiksha-sutram-lms-ai-core)
+![License](https://img.shields.io/github/license/your-org/shiksha-sutram-lms-ai-core)
+
+# Shiksha Sutram: AI-Powered LMS Core
+
+> An intelligent Learning Management System leveraging Neural Networks and LLMs for student profiling, content recommendation, and personalized feedback.
+
+## 📝 Prerequisites
+
+* Python 3.9+
+* Docker & Docker Compose (optional)
+* Git
+
+## ⚙️ Configuration
+
+1. Edit `config/config.yaml` to set paths (`train_path`, `label_path`), model hyperparameters, and checkpoint settings.
+2. Update `.env` for database URLs, API keys, and other secrets.
+
+## 📂 Project Structure
+
+```
+├── backend/                  # Core FastAPI backend
+├── fastapi_app/             # Inference service
+├── ml_pipeline/             # Training & evaluation scripts
+├── config/                  # YAML configuration
+├── dataset/                 # Raw and processed data
+├── docs/                    # Architecture & model docs
+├── notebooks/               # Exploratory analysis
+├── services/                # LLM & recommendation modules
+├── ss/                      # Core LMS AI library
+├── tests/                   # Pytest suite
+├── model_checkpoint.h5      # Trained model artifact
+├── docker-compose.yml       # Orchestration for services
+├── setup.py                 # Project installation script
+└── README.md                # This document
+```
+
+## 🎯 Key Features
+
+* **Student Profiling**: Neural Network + LLM-based profiling engine
+* **Content Recommendation**: AI-driven learning path suggestions
+* **Feedback Generation**: Automated feedback via LLMs
+* **Inference API**: FastAPI endpoints for real-time predictions
+* **Modular Design**: Clear separation of concerns (API, core lib, pipelines)
+* **Testing & CI**: Pytest suite + GitHub Actions integration
+
+## 📈 Roadmap
+
+* [ ] TF Serving integration for scalable inference
+* [ ] Batch-processing queue for high-throughput predictions
+* [ ] UI dashboard for monitoring student progress
+* [ ] Enhanced metrics & Prometheus exporters
+
+## 🧪 Testing
+
+Run the full test suite with coverage reporting:
+
+```bash
+pytest --cov=ss
+```
+
+## 🤝 Contributing
+
+1. Fork the repo and create a branch (`feature/XYZ`)
+2. Commit your changes and push to your working branch.
+3. Open a Pull Request against `feature/development` and request a review
+
+Please follow our [Code of Conduct](docs/code_of_conduct.md) and review the [Contributing Guidelines](docs/contributing.md).
+
+## 📞 Contact & License
+
+For questions or support, reach out to team memeber on slack, jira.

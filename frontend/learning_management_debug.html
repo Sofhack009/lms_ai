@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Management System (Debug Mode)</title>
+    <style>
+        /* ... existing styles ... */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-content {
+            padding: 20px;
+            display: none;
+        }
+
+        .section.active .section-content {
+            display: block;
+        }
+
+        /* Debug-specific styles */
+        .debug-panel {
+            background: #2c3e50;
+            color: #fff;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .debug-panel h2 {
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+
+        .debug-info {
+            background: #34495e;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 5px 0;
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        .debug-log {
+            max-height: 200px;
+            overflow-y: auto;
+            background: #1a1a1a;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .debug-log-entry {
+            margin: 5px 0;
+            padding: 5px;
+            border-bottom: 1px solid #333;
+        }
+
+        .debug-log-entry.info { color: #3498db; }
+        .debug-log-entry.success { color: #2ecc71; }
+        .debug-log-entry.warning { color: #f1c40f; }
+        .debug-log-entry.error { color: #e74c3c; }
+
+        .state-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+
+        .state-active { background-color: #2ecc71; }
+        .state-inactive { background-color: #e74c3c; }
+
+        /* Form styles with debug feedback */
+        .form-group {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .form-group.valid::after {
+            content: '✓';
+            color: #2ecc71;
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .form-group.invalid::after {
+            content: '✗';
+            color: #e74c3c;
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* Existing styles continue... */
+        .checkbox-group {
+            margin: 10px 0;
+        }
+
+        .checkbox-item {
+            margin: 8px 0;
+            padding: 5px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .checkbox-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .checkbox-item.checked {
+            background-color: #e8f4f8;
+        }
+
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .result-block {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            margin-top: 15px;
+            font-family: monospace;
+        }
+
+        .content-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .content-item {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 10px;
+            transition: transform 0.3s;
+        }
+
+        .content-item:hover {
+            transform: translateX(5px);
+        }
+
+        .learning-path {
+            background: #e8f4f8;
+            border-radius: 4px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .path-item {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .path-item:hover {
+            transform: translateX(5px);
+        }
+
+        .arrow {
+            transition: transform 0.3s;
+        }
+
+        .section.active .arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Add new styles for API status */
+        .api-status {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            padding: 10px;
+            border-radius: 4px;
+            background: #2c3e50;
+            color: white;
+            font-size: 12px;
+            z-index: 1000;
+        }
+
+        .api-status.connected { background: #27ae60; }
+        .api-status.disconnected { background: #c0392b; }
+        .api-status.loading { background: #f39c12; }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Profile Analysis Results Styles */
+        .profile-analysis-section {
+            background: #f4f6f9;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin: 20px 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .profile-analysis-header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .profile-analysis-content {
+            padding: 25px;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .profile-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .profile-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+        }
+
+        .confidence-meter {
+            background: #ecf0f1;
+            border-radius: 20px;
+            height: 20px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .confidence-fill {
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.5s ease-in-out;
+        }
+
+        .learning-style-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .style-item {
+            background: #fff;
+            padding: 12px;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .style-label {
+            color: #34495e;
+            font-weight: 500;
+        }
+
+        .style-value {
+            color: #3498db;
+            font-weight: 600;
+        }
+
+        .recommendations-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .recommendations-list li {
+            background: #fff;
+            margin: 8px 0;
+            padding: 12px 15px;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .recommendations-list li:before {
+            content: "•";
+            color: #3498db;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .profile-timestamp {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            text-align: right;
+            margin-top: 15px;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .profile-action-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .profile-action-btn.primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .profile-action-btn.secondary {
+            background: #ecf0f1;
+            color: #2c3e50;
+        }
+
+        .profile-action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group-with-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group-with-button label {
+            flex-shrink: 0;
+        }
+
+        .form-group-with-button .input-with-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .form-group-with-button input {
+            flex-grow: 1;
+        }
+
+        #train-btn {
+            background: #27ae60;
+            padding: 8px 15px;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        #train-btn:hover {
+            background: #229954;
+        }
+
+        .input-wrapper {
+            width: 100%;
+        }
+
+        .train-message {
+            margin-top: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            min-height: 20px; /* Prevents layout shift */
+        }
+
+        /* Section-specific backgrounds */
+        #profile-section .section-content {
+            background-color: #f2f8ff;
+        }
+
+        /* Content Generation Styles */
+        .content-generation-section {
+            background: #fefcf5;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin: 20px 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .content-generation-section .section-header {
+            background: linear-gradient(135deg, #2c3e50, #e74c3c);
+            color: white;
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .content-generation-section .section-header:hover {
+            background: linear-gradient(135deg, #34495e, #c0392b);
+        }
+
+        .content-generation-section .section-content {
+            display: none;
+            padding: 0;
+        }
+
+        .content-generation-section.active .section-content {
+            display: block;
+        }
+
+        .content-generation-section .arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .content-generation-section.active .arrow {
+            transform: rotate(180deg);
+        }
+
+        .content-header {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .subject-filters {
+            display: flex;
+            gap: 10px;
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .subject-filter-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            background: #ecf0f1;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+        }
+
+        .subject-filter-btn.active {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .subject-filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Add new styles for content generation */
+        .error-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #e74c3c;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .profile-action-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px 20px;
+            font-size: 1em;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 768px) {
+            .profile-actions {
+                flex-direction: column;
+            }
+            
+            .profile-action-btn {
+                width: 100%;
+            }
+        }
+
+        .profile-creation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: start;
+            margin-bottom: 20px;
+        }
+
+        .weighted-scores-group h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .weighted-scores-group .form-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .weighted-scores-group label {
+            flex-basis: 70%;
+            font-size: 14px;
+        }
+
+        .weighted-scores-group input {
+            flex-basis: 25%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-align: center;
+        }
+        
+        #total-score {
+            font-weight: bold;
+            background-color: #ecf0f1;
+        }
+
+        .assessment-table-container {
+            margin-bottom: 20px;
+            max-height: 450px;
+            overflow-y: auto;
+            border: 1px solid #e0e0e0;
+            padding: 15px;
+            background-color: #fdfdfd;
+            border-radius: 8px;
+        }
+
+        .assessment-table-container table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #ddd;
+        }
+
+        .assessment-table-container th, 
+        .assessment-table-container td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .assessment-table-container th {
+            background-color: #f8f9fa;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+
+        .assessment-table-container td:first-child {
+            font-weight: 500;
+            color: #34495e;
+            vertical-align: middle;
+            text-align: center;
+        }
+        
+        .assessment-options .option-item {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .assessment-options .option-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .assessment-options input[type="radio"] {
+            margin-right: 8px;
+        }
+
+        .category-cognitive { background-color: #eaf2f8; }
+        .category-learning-fit { background-color: #e8f6f3; }
+        .category-behavioral { background-color: #fef5e7; }
+        .category-motivational { background-color: #fdedec; }
+        .category-creativity { background-color: #f4ecf7; }
+
+        /* Learning Path Section */
+        #path-section .section-content {
+            background-color: #f5fef7;
+        }
+
+        .learning-path {
+            background: #e8f4f8;
+            border-radius: 4px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Add API Status Indicator -->
+    <div class="api-status" id="api-status">
+        <span class="status-icon"></span>
+        <span class="status-text">Connecting to API...</span>
+    </div>
+
+    <div class="container">
+        <h1 style="text-align: center; margin-bottom: 30px; color: #2c3e50;">
+            Learning Management System (Debug Mode)
+        </h1>
+
+        <!-- Debug Panel -->
+        <div class="debug-panel">
+            <h2>Debug Information</h2>
+            <div class="debug-info">
+                <strong>Current State:</strong>
+                <span id="debug-state">Initializing...</span>
+            </div>
+            <div class="debug-info">
+                <strong>Profile Status:</strong>
+                <span id="debug-profile-status">
+                    <span class="state-indicator state-inactive"></span>
+                    No Profile Created
+                </span>
+            </div>
+            <div class="debug-info">
+                <strong>Content Items:</strong>
+                <span id="debug-content-count">0</span>
+            </div>
+            <div class="debug-log" id="debug-log">
+                <div class="debug-log-entry info">System initialized</div>
+            </div>
+        </div>
+
+        <!-- Student Profile Section -->
+        <div class="section" id="profile-section">
+            <div class="section-header" onclick="toggleSection('profile-section')">
+                <h2>Student Profile Creation</h2>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="section-content">
+                <form id="profile-form" onsubmit="handleProfileSubmit(event)">
+                    <div class="form-group form-group-with-button">
+                        <label for="student-name">Student Name:</label>
+                        <div class="input-wrapper">
+                            <div class="input-with-button">
+                                <input type="text" id="student-name" required 
+                                       oninput="validateInput(this, 'name')"
+                                       onblur="validateInput(this, 'name')">
+                                <button type="button" onclick="handleTrainModel()" id="train-btn">Train</button>
+                            </div>
+                            <div id="train-message" class="train-message"></div>
+                        </div>
+                    </div>
+
+                    <div class="profile-creation-grid">
+                        <div class="assessment-table-container">
+                            <h3>Learning Style Assessment:</h3>
+                            <table>
+                                <thead>
+                                    <tr class="category-cognitive">
+                                        <td rowspan="6">Cognitive Ability</td>
+                                        <td>Academic Strengths and Weaknesses</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="academic" value="1" checked><span>Understands main ideas but struggles with step-by-step procedures.</span></div>
+                                            <div class="option-item"><input type="radio" name="academic" value="2"><span>Good at solving problems but forgets formulas.</span></div>
+                                            <div class="option-item"><input type="radio" name="academic" value="3"><span>Finds basic concepts challenging and needs extra help.</span></div>
+                                            <div class="option-item"><input type="radio" name="academic" value="4"><span>Comfortable with most aspects.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-cognitive">
+                                        <td>Quiz Scores</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="quiz_scores" value="1" checked><span>Consistently scores below 50%.</span></div>
+                                            <div class="option-item"><input type="radio" name="quiz_scores" value="2"><span>Scores between 50-75%.</span></div>
+                                            <div class="option-item"><input type="radio" name="quiz_scores" value="3"><span>Scores between 75-90%.</span></div>
+                                            <div class="option-item"><input type="radio" name="quiz_scores" value="4"><span>Consistently scores above 90%.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-cognitive">
+                                        <td>Confidence Level</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="confidence" value="1" checked><span>Not at all confident, avoids participation.</span></div>
+                                            <div class="option-item"><input type="radio" name="confidence" value="2"><span>Not very confident, hesitant to ask questions.</span></div>
+                                            <div class="option-item"><input type="radio" name="confidence" value="3"><span>Somewhat confident, participates when comfortable.</span></div>
+                                            <div class="option-item"><input type="radio" name="confidence" value="4"><span>Very confident, actively engages and asks questions.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-cognitive">
+                                        <td>Problem-Solving Skills</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="problem_solving" value="1" checked><span>Needs step-by-step guidance for most problems.</span></div>
+                                            <div class="option-item"><input type="radio" name="problem_solving" value="2"><span>Can solve with some hints or examples.</span></div>
+                                            <div class="option-item"><input type="radio" name="problem_solving" value="3"><span>Solves most problems independently but struggles with complex ones.</span></div>
+                                            <div class="option-item"><input type="radio" name="problem_solving" value="4"><span>Can solve complex problems independently and creatively.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-cognitive">
+                                        <td>Memory Retention Rate</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="memory" value="1" checked><span>Forgets concepts shortly after learning.</span></div>
+                                            <div class="option-item"><input type="radio" name="memory" value="2"><span>Retains information if reviewed multiple times.</span></div>
+                                            <div class="option-item"><input type="radio" name="memory" value="3"><span>Good retention with occasional review.</span></div>
+                                            <div class="option-item"><input type="radio" name="memory" value="4"><span>Excellent retention, remembers details long-term.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-cognitive">
+                                        <td>Self-Assessment Scores</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="self_assessment" value="1" checked><span>Believes they need significant improvement.</span></div>
+                                            <div class="option-item"><input type="radio" name="self_assessment" value="2"><span>Thinks they meet the basic expectations.</span></div>
+                                            <div class="option-item"><input type="radio" name="self_assessment" value="3"><span>Feels they are doing well in most areas.</span></div>
+                                            <div class="option-item"><input type="radio" name="self_assessment" value="4"><span>Confident they are exceeding expectations.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-learning-fit">
+                                        <td rowspan="3">Learning Style Fit</td>
+                                        <td>Preferred Learning Style</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="preferred_style" value="1" checked><span>Learns best through pictures, diagrams, videos.</span></div>
+                                            <div class="option-item"><input type="radio" name="preferred_style" value="2"><span>Learns best by listening.</span></div>
+                                            <div class="option-item"><input type="radio" name="preferred_style" value="3"><span>Learns best by doing.</span></div>
+                                            <div class="option-item"><input type="radio" name="preferred_style" value="4"><span>Learns best by reading and writing.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-learning-fit">
+                                        <td>Visual vs Verbal Preference</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="visual_verbal" value="1" checked><span>Learns best visually (pictures, diagrams).</span></div>
+                                            <div class="option-item"><input type="radio" name="visual_verbal" value="2"><span>Learns best verbally (reading, hearing).</span></div>
+                                            <div class="option-item"><input type="radio" name="visual_verbal" value="3"><span>Learns well both ways.</span></div>
+                                            <div class="option-item"><input type="radio" name="visual_verbal" value="4"><span>Struggles both visually and verbally.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-learning-fit">
+                                        <td>Subject Preferences</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="subject_preference" value="1" checked><span>Likes Math more than Science.</span></div>
+                                            <div class="option-item"><input type="radio" name="subject_preference" value="2"><span>Likes Science more than Math.</span></div>
+                                            <div class="option-item"><input type="radio" name="subject_preference" value="3"><span>Likes both equally.</span></div>
+                                            <div class="option-item"><input type="radio" name="subject_preference" value="4"><span>Doesn't enjoy either.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-behavioral">
+                                        <td rowspan="7">Behavioral Discipline</td>
+                                        <td>Attention Span</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="attention_span" value="1" checked><span>Focuses for a long time.</span></div>
+                                            <div class="option-item"><input type="radio" name="attention_span" value="2"><span>Focuses for a while but needs breaks.</span></div>
+                                            <div class="option-item"><input type="radio" name="attention_span" value="3"><span>Gets easily distracted.</span></div>
+                                            <div class="option-item"><input type="radio" name="attention_span" value="4"><span>Very hard to focus.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-behavioral">
+                                        <td>Homework Submission Timeliness</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="homework_timeliness" value="1" checked><span>Always on time.</span></div>
+                                            <div class="option-item"><input type="radio" name="homework_timeliness" value="2"><span>Usually on time but sometimes late.</span></div>
+                                            <div class="option-item"><input type="radio" name="homework_timeliness" value="3"><span>Often late.</span></div>
+                                            <div class="option-item"><input type="radio" name="homework_timeliness" value="4"><span>Rarely submitted.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-behavioral">
+                                        <td>Classroom Participation</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="participation" value="1" checked><span>Often raises hand, asks questions.</span></div>
+                                            <div class="option-item"><input type="radio" name="participation" value="2"><span>Participates when asked.</span></div>
+                                            <div class="option-item"><input type="radio" name="participation" value="3"><span>Mostly listens.</span></div>
+                                            <div class="option-item"><input type="radio" name="participation" value="4"><span>Feels uncomfortable participating.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-behavioral">
+                                        <td>Focus Level in Class</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="focus_level" value="1" checked><span>Pays attention throughout.</span></div>
+                                            <div class="option-item"><input type="radio" name="focus_level" value="2"><span>Focuses but mind sometimes wanders.</span></div>
+                                            <div class="option-item"><input type="radio" name="focus_level" value="3"><span>Finds it hard to focus.</span></div>
+                                            <div class="option-item"><input type="radio" name="focus_level" value="4"><span>Struggles to focus entirely.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-behavioral">
+                                        <td>Need for Repetition</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="repetition" value="1" checked><span>Understands quickly without repetition.</span></div>
+                                            <div class="option-item"><input type="radio" name="repetition" value="2"><span>Needs some repetition.</span></div>
+                                            <div class="option-item"><input type="radio" name="repetition" value="3"><span>Needs a lot of repetition.</span></div>
+                                            <div class="option-item"><input type="radio" name="repetition" value="4"><span>Repetition does not help much.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-behavioral">
+                                        <td>Completion Rate of Assignments</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="completion_rate" value="1" checked><span>Always finishes.</span></div>
+                                            <div class="option-item"><input type="radio" name="completion_rate" value="2"><span>Usually finishes.</span></div>
+                                            <div class="option-item"><input type="radio" name="completion_rate" value="3"><span>Finishes some.</span></div>
+                                            <div class="option-item"><input type="radio" name="completion_rate" value="4"><span>Rarely finishes.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-behavioral">
+                                        <td>Behavioral Consistency</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="consistency" value="1" checked><span>Consistently engaged.</span></div>
+                                            <div class="option-item"><input type="radio" name="consistency" value="2"><span>Usually engaged.</span></div>
+                                            <div class="option-item"><input type="radio" name="consistency" value="3"><span>Inconsistent engagement.</span></div>
+                                            <div class="option-item"><input type="radio" name="consistency" value="4"><span>Often not engaged.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-motivational">
+                                        <td rowspan="6">Motivation & Emotional</td>
+                                        <td>Emotional State</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="emotional_state" value="1" checked><span>Feels positive and interested.</span></div>
+                                            <div class="option-item"><input type="radio" name="emotional_state" value="2"><span>Sometimes worried or frustrated.</span></div>
+                                            <div class="option-item"><input type="radio" name="emotional_state" value="3"><span>Often unmotivated.</span></div>
+                                            <div class="option-item"><input type="radio" name="emotional_state" value="4"><span>Quite stressed or upset.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-motivational">
+                                        <td>Motivation Trends</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="motivation_trends" value="1" checked><span>Motivated by subject interest.</span></div>
+                                            <div class="option-item"><input type="radio" name="motivation_trends" value="2"><span>Motivated by grades and praise.</span></div>
+                                            <div class="option-item"><input type="radio" name="motivation_trends" value="3"><span>Motivation fluctuates.</span></div>
+                                            <div class="option-item"><input type="radio" name="motivation_trends" value="4"><span>Not motivated.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-motivational">
+                                        <td>Stress Level</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="stress_level" value="1" checked><span>Rarely stressed.</span></div>
+                                            <div class="option-item"><input type="radio" name="stress_level" value="2"><span>Sometimes stressed (exams).</span></div>
+                                            <div class="option-item"><input type="radio" name="stress_level" value="3"><span>Often stressed.</span></div>
+                                            <div class="option-item"><input type="radio" name="stress_level" value="4"><span>Very stressed.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-motivational">
+                                        <td>Energy Levels</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="energy_levels" value="1" checked><span>High energy.</span></div>
+                                            <div class="option-item"><input type="radio" name="energy_levels" value="2"><span>Steady energy.</span></div>
+                                            <div class="option-item"><input type="radio" name="energy_levels" value="3"><span>Fluctuating energy.</span></div>
+                                            <div class="option-item"><input type="radio" name="energy_levels" value="4"><span>Low energy.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-motivational">
+                                        <td>Help-Seeking Behavior</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="help_seeking" value="1" checked><span>Asks for help immediately when struggling.</span></div>
+                                            <div class="option-item"><input type="radio" name="help_seeking" value="2"><span>Tries on own first, asks when stuck.</span></div>
+                                            <div class="option-item"><input type="radio" name="help_seeking" value="3"><span>Rarely asks for help.</span></div>
+                                            <div class="option-item"><input type="radio" name="help_seeking" value="4"><span>Avoids asking for help.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-motivational">
+                                        <td>Improvement Trends</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="improvement_trends" value="1" checked><span>Constantly improving.</span></div>
+                                            <div class="option-item"><input type="radio" name="improvement_trends" value="2"><span>Gradual improvement.</span></div>
+                                            <div class="option-item"><input type="radio" name="improvement_trends" value="3"><span>No improvement.</span></div>
+                                            <div class="option-item"><input type="radio" name="improvement_trends" value="4"><span>Understanding has decreased.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-creativity">
+                                        <td rowspan="6">Creativity & Social</td>
+                                        <td>Curiosity Index</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="curiosity" value="1" checked><span>Very curious and asks a lot.</span></div>
+                                            <div class="option-item"><input type="radio" name="curiosity" value="2"><span>Somewhat curious.</span></div>
+                                            <div class="option-item"><input type="radio" name="curiosity" value="3"><span>Rarely curious.</span></div>
+                                            <div class="option-item"><input type="radio" name="curiosity" value="4"><span>Not curious at all.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-creativity">
+                                        <td>Team Collaboration Skills</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="collaboration" value="1" checked><span>Works very well with others.</span></div>
+                                            <div class="option-item"><input type="radio" name="collaboration" value="2"><span>Works well in teams.</span></div>
+                                            <div class="option-item"><input type="radio" name="collaboration" value="3"><span>Prefers working alone.</span></div>
+                                            <div class="option-item"><input type="radio" name="collaboration" value="4"><span>Struggles in teams.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-creativity">
+                                        <td>Creativity Score</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="creativity_score" value="1" checked><span>Highly creative.</span></div>
+                                            <div class="option-item"><input type="radio" name="creativity_score" value="2"><span>Sometimes creative.</span></div>
+                                            <div class="option-item"><input type="radio" name="creativity_score" value="3"><span>Follows standard ways.</span></div>
+                                            <div class="option-item"><input type="radio" name="creativity_score" value="4"><span>Finds creative thinking difficult.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-creativity">
+                                        <td>Adaptability to New Topics</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="adaptability" value="1" checked><span>Quickly adapts and enjoys learning new topics.</span></div>
+                                            <div class="option-item"><input type="radio" name="adaptability" value="2"><span>Learns new topics but needs time.</span></div>
+                                            <div class="option-item"><input type="radio" name="adaptability" value="3"><span>Struggles with new topics.</span></div>
+                                            <div class="option-item"><input type="radio" name="adaptability" value="4"><span>Finds it hard to adapt.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-creativity">
+                                        <td>Language Proficiency</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="language_proficiency" value="1" checked><span>Understands language well.</span></div>
+                                            <div class="option-item"><input type="radio" name="language_proficiency" value="2"><span>Some minor struggles.</span></div>
+                                            <div class="option-item"><input type="radio" name="language_proficiency" value="3"><span>Difficulty understanding.</span></div>
+                                            <div class="option-item"><input type="radio" name="language_proficiency" value="4"><span>Major struggles with language.</span></div>
+                                        </td>
+                                    </tr>
+                                    <tr class="category-creativity">
+                                        <td>Preferred Feedback Tone</td>
+                                        <td class="assessment-options">
+                                            <div class="option-item"><input type="radio" name="feedback_tone" value="1" checked><span>Likes direct improvement feedback.</span></div>
+                                            <div class="option-item"><input type="radio" name="feedback_tone" value="2"><span>Likes encouraging feedback.</span></div>
+                                            <div class="option-item"><input type="radio" name="feedback_tone" value="3"><span>Likes balanced feedback.</span></div>
+                                            <div class="option-item"><input type="radio" name="feedback_tone" value="4"><span>Likes gentle supportive feedback.</span></div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="weighted-scores-group">
+                            <h3>Manual Score Input:</h3>
+                            <div class="form-group">
+                                <label for="cognitive-score">1. Cognitive Ability Weighted Score</label>
+                                <input type="number" id="cognitive-score" class="score-input" min="1" max="10" value="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="learning-style-score">2. Learning Style Fit Weighted Score</label>
+                                <input type="number" id="learning-style-score" class="score-input" min="1" max="10" value="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="behavioral-score">3. Behavioral Discipline Weighted Score</label>
+                                <input type="number" id="behavioral-score" class="score-input" min="1" max="10" value="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="motivation-score">4. Motivation & Emotional Weighted Score</label>
+                                <input type="number" id="motivation-score" class="score-input" min="1" max="10" value="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="creativity-score">5. Creativity & Social Weighted Score</label>
+                                <input type="number" id="creativity-score" class="score-input" min="1" max="10" value="5">
+                            </div>
+                            <hr style="margin: 15px 0;">
+                            <div class="form-group">
+                                <label for="total-score">6. (Auto) Total Score calculation</label>
+                                <input type="number" id="total-score" readonly disabled>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" id="profile-submit-btn">Generate Profile</button>
+                </form>
+                <div id="profile-result" class="result-block" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Add this after the profile-section div -->
+        <div class="profile-analysis-section" id="profile-analysis-section" style="display: none;">
+            <div class="profile-analysis-header">
+                <h2>Profile Analysis Results</h2>
+                <span class="profile-timestamp" id="profile-timestamp"></span>
+            </div>
+            <div class="profile-analysis-content">
+                <div class="profile-grid">
+                    <div class="profile-card">
+                        <h3>Student Information</h3>
+                        <div id="student-info-content"></div>
+                    </div>
+                    <div class="profile-card">
+                        <h3>Profile Category</h3>
+                        <div id="profile-category-content"></div>
+                        <div class="confidence-meter">
+                            <div class="confidence-fill" id="confidence-fill"></div>
+                        </div>
+                        <div id="confidence-score"></div>
+                    </div>
+                </div>
+
+                <div class="profile-card">
+                    <h3>Learning Style Analysis</h3>
+                    <div class="learning-style-grid" id="learning-style-grid"></div>
+                </div>
+
+                <div class="profile-card">
+                    <h3>Personalized Recommendations</h3>
+                    <ul class="recommendations-list" id="recommendations-list"></ul>
+                </div>
+
+                <div class="profile-actions">
+                    <button class="profile-action-btn primary" onclick="generateLearningPath()">Generate Learning Path</button>
+                    <button class="profile-action-btn primary" onclick="handleContentGeneration()">Create Content</button>
+                    <button class="profile-action-btn secondary" onclick="downloadProfile()">Download Profile</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Update the content-generation-section div -->
+        <div class="content-generation-section" id="content-generation-section" style="display: none;">
+            <div class="section-header" onclick="toggleSection('content-generation-section')">
+                <h2>AI-Generated Content</h2>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="content-header">
+                    <span class="profile-timestamp" id="content-timestamp"></span>
+                </div>
+                
+                <div class="subject-filters">
+                    <button class="subject-filter-btn active" onclick="filterContent('all')">All Subjects</button>
+                    <button class="subject-filter-btn" onclick="filterContent('math')">Mathematics</button>
+                    <button class="subject-filter-btn" onclick="filterContent('science')">Science</button>
+                    <button class="subject-filter-btn" onclick="filterContent('social')">Social Studies</button>
+                </div>
+
+                <div class="content-grid" id="content-grid">
+                    <!-- Content will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="loading-overlay" id="content-loading">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <h3>Generating Content...</h3>
+                <p>Our AI is creating personalized content for you</p>
+            </div>
+        </div>
+
+
+        <!-- Learning Path Section -->
+        <div class="section" id="path-section">
+            <div class="section-header" onclick="toggleSection('path-section')">
+                <h2>Learning Path Viewer</h2>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="section-content">
+                <button onclick="generateLearningPath()" id="generate-path-btn">Generate Learning Path</button>
+                <div id="learning-path" class="learning-path" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Debug logging system
+        const debugLog = {
+            log: function(message, type = 'info') {
+                const logEntry = document.createElement('div');
+                logEntry.className = `debug-log-entry ${type}`;
+                logEntry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+                document.getElementById('debug-log').appendChild(logEntry);
+                document.getElementById('debug-log').scrollTop = document.getElementById('debug-log').scrollHeight;
+            },
+            updateState: function(state) {
+                document.getElementById('debug-state').textContent = state;
+                this.log(`State changed to: ${state}`);
+            },
+            updateProfileStatus: function(hasProfile) {
+                const status = document.getElementById('debug-profile-status');
+                const indicator = status.querySelector('.state-indicator');
+                if (hasProfile) {
+                    indicator.className = 'state-indicator state-active';
+                    status.innerHTML = indicator.outerHTML + ' Profile Created';
+                } else {
+                    indicator.className = 'state-indicator state-inactive';
+                    status.innerHTML = indicator.outerHTML + ' No Profile Created';
+                }
+            },
+            updateContentCount: function(count) {
+                document.getElementById('debug-content-count').textContent = count;
+            }
+        };
+
+        // Mock data storage with debug logging
+        let studentProfile = null;
+        let contentList = [];
+
+        // Learning paths for different profile types
+        const learningPaths = {
+            "Basic Learner": [
+                "Watch animated intro videos",
+                "Practice 3 easy examples",
+                "Take a short quiz",
+                "Review key concepts",
+                "Complete basic exercises"
+            ],
+            "Good Learner": [
+                "Watch topic video",
+                "Do practice exercises",
+                "Take short quiz",
+                "Review advanced concepts",
+                "Complete medium difficulty exercises"
+            ],
+            "Intermediate Learner": [
+                "Read topic notes",
+                "Do exercises",
+                "Revise concepts",
+                "Complete advanced problems",
+                "Work on mini-projects"
+            ],
+            "Expert Learner": [
+                "Skip basics",
+                "Work on advanced problem sets",
+                "Build a mini project",
+                "Create a tutorial",
+                "Solve complex challenges"
+            ]
+        };
+
+        // Input validation
+        function validateInput(input, type) {
+            const formGroup = input.closest('.form-group');
+            if (input.value.trim().length > 0) {
+                formGroup.classList.add('valid');
+                formGroup.classList.remove('invalid');
+                debugLog.log(`Validated ${type} input: ${input.value}`, 'success');
+            } else {
+                formGroup.classList.add('invalid');
+                formGroup.classList.remove('valid');
+                debugLog.log(`Invalid ${type} input`, 'warning');
+            }
+        }
+
+        // Checkbox state update
+        function updateCheckboxState(checkbox) {
+            const checkboxItem = checkbox.closest('.checkbox-item');
+            if (checkbox.checked) {
+                checkboxItem.classList.add('checked');
+                debugLog.log(`Selected: ${checkbox.value}`, 'success');
+            } else {
+                checkboxItem.classList.remove('checked');
+                debugLog.log(`Deselected: ${checkbox.value}`, 'info');
+            }
+        }
+
+        // Toggle section visibility
+        function toggleSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            const arrow = section.querySelector('.arrow');
+            
+            // Toggle active class
+            section.classList.toggle('active');
+            
+            // Update arrow rotation
+            if (section.classList.contains('active')) {
+                arrow.style.transform = 'rotate(180deg)';
+            } else {
+                arrow.style.transform = 'rotate(0deg)';
+            }
+            
+            // Log the toggle action
+            debugLog.log(`Toggled section: ${sectionId}`, 'info');
+        }
+
+        // API Configuration
+        const API_CONFIG = {
+            baseUrl: 'http://localhost:5000', // Backend API URL
+            endpoints: {
+                profile: '/api/profile/analyze',
+                learningPath: '/api/learning-path/generate'
+            }
+        };
+
+        // API Status Management
+        const apiStatus = {
+            element: document.getElementById('api-status'),
+            setStatus: function(status, message) {
+                this.element.className = `api-status ${status}`;
+                this.element.querySelector('.status-text').textContent = message;
+                debugLog.log(`API Status: ${message}`, status === 'connected' ? 'success' : 'warning');
+            },
+            showLoading: function() {
+                this.element.className = 'api-status loading';
+                this.element.innerHTML = `
+                    <span class="loading-spinner"></span>
+                    <span class="status-text">Processing...</span>
+                `;
+            }
+        };
+
+        // Mock API Service
+        const apiService = {
+            async analyzeProfile(profileData) {
+                apiStatus.showLoading();
+                try {
+                    debugLog.log(`Sending profile data to backend: ${JSON.stringify(profileData)}`, 'info');
+                    
+                    const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.profile}`, {
+                        method: 'POST',
+                        headers: { 
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(profileData)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    debugLog.log(`Received profile analysis: ${JSON.stringify(result)}`, 'success');
+                    return result;
+                } catch (error) {
+                    debugLog.log(`API Error: ${error.message}`, 'error');
+                    throw error;
+                }
+            },
+
+            async generateLearningPath(profileType) {
+                apiStatus.showLoading();
+                try {
+                    debugLog.log(`Requesting learning path for profile: ${profileType}`, 'info');
+                    
+                    const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.learningPath}`, {
+                        method: 'POST',
+                        headers: { 
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({ profile_type: profileType })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    debugLog.log(`Received learning path: ${JSON.stringify(result)}`, 'success');
+                    return result.path_data;
+                } catch (error) {
+                    debugLog.log(`API Error: ${error.message}`, 'error');
+                    throw error;
+                }
+            }
+        };
+
+        // Update profile submission handler
+        async function handleProfileSubmit(event) {
+            event.preventDefault();
+            debugLog.updateState('Processing Profile Submission');
+            
+            const name = document.getElementById('student-name').value;
+            const responses = [];
+            const assessmentDiv = document.querySelector('.assessment-table-container');
+            const checkedRadios = assessmentDiv.querySelectorAll('input[type="radio"]:checked');
+            
+            checkedRadios.forEach(radio => {
+                const questionTitle = radio.closest('tr').querySelector('td:nth-child(2)').textContent;
+                const optionText = radio.nextElementSibling.textContent;
+                responses.push(`${questionTitle}: ${optionText} (Weight: ${radio.value})`);
+            });
+
+            try {
+                const profileData = {
+                    name: name,
+                    responses: responses,
+                    timestamp: new Date().toISOString()
+                };
+
+                debugLog.log(`Submitting profile data to backend API`, 'info');
+                const analysisResult = await apiService.analyzeProfile(profileData);
+                
+                // Store profile with ML analysis
+                studentProfile = {
+                    ...profileData,
+                    profile: analysisResult.profile_type,
+                    ml_analysis: analysisResult.ml_analysis
+                };
+
+                // Update debug panel
+                debugLog.updateProfileStatus(true);
+                debugLog.updateState('Profile Created with ML Analysis');
+                apiStatus.setStatus('connected', 'Profile Analyzed Successfully');
+
+                // Display the new profile analysis section
+                displayProfileAnalysis(studentProfile, analysisResult);
+            } catch (error) {
+                debugLog.log(`Profile analysis failed: ${error.message}`, 'error');
+                apiStatus.setStatus('disconnected', 'Profile Analysis Failed');
+                alert('Failed to analyze profile. Please try again.');
+            }
+        }
+
+        // Add new function to display profile analysis
+        function displayProfileAnalysis(profile, analysis) {
+            const analysisSection = document.getElementById('profile-analysis-section');
+            analysisSection.style.display = 'block';
+
+            // Update timestamp
+            document.getElementById('profile-timestamp').textContent = 
+                `Generated on ${new Date().toLocaleString()}`;
+
+            // Update student info
+            document.getElementById('student-info-content').innerHTML = `
+                <p><strong>Name:</strong> ${profile.name}</p>
+                <p><strong>Profile Type:</strong> ${profile.profile}</p>
+                <p><strong>Assessment Responses:</strong></p>
+                <ul>${profile.responses.map(r => `<li>${r}</li>`).join('')}</ul>
+            `;
+
+            // Update profile category and confidence
+            document.getElementById('profile-category-content').textContent = profile.profile;
+            const confidenceScore = (analysis.ml_analysis.confidence_score * 100).toFixed(1);
+            document.getElementById('confidence-fill').style.width = `${confidenceScore}%`;
+            document.getElementById('confidence-score').textContent = 
+                `Confidence Score: ${confidenceScore}%`;
+
+            // Update learning style grid
+            const styleGrid = document.getElementById('learning-style-grid');
+            styleGrid.innerHTML = Object.entries(analysis.ml_analysis.learning_style)
+                .map(([style, value]) => `
+                    <div class="style-item">
+                        <span class="style-label">${style}</span>
+                        <span class="style-value">${(value * 100).toFixed(1)}%</span>
+                    </div>
+                `).join('');
+
+            // Update recommendations
+            const recommendationsList = document.getElementById('recommendations-list');
+            recommendationsList.innerHTML = Object.entries(analysis.ml_analysis.recommended_approach)
+                .map(([key, value]) => `
+                    <li><strong>${key.replace(/_/g, ' ').toUpperCase()}:</strong> ${value}</li>
+                `).join('');
+
+            // Scroll to the analysis section
+            analysisSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Add function to download profile
+        function downloadProfile() {
+            if (!studentProfile) return;
+            
+            const profileData = {
+                ...studentProfile,
+                download_timestamp: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(profileData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `student_profile_${studentProfile.name.replace(/\s+/g, '_')}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Handle content form submission
+        function handleContentSubmit(event) {
+            event.preventDefault();
+            debugLog.updateState('Processing Content Submission');
+            
+            const title = document.getElementById('topic-title').value;
+            const description = document.getElementById('topic-description').value;
+
+            debugLog.log(`Content submission - Title: ${title}`, 'info');
+
+            // Add to content list
+            contentList.push({
+                title: title,
+                description: description,
+                timestamp: new Date().toISOString()
+            });
+
+            // Update debug panel
+            debugLog.updateContentCount(contentList.length);
+            debugLog.updateState('Content Added');
+
+            // Update display
+            updateContentList();
+            
+            // Reset form
+            event.target.reset();
+            document.querySelectorAll('.form-group').forEach(group => {
+                group.classList.remove('valid', 'invalid');
+            });
+        }
+
+        // Update content list display
+        function updateContentList() {
+            const contentListDiv = document.getElementById('content-list');
+            contentListDiv.innerHTML = contentList.map(content => `
+                <div class="content-item">
+                    <h3>${content.title}</h3>
+                    <p>${content.description}</p>
+                    <small>Added: ${new Date(content.timestamp).toLocaleString()}</small>
+                </div>
+            `).join('');
+        }
+
+        // Update learning path generation
+        async function generateLearningPath() {
+            debugLog.updateState('Generating Learning Path');
+            
+            if (!studentProfile) {
+                debugLog.log('Attempted to generate path without profile', 'error');
+                alert('Please create a student profile first!');
+                return;
+            }
+
+            try {
+                const pathData = await apiService.generateLearningPath(studentProfile.profile);
+                
+                const pathDiv = document.getElementById('learning-path');
+                pathDiv.style.display = 'block';
+                pathDiv.innerHTML = `
+                    <h3>Learning Path for ${studentProfile.name} (${studentProfile.profile})</h3>
+                    <div class="path-details">
+                        <p><strong>Path Type:</strong> ${pathData.path_type}</p>
+                        <p><strong>Content Type:</strong> ${pathData.recommendations.content_type}</p>
+                        <p><strong>Pace:</strong> ${pathData.recommendations.pace}</p>
+                        <p><strong>Difficulty:</strong> ${pathData.recommendations.difficulty}</p>
+                        <p><strong>Revision Frequency:</strong> ${pathData.recommendations.revision_frequency}</p>
+                    </div>
+                    <div class="path-steps">
+                        ${pathData.steps.map((step, index) => `
+                            <div class="path-item">
+                                <strong>Step ${index + 1}:</strong> ${step}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+
+                debugLog.updateState('Learning Path Generated');
+                apiStatus.setStatus('connected', 'Learning Path Generated');
+            } catch (error) {
+                debugLog.log(`Learning path generation failed: ${error.message}`, 'error');
+                apiStatus.setStatus('disconnected', 'Path Generation Failed');
+                alert('Failed to generate learning path. Please try again.');
+            }
+        }
+
+        function calculateTotalScore() {
+            const scoreInputs = document.querySelectorAll('.score-input');
+            let total = 0;
+            scoreInputs.forEach(input => {
+                const value = parseInt(input.value, 10);
+                if (!isNaN(value)) {
+                    total += value;
+                }
+            });
+            document.getElementById('total-score').value = total;
+            debugLog.log(`Total score updated: ${total}`, 'info');
+        }
+
+        // Initialize debug panel
+        debugLog.updateState('System Ready');
+        debugLog.updateProfileStatus(false);
+        debugLog.updateContentCount(0);
+
+        // Initialize API status
+        apiStatus.setStatus('connected', 'Connected to API');
+
+        // Add event listeners for score calculation
+        document.querySelectorAll('.score-input').forEach(input => {
+            input.addEventListener('input', calculateTotalScore);
+        });
+
+        // Initial calculation on page load
+        calculateTotalScore();
+
+        // Mock content data
+        const mockContentData = {
+            math: {
+                assignments: [
+                    {
+                        title: "Algebra Fundamentals",
+                        description: "Practice problems on linear equations and inequalities",
+                        difficulty: "Intermediate",
+                        duration: "45 minutes",
+                        topics: ["Linear Equations", "Inequalities", "Graphing"]
+                    },
+                    {
+                        title: "Geometry Challenge",
+                        description: "Advanced problems on circles and triangles",
+                        difficulty: "Advanced",
+                        duration: "60 minutes",
+                        topics: ["Circles", "Triangles", "Trigonometry"]
+                    }
+                ],
+                homework: [
+                    {
+                        title: "Number Systems",
+                        description: "Comprehensive review of real numbers and operations",
+                        difficulty: "Basic",
+                        duration: "30 minutes",
+                        topics: ["Real Numbers", "Operations", "Properties"]
+                    }
+                ],
+                mcqs: [
+                    {
+                        title: "Probability Quiz",
+                        description: "Multiple choice questions on probability concepts",
+                        difficulty: "Intermediate",
+                        questions: 15,
+                        topics: ["Probability", "Statistics", "Data Analysis"]
+                    }
+                ],
+                activities: [
+                    {
+                        title: "Math in Real Life",
+                        description: "Interactive project on applying math in daily life",
+                        difficulty: "Basic",
+                        duration: "2 hours",
+                        topics: ["Practical Applications", "Problem Solving"]
+                    }
+                ]
+            },
+            science: {
+                assignments: [
+                    {
+                        title: "Chemical Reactions",
+                        description: "Lab report on types of chemical reactions",
+                        difficulty: "Advanced",
+                        duration: "90 minutes",
+                        topics: ["Chemistry", "Reactions", "Lab Work"]
+                    }
+                ],
+                homework: [
+                    {
+                        title: "Cell Biology",
+                        description: "Study of cell structure and function",
+                        difficulty: "Intermediate",
+                        duration: "45 minutes",
+                        topics: ["Cells", "Biology", "Microscopy"]
+                    }
+                ],
+                mcqs: [
+                    {
+                        title: "Physics Fundamentals",
+                        description: "Multiple choice questions on basic physics concepts",
+                        difficulty: "Basic",
+                        questions: 20,
+                        topics: ["Mechanics", "Energy", "Motion"]
+                    }
+                ],
+                activities: [
+                    {
+                        title: "Ecosystem Project",
+                        description: "Create a model of a local ecosystem",
+                        difficulty: "Intermediate",
+                        duration: "3 hours",
+                        topics: ["Ecology", "Environment", "Models"]
+                    }
+                ]
+            },
+            social: {
+                assignments: [
+                    {
+                        title: "Historical Analysis",
+                        description: "Research paper on a significant historical event",
+                        difficulty: "Advanced",
+                        duration: "120 minutes",
+                        topics: ["History", "Research", "Analysis"]
+                    }
+                ],
+                homework: [
+                    {
+                        title: "Geography Basics",
+                        description: "Study of world geography and maps",
+                        difficulty: "Basic",
+                        duration: "30 minutes",
+                        topics: ["Geography", "Maps", "Regions"]
+                    }
+                ],
+                mcqs: [
+                    {
+                        title: "Civics Quiz",
+                        description: "Multiple choice questions on government and citizenship",
+                        difficulty: "Intermediate",
+                        questions: 15,
+                        topics: ["Government", "Citizenship", "Rights"]
+                    }
+                ],
+                activities: [
+                    {
+                        title: "Cultural Exchange",
+                        description: "Project on different cultures and traditions",
+                        difficulty: "Basic",
+                        duration: "2 hours",
+                        topics: ["Culture", "Traditions", "Global Studies"]
+                    }
+                ]
+            }
+        };
+
+        // Function to generate content
+        async function generateContent() {
+            const loadingOverlay = document.getElementById('content-loading');
+            const contentSection = document.getElementById('content-generation-section');
+            
+            try {
+                // Show loading overlay
+                loadingOverlay.style.display = 'flex';
+                
+                // Simulate API call delay
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                // Display content
+                displayGeneratedContent();
+                
+                // Show content section and make it active
+                contentSection.style.display = 'block';
+                contentSection.classList.add('active');
+                
+                // Scroll to content section
+                contentSection.scrollIntoView({ behavior: 'smooth' });
+                
+                // Update timestamp
+                document.getElementById('content-timestamp').textContent = 
+                    `Generated on ${new Date().toLocaleString()}`;
+                
+            } catch (error) {
+                console.error('Error generating content:', error);
+                alert('Failed to generate content. Please try again.');
+            } finally {
+                // Hide loading overlay
+                loadingOverlay.style.display = 'none';
+            }
+        }
+
+        // Function to display generated content
+        function displayGeneratedContent() {
+            const contentGrid = document.getElementById('content-grid');
+            contentGrid.innerHTML = '';
+
+            // Create subject cards
+            Object.entries(mockContentData).forEach(([subject, content]) => {
+                const subjectCard = document.createElement('div');
+                subjectCard.className = 'subject-card';
+                subjectCard.dataset.subject = subject;
+
+                // Subject icon mapping
+                const subjectIcons = {
+                    math: '📐',
+                    science: '🔬',
+                    social: '🌍'
+                };
+
+                // Subject title mapping
+                const subjectTitles = {
+                    math: 'Mathematics',
+                    science: 'Science',
+                    social: 'Social Studies'
+                };
+
+                subjectCard.innerHTML = `
+                    <h3>
+                        <span class="subject-icon">${subjectIcons[subject]}</span>
+                        ${subjectTitles[subject]}
+                    </h3>
+                    ${Object.entries(content).map(([type, items]) => `
+                        <div class="content-type-section">
+                            <h4>${type.charAt(0).toUpperCase() + type.slice(1)}</h4>
+                            ${items.map(item => `
+                                <div class="content-item">
+                                    <h5>${item.title}</h5>
+                                    <p>${item.description}</p>
+                                    <div class="content-meta">
+                                        <span>Difficulty: ${item.difficulty}</span>
+                                        <span>${item.duration || `${item.questions} Questions`}</span>
+                                    </div>
+                                    <div class="content-actions">
+                                        <button class="content-action-btn view" onclick="viewContent('${subject}', '${type}', '${item.title}')">View</button>
+                                        <button class="content-action-btn download" onclick="downloadContent('${subject}', '${type}', '${item.title}')">Download</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `).join('')}
+                `;
+
+                contentGrid.appendChild(subjectCard);
+            });
+        }
+
+        // Function to filter content by subject
+        function filterContent(subject) {
+            const buttons = document.querySelectorAll('.subject-filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const cards = document.querySelectorAll('.subject-card');
+            cards.forEach(card => {
+                if (subject === 'all' || card.dataset.subject === subject) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Function to view content
+        function viewContent(subject, type, title) {
+            const content = mockContentData[subject][type].find(item => item.title === title);
+            if (content) {
+                alert(`Viewing ${title}\n\n${content.description}\n\nDifficulty: ${content.difficulty}\nDuration: ${content.duration || `${content.questions} Questions`}`);
+            }
+        }
+
+        // Function to download content
+        function downloadContent(subject, type, title) {
+            const content = mockContentData[subject][type].find(item => item.title === title);
+            if (content) {
+                const contentData = {
+                    ...content,
+                    subject: subject,
+                    type: type,
+                    download_timestamp: new Date().toISOString()
+                };
+                
+                const blob = new Blob([JSON.stringify(contentData, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${title.toLowerCase().replace(/\s+/g, '_')}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+        }
+
+        // Add new function to handle content generation with profile validation
+        function handleContentGeneration() {
+            if (!studentProfile) {
+                // Show error message in a more user-friendly way
+                const errorMessage = document.createElement('div');
+                errorMessage.className = 'error-message';
+                errorMessage.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: #e74c3c;
+                    color: white;
+                    padding: 15px 25px;
+                    border-radius: 8px;
+                    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                    z-index: 1000;
+                    animation: slideIn 0.3s ease-out;
+                `;
+                errorMessage.innerHTML = `
+                    <strong>Profile Required</strong>
+                    <p>Please create a student profile first to generate personalized content.</p>
+                `;
+                document.body.appendChild(errorMessage);
+
+                // Remove the error message after 3 seconds
+                setTimeout(() => {
+                    errorMessage.style.animation = 'slideOut 0.3s ease-in';
+                    setTimeout(() => {
+                        document.body.removeChild(errorMessage);
+                    }, 300);
+                }, 3000);
+
+                // Scroll to profile section
+                document.getElementById('profile-section').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            // If profile exists, proceed with content generation
+            generateContent();
+        }
+
+        // Add animation keyframes to the style section
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+
+            .profile-actions {
+                display: flex;
+                gap: 15px;
+                margin-top: 20px;
+                flex-wrap: wrap;
+            }
+
+            .profile-action-btn {
+                flex: 1;
+                min-width: 150px;
+                padding: 12px 20px;
+                font-size: 1em;
+                white-space: nowrap;
+            }
+
+            @media (max-width: 768px) {
+                .profile-actions {
+                    flex-direction: column;
+                }
+                
+                .profile-action-btn {
+                    width: 100%;
+                }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+        // Add new function to handle training model
+        async function handleTrainModel() {
+            debugLog.updateState('Training Model');
+            apiStatus.showLoading();
+            const trainMessageEl = document.getElementById('train-message');
+            trainMessageEl.textContent = ''; // Clear previous message
+
+            try {
+                const response = await fetch(`${API_CONFIG.baseUrl}/api/v1/model/train`, {
+                    method: 'POST',
+                    headers: { 
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.detail || `HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                debugLog.log(`Training response: ${result.message}`, 'success');
+                apiStatus.setStatus('connected', 'Training Completed');
+                
+                trainMessageEl.textContent = result.message;
+                trainMessageEl.style.color = '#27ae60';
+
+            } catch (error) {
+                debugLog.log(`Training failed: ${error.message}`, 'error');
+                apiStatus.setStatus('disconnected', 'Training Failed');
+                
+                trainMessageEl.textContent = `Training failed: ${error.message}`;
+                trainMessageEl.style.color = '#e74c3c';
+            }
+        }
+    </script>
+</body>
+</html> 

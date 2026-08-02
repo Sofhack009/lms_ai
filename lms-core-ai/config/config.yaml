@@ -1,0 +1,25 @@
+model_type: "neural_net"
+hidden_units: [128, 64, 32]
+dropout: 0.4
+epochs: 30
+batch_size: 16
+learning_rate: 0.0005
+loss: "categorical_crossentropy"
+optimizer: "adam"
+data:
+  train_path: "dataset/processed/weighted_scores.xlsx"
+  label_column: "Student_Profile"
+use_early_stopping: true
+checkpoint_path: "model_checkpoint.h5"
+input_dim: 5
+labels: ["A", "B", "C", "D"]
+tensorboard_log_dir: "logs"
+shuffle: true
+random_seed: 42
+validation_split: 0.2
+normalize: true
+eval:
+  metrics: ["accuracy"]
+
+
+

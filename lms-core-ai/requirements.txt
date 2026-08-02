@@ -1,0 +1,10 @@
+# Application Dependencies
+fastapi>=0.68.0
+uvicorn[standard]>=0.15.0
+python-dotenv>=0.19.0
+# For logging
+python-json-logger>=2.0.0
+
+# Install the local ss-lms-core library in editable mode
+# This makes changes to the library code available to the app without reinstalling
+-e .

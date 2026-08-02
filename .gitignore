@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -205,3 +206,25 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+=======
+/.venv
+/.spyproject
+/lms-core-ai/frontend/node_modules
+/lms-core-ai/frontend/node_modules
+/lms-core-ai/frontend/node_modules
+/lms-core-ai/frontend/node_modules
+*.ps1
+/lms-core-ai/frontend/node_modules
+/lms-core-ai/frontend
+/lms-core-ai/frontend/node_modules/.bin
+/lms-core-ai/frontend/node_modules
+/lms-core-ai/frontend/node_modules
+*.cjs
+*.map
+*.mjs
+/lms-core-ai/ss_lms_core.egg-info/
+/lms-core-ai/frontend/node_modules
+/lms-core-ai/dataset/
+.vscode
+/lms-core-ai/logs
+>>>>>>> LMSDB-37-Redundant-and-Confusing-Project-Structure-Architectural-issues

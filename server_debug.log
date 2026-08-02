@@ -1,0 +1,1098 @@
+2025-06-14 11:10:15,846 - INFO - Starting server with configuration:
+2025-06-14 11:10:15,847 - INFO - Root directory: e:\LMS\AIML\Shiksha-Sutram-LMS-AI-Core
+2025-06-14 11:10:15,847 - INFO - Port: 8000
+2025-06-14 11:10:15,847 - INFO - Checking important file paths:
+2025-06-14 11:10:15,906 - INFO -     Size: 2645 bytes
+2025-06-14 11:10:15,907 - INFO -     Last modified: 2025-06-14 11:01:17.739568
+2025-06-14 11:10:15,914 - INFO -     Size: 2225 bytes
+2025-06-14 11:10:15,915 - INFO -     Last modified: 2025-06-14 11:01:07.649069
+2025-06-14 11:10:15,920 - INFO -     Size: 27625 bytes
+2025-06-14 11:10:15,922 - INFO -     Last modified: 2025-06-14 11:03:06.371010
+2025-06-14 11:10:17,051 - INFO - 
+Server running at http://localhost:8000
+2025-06-14 11:10:17,052 - INFO - Available paths:
+2025-06-14 11:10:17,053 - INFO -   - http://localhost:8000/lms-core-ai/dataset/ml_model_responses.json
+2025-06-14 11:10:17,053 - INFO -   - http://localhost:8000/lms-core-ai/dataset/learning_paths.json
+2025-06-14 11:10:17,053 - INFO -   - http://localhost:8000/frontend/learning_management_debug.html
+2025-06-14 11:10:17,053 - INFO - 
+Press Ctrl+C to stop the server
+2025-06-14 11:11:17,066 - DEBUG - Received GET request - Data: {
+  "path": "/lms-core-ai/dataset/ml_model_responses.json",
+  "headers": {
+    "Host": "localhost:8000",
+    "Connection": "keep-alive",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+    "sec-ch-ua": "\"Google Chrome\";v=\"137\", \"Chromium\";v=\"137\", \"Not/A)Brand\";v=\"24\"",
+    "sec-ch-ua-mobile": "?0",
+    "Accept": "*/*",
+    "Origin": "null",
+    "Sec-Fetch-Site": "cross-site",
+    "Sec-Fetch-Mode": "cors",
+    "Sec-Fetch-Dest": "empty",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Accept-Language": "en-GB,en-US;q=0.9,en;q=0.8,hi;q=0.7"
+  },
+  "client_address": [
+    "127.0.0.1",
+    58546
+  ],
+  "command": "GET"
+}
+2025-06-14 11:11:17,069 - DEBUG - Current working directory: E:\LMS\AIML\Shiksha-Sutram-LMS-AI-Core
+2025-06-14 11:11:17,070 - DEBUG - Translating path - Data: {
+  "original_path": "/lms-core-ai/dataset/ml_model_responses.json",
+  "current_directory": "E:\\LMS\\AIML\\Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-14 11:11:17,071 - DEBUG - Normalized path: \lms-core-ai\dataset\ml_model_responses.json
+2025-06-14 11:11:17,071 - DEBUG - Using default path translation - Data: {
+  "translated_path": "E:\\LMS\\AIML\\Shiksha-Sutram-LMS-AI-Core",
+  "path_exists": true,
+  "is_file": false
+}
+2025-06-14 11:11:17,072 - DEBUG - Translated path: E:\LMS\AIML\Shiksha-Sutram-LMS-AI-Core
+2025-06-14 11:11:17,073 - DEBUG - File not found: E:\LMS\AIML\Shiksha-Sutram-LMS-AI-Core
+2025-06-14 11:11:17,073 - DEBUG - Directory contents: - Data: {
+  "directory": "E:\\LMS\\AIML",
+  "files": [
+    ".venv",
+    "classfication_sample.py",
+    "Shiksha-Sutram-LMS-AI-Core"
+  ]
+}
+2025-06-14 11:11:17,075 - DEBUG - Translating path - Data: {
+  "original_path": "/lms-core-ai/dataset/ml_model_responses.json",
+  "current_directory": "E:\\LMS\\AIML\\Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-14 11:11:17,076 - DEBUG - Normalized path: \lms-core-ai\dataset\ml_model_responses.json
+2025-06-14 11:11:17,077 - DEBUG - Using default path translation - Data: {
+  "translated_path": "E:\\LMS\\AIML\\Shiksha-Sutram-LMS-AI-Core",
+  "path_exists": true,
+  "is_file": false
+}
+2025-06-14 11:11:17,078 - INFO - 127.0.0.1 - "GET /lms-core-ai/dataset/ml_model_responses.json HTTP/1.1" 301 -
+2025-06-14 11:11:17,311 - DEBUG - Received GET request - Data: {
+  "path": "/lms-core-ai/dataset/ml_model_responses.json/",
+  "headers": {
+    "Host": "localhost:8000",
+    "Connection": "keep-alive",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+    "sec-ch-ua": "\"Google Chrome\";v=\"137\", \"Chromium\";v=\"137\", \"Not/A)Brand\";v=\"24\"",
+    "sec-ch-ua-mobile": "?0",
+    "Accept": "*/*",
+    "Origin": "null",
+    "Sec-Fetch-Site": "cross-site",
+    "Sec-Fetch-Mode": "cors",
+    "Sec-Fetch-Dest": "empty",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Accept-Language": "en-GB,en-US;q=0.9,en;q=0.8,hi;q=0.7"
+  },
+  "client_address": [
+    "127.0.0.1",
+    58548
+  ],
+  "command": "GET"
+}
+2025-06-14 11:11:17,316 - DEBUG - Current working directory: E:\LMS\AIML\Shiksha-Sutram-LMS-AI-Core
+2025-06-14 11:11:17,317 - DEBUG - Translating path - Data: {
+  "original_path": "/lms-core-ai/dataset/ml_model_responses.json/",
+  "current_directory": "E:\\LMS\\AIML\\Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-14 11:11:17,318 - DEBUG - Normalized path: \lms-core-ai\dataset\ml_model_responses.json
+2025-06-14 11:11:17,319 - DEBUG - Using default path translation - Data: {
+  "translated_path": "E:\\LMS\\AIML\\Shiksha-Sutram-LMS-AI-Core",
+  "path_exists": true,
+  "is_file": false
+}
+2025-06-14 11:11:17,321 - DEBUG - Translated path: E:\LMS\AIML\Shiksha-Sutram-LMS-AI-Core
+2025-06-14 11:11:17,321 - DEBUG - File not found: E:\LMS\AIML\Shiksha-Sutram-LMS-AI-Core
+2025-06-14 11:11:17,322 - DEBUG - Directory contents: - Data: {
+  "directory": "E:\\LMS\\AIML",
+  "files": [
+    ".venv",
+    "classfication_sample.py",
+    "Shiksha-Sutram-LMS-AI-Core"
+  ]
+}
+2025-06-14 11:11:17,325 - DEBUG - Translating path - Data: {
+  "original_path": "/lms-core-ai/dataset/ml_model_responses.json/",
+  "current_directory": "E:\\LMS\\AIML\\Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-14 11:11:17,327 - DEBUG - Normalized path: \lms-core-ai\dataset\ml_model_responses.json
+2025-06-14 11:11:17,328 - DEBUG - Using default path translation - Data: {
+  "translated_path": "E:\\LMS\\AIML\\Shiksha-Sutram-LMS-AI-Core",
+  "path_exists": true,
+  "is_file": false
+}
+2025-06-14 11:11:17,331 - INFO - 127.0.0.1 - "GET /lms-core-ai/dataset/ml_model_responses.json/ HTTP/1.1" 200 -
+2025-06-14 11:12:47,574 - INFO - Starting server with configuration:
+2025-06-14 11:12:47,574 - INFO - Root directory: e:\LMS\AIML\Shiksha-Sutram-LMS-AI-Core
+2025-06-14 11:12:47,574 - INFO - Port: 8000
+2025-06-14 11:12:47,574 - INFO - Checking important file paths:
+2025-06-14 11:12:47,590 - INFO -     Size: 2645 bytes
+2025-06-14 11:12:47,592 - INFO -     Last modified: 2025-06-14 11:01:17.739568
+2025-06-14 11:12:47,598 - INFO -     Size: 2225 bytes
+2025-06-14 11:12:47,599 - INFO -     Last modified: 2025-06-14 11:01:07.649069
+2025-06-14 11:12:47,606 - INFO -     Size: 27625 bytes
+2025-06-14 11:12:47,609 - INFO -     Last modified: 2025-06-14 11:03:06.371010
+2025-06-14 11:12:48,525 - INFO - 
+Server running at http://localhost:8000
+2025-06-14 11:12:48,527 - INFO - Available paths:
+2025-06-14 11:12:48,528 - INFO -   - http://localhost:8000/lms-core-ai/dataset/ml_model_responses.json
+2025-06-14 11:12:48,530 - INFO -   - http://localhost:8000/lms-core-ai/dataset/learning_paths.json
+2025-06-14 11:12:48,531 - INFO -   - http://localhost:8000/frontend/learning_management_debug.html
+2025-06-14 11:12:48,532 - INFO - 
+Press Ctrl+C to stop the server
+2025-06-14 11:13:04,158 - DEBUG - Received GET request - Data: {
+  "path": "/lms-core-ai/dataset/ml_model_responses.json/",
+  "headers": {
+    "Host": "localhost:8000",
+    "Connection": "keep-alive",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+    "sec-ch-ua": "\"Google Chrome\";v=\"137\", \"Chromium\";v=\"137\", \"Not/A)Brand\";v=\"24\"",
+    "sec-ch-ua-mobile": "?0",
+    "Accept": "*/*",
+    "Origin": "null",
+    "Sec-Fetch-Site": "cross-site",
+    "Sec-Fetch-Mode": "cors",
+    "Sec-Fetch-Dest": "empty",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Accept-Language": "en-GB,en-US;q=0.9,en;q=0.8,hi;q=0.7"
+  },
+  "client_address": [
+    "127.0.0.1",
+    58624
+  ],
+  "command": "GET"
+}
+2025-06-14 11:13:04,162 - DEBUG - Current working directory: E:\LMS\AIML\Shiksha-Sutram-LMS-AI-Core
+2025-06-14 11:13:04,162 - DEBUG - Translating path - Data: {
+  "original_path": "/lms-core-ai/dataset/ml_model_responses.json/",
+  "current_directory": "E:\\LMS\\AIML\\Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-14 11:13:04,163 - DEBUG - Normalized path: \lms-core-ai\dataset\ml_model_responses.json
+2025-06-14 11:13:04,164 - DEBUG - Using default path translation - Data: {
+  "translated_path": "E:\\LMS\\AIML\\Shiksha-Sutram-LMS-AI-Core",
+  "path_exists": true,
+  "is_file": false
+}
+2025-06-14 11:13:04,164 - DEBUG - Translated path: E:\LMS\AIML\Shiksha-Sutram-LMS-AI-Core
+2025-06-14 11:13:04,165 - DEBUG - File not found: E:\LMS\AIML\Shiksha-Sutram-LMS-AI-Core
+2025-06-14 11:13:04,165 - DEBUG - Directory contents: - Data: {
+  "directory": "E:\\LMS\\AIML",
+  "files": [
+    ".venv",
+    "classfication_sample.py",
+    "Shiksha-Sutram-LMS-AI-Core"
+  ]
+}
+2025-06-14 11:13:04,166 - DEBUG - Translating path - Data: {
+  "original_path": "/lms-core-ai/dataset/ml_model_responses.json/",
+  "current_directory": "E:\\LMS\\AIML\\Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-14 11:13:04,167 - DEBUG - Normalized path: \lms-core-ai\dataset\ml_model_responses.json
+2025-06-14 11:13:04,168 - DEBUG - Using default path translation - Data: {
+  "translated_path": "E:\\LMS\\AIML\\Shiksha-Sutram-LMS-AI-Core",
+  "path_exists": true,
+  "is_file": false
+}
+2025-06-14 11:13:04,170 - INFO - 127.0.0.1 - "GET /lms-core-ai/dataset/ml_model_responses.json/ HTTP/1.1" 200 -
+2025-06-22 12:02:31,929 - INFO - Starting server with configuration:
+2025-06-22 12:02:31,931 - INFO - Root directory: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core
+2025-06-22 12:02:31,931 - INFO - Port: 8000
+2025-06-22 12:02:31,932 - INFO - Checking important file paths:
+2025-06-22 12:02:31,933 - INFO -   ml_model_responses: ✓ (/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/ml_model_responses.json)
+2025-06-22 12:02:31,934 - INFO -     Size: 2576 bytes
+2025-06-22 12:02:31,934 - INFO -     Last modified: 2025-06-22 01:39:09.032065
+2025-06-22 12:02:31,935 - INFO -   learning_paths: ✓ (/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/learning_paths.json)
+2025-06-22 12:02:31,935 - INFO -     Size: 2158 bytes
+2025-06-22 12:02:31,936 - INFO -     Last modified: 2025-06-22 01:39:09.032065
+2025-06-22 12:02:31,937 - INFO -   html_file: ✓ (/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend/learning_management_debug.html)
+2025-06-22 12:02:31,937 - INFO -     Size: 53294 bytes
+2025-06-22 12:02:31,938 - INFO -     Last modified: 2025-06-22 01:39:09.028065
+2025-06-22 12:02:32,002 - INFO - 
+Server running at http://localhost:8000
+2025-06-22 12:02:32,003 - INFO - Available paths:
+2025-06-22 12:02:32,004 - INFO -   - http://localhost:8000/lms-core-ai/dataset/ml_model_responses.json
+2025-06-22 12:02:32,005 - INFO -   - http://localhost:8000/lms-core-ai/dataset/learning_paths.json
+2025-06-22 12:02:32,005 - INFO -   - http://localhost:8000/frontend/learning_management_debug.html
+2025-06-22 12:02:32,006 - INFO - 
+Press Ctrl+C to stop the server
+2025-06-22 12:03:12,901 - DEBUG - Received GET request - Data: {
+  "path": "/frontend",
+  "headers": {
+    "Host": "localhost:8000",
+    "User-Agent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:139.0) Gecko/20100101 Firefox/139.0",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.5",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Connection": "keep-alive",
+    "Upgrade-Insecure-Requests": "1",
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "none",
+    "Sec-Fetch-User": "?1",
+    "Priority": "u=0, i"
+  },
+  "client_address": [
+    "127.0.0.1",
+    44236
+  ],
+  "command": "GET"
+}
+2025-06-22 12:03:12,904 - DEBUG - Current working directory: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core
+2025-06-22 12:03:12,910 - DEBUG - Translating path - Data: {
+  "original_path": "/frontend",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:03:12,914 - DEBUG - Normalized path: /frontend
+2025-06-22 12:03:12,918 - DEBUG - Using default path translation - Data: {
+  "translated_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend",
+  "path_exists": true,
+  "is_file": false
+}
+2025-06-22 12:03:12,920 - DEBUG - Translated path: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend
+2025-06-22 12:03:12,921 - DEBUG - File not found: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend
+2025-06-22 12:03:12,922 - DEBUG - Directory contents: - Data: {
+  "directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core",
+  "files": [
+    ".gitignore",
+    ".spyproject",
+    "server_debug.log",
+    ".git",
+    "README.md",
+    "server.py",
+    "frontend",
+    "lms-core-ai"
+  ]
+}
+2025-06-22 12:03:12,926 - DEBUG - Translating path - Data: {
+  "original_path": "/frontend",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:03:12,931 - DEBUG - Normalized path: /frontend
+2025-06-22 12:03:12,932 - DEBUG - Using default path translation - Data: {
+  "translated_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend",
+  "path_exists": true,
+  "is_file": false
+}
+2025-06-22 12:03:12,935 - INFO - 127.0.0.1 - "GET /frontend HTTP/1.1" 301 -
+2025-06-22 12:03:12,955 - DEBUG - Received GET request - Data: {
+  "path": "/frontend/",
+  "headers": {
+    "Host": "localhost:8000",
+    "User-Agent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:139.0) Gecko/20100101 Firefox/139.0",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.5",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Connection": "keep-alive",
+    "Upgrade-Insecure-Requests": "1",
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "none",
+    "Sec-Fetch-User": "?1",
+    "Priority": "u=0, i"
+  },
+  "client_address": [
+    "127.0.0.1",
+    44238
+  ],
+  "command": "GET"
+}
+2025-06-22 12:03:12,958 - DEBUG - Current working directory: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core
+2025-06-22 12:03:12,959 - DEBUG - Translating path - Data: {
+  "original_path": "/frontend/",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:03:12,961 - DEBUG - Normalized path: /frontend
+2025-06-22 12:03:12,962 - DEBUG - Using default path translation - Data: {
+  "translated_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend",
+  "path_exists": true,
+  "is_file": false
+}
+2025-06-22 12:03:12,963 - DEBUG - Translated path: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend
+2025-06-22 12:03:12,963 - DEBUG - File not found: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend
+2025-06-22 12:03:12,964 - DEBUG - Directory contents: - Data: {
+  "directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core",
+  "files": [
+    ".gitignore",
+    ".spyproject",
+    "server_debug.log",
+    ".git",
+    "README.md",
+    "server.py",
+    "frontend",
+    "lms-core-ai"
+  ]
+}
+2025-06-22 12:03:12,964 - DEBUG - Translating path - Data: {
+  "original_path": "/frontend/",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:03:12,965 - DEBUG - Normalized path: /frontend
+2025-06-22 12:03:12,966 - DEBUG - Using default path translation - Data: {
+  "translated_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend",
+  "path_exists": true,
+  "is_file": false
+}
+2025-06-22 12:03:12,967 - INFO - 127.0.0.1 - "GET /frontend/ HTTP/1.1" 200 -
+2025-06-22 12:03:13,150 - DEBUG - Received GET request - Data: {
+  "path": "/favicon.ico",
+  "headers": {
+    "Host": "localhost:8000",
+    "User-Agent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:139.0) Gecko/20100101 Firefox/139.0",
+    "Accept": "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+    "Accept-Language": "en-US,en;q=0.5",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Connection": "keep-alive",
+    "Referer": "http://localhost:8000/frontend/",
+    "Sec-Fetch-Dest": "image",
+    "Sec-Fetch-Mode": "no-cors",
+    "Sec-Fetch-Site": "same-origin",
+    "Priority": "u=6"
+  },
+  "client_address": [
+    "127.0.0.1",
+    44240
+  ],
+  "command": "GET"
+}
+2025-06-22 12:03:13,151 - DEBUG - Current working directory: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core
+2025-06-22 12:03:13,154 - DEBUG - Translating path - Data: {
+  "original_path": "/favicon.ico",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:03:13,156 - DEBUG - Normalized path: /favicon.ico
+2025-06-22 12:03:13,157 - DEBUG - Using default path translation - Data: {
+  "translated_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/favicon.ico",
+  "path_exists": false,
+  "is_file": false
+}
+2025-06-22 12:03:13,160 - DEBUG - Translated path: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/favicon.ico
+2025-06-22 12:03:13,160 - DEBUG - File not found: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/favicon.ico
+2025-06-22 12:03:13,162 - DEBUG - Directory contents: - Data: {
+  "directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core",
+  "files": [
+    ".gitignore",
+    ".spyproject",
+    "server_debug.log",
+    ".git",
+    "README.md",
+    "server.py",
+    "frontend",
+    "lms-core-ai"
+  ]
+}
+2025-06-22 12:03:13,163 - DEBUG - Translating path - Data: {
+  "original_path": "/favicon.ico",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:03:13,164 - DEBUG - Normalized path: /favicon.ico
+2025-06-22 12:03:13,166 - DEBUG - Using default path translation - Data: {
+  "translated_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/favicon.ico",
+  "path_exists": false,
+  "is_file": false
+}
+2025-06-22 12:03:13,176 - ERROR - 127.0.0.1 - code 404, message File not found
+2025-06-22 12:03:13,181 - INFO - 127.0.0.1 - "GET /favicon.ico HTTP/1.1" 404 -
+2025-06-22 12:03:15,826 - DEBUG - Received GET request - Data: {
+  "path": "/frontend/learning_management_debug.html",
+  "headers": {
+    "Host": "localhost:8000",
+    "User-Agent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:139.0) Gecko/20100101 Firefox/139.0",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.5",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Connection": "keep-alive",
+    "Referer": "http://localhost:8000/frontend/",
+    "Upgrade-Insecure-Requests": "1",
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "same-origin",
+    "Sec-Fetch-User": "?1",
+    "Priority": "u=0, i"
+  },
+  "client_address": [
+    "127.0.0.1",
+    44244
+  ],
+  "command": "GET"
+}
+2025-06-22 12:03:15,827 - DEBUG - Current working directory: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core
+2025-06-22 12:03:15,828 - DEBUG - Translating path - Data: {
+  "original_path": "/frontend/learning_management_debug.html",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:03:15,830 - DEBUG - Normalized path: /frontend/learning_management_debug.html
+2025-06-22 12:03:15,832 - DEBUG - Using default path translation - Data: {
+  "translated_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend/learning_management_debug.html",
+  "path_exists": true,
+  "is_file": true
+}
+2025-06-22 12:03:15,834 - DEBUG - Translated path: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend/learning_management_debug.html
+2025-06-22 12:03:15,835 - DEBUG - File exists: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend/learning_management_debug.html
+2025-06-22 12:03:15,836 - DEBUG - File size: 53294 bytes
+2025-06-22 12:03:15,837 - DEBUG - Translating path - Data: {
+  "original_path": "/frontend/learning_management_debug.html",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:03:15,837 - DEBUG - Normalized path: /frontend/learning_management_debug.html
+2025-06-22 12:03:15,839 - DEBUG - Using default path translation - Data: {
+  "translated_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend/learning_management_debug.html",
+  "path_exists": true,
+  "is_file": true
+}
+2025-06-22 12:03:15,840 - INFO - 127.0.0.1 - "GET /frontend/learning_management_debug.html HTTP/1.1" 200 -
+2025-06-22 12:06:00,675 - INFO - Starting server with configuration:
+2025-06-22 12:06:00,676 - INFO - Root directory: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core
+2025-06-22 12:06:00,677 - INFO - Port: 8000
+2025-06-22 12:06:00,677 - INFO - Checking important file paths:
+2025-06-22 12:06:00,678 - INFO -   ml_model_responses: ✓ (/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/ml_model_responses.json)
+2025-06-22 12:06:00,679 - INFO -     Size: 2576 bytes
+2025-06-22 12:06:00,679 - INFO -     Last modified: 2025-06-22 01:39:09.032065
+2025-06-22 12:06:00,680 - INFO -   learning_paths: ✓ (/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/learning_paths.json)
+2025-06-22 12:06:00,681 - INFO -     Size: 2158 bytes
+2025-06-22 12:06:00,682 - INFO -     Last modified: 2025-06-22 01:39:09.032065
+2025-06-22 12:06:00,682 - INFO -   html_file: ✓ (/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend/learning_management_debug.html)
+2025-06-22 12:06:00,683 - INFO -     Size: 53294 bytes
+2025-06-22 12:06:00,684 - INFO -     Last modified: 2025-06-22 01:39:09.028065
+2025-06-22 12:06:00,685 - ERROR - Server error: [Errno 98] Address already in use
+2025-06-22 12:06:16,009 - INFO - Starting server with configuration:
+2025-06-22 12:06:16,010 - INFO - Root directory: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core
+2025-06-22 12:06:16,011 - INFO - Port: 8000
+2025-06-22 12:06:16,013 - INFO - Checking important file paths:
+2025-06-22 12:06:16,014 - INFO -   ml_model_responses: ✓ (/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/ml_model_responses.json)
+2025-06-22 12:06:16,015 - INFO -     Size: 2576 bytes
+2025-06-22 12:06:16,015 - INFO -     Last modified: 2025-06-22 01:39:09.032065
+2025-06-22 12:06:16,016 - INFO -   learning_paths: ✓ (/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/learning_paths.json)
+2025-06-22 12:06:16,017 - INFO -     Size: 2158 bytes
+2025-06-22 12:06:16,017 - INFO -     Last modified: 2025-06-22 01:39:09.032065
+2025-06-22 12:06:16,018 - INFO -   html_file: ✓ (/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend/learning_management_debug.html)
+2025-06-22 12:06:16,019 - INFO -     Size: 53294 bytes
+2025-06-22 12:06:16,019 - INFO -     Last modified: 2025-06-22 01:39:09.028065
+2025-06-22 12:06:16,053 - INFO - 
+Server running at http://localhost:8000
+2025-06-22 12:06:16,054 - INFO - Available paths:
+2025-06-22 12:06:16,054 - INFO -   - http://localhost:8000/lms-core-ai/dataset/ml_model_responses.json
+2025-06-22 12:06:16,055 - INFO -   - http://localhost:8000/lms-core-ai/dataset/learning_paths.json
+2025-06-22 12:06:16,056 - INFO -   - http://localhost:8000/frontend/learning_management_debug.html
+2025-06-22 12:06:16,056 - INFO - 
+Press Ctrl+C to stop the server
+2025-06-22 12:06:41,357 - DEBUG - Received GET request - Data: {
+  "path": "/lms-core-ai/dataset",
+  "headers": {
+    "Host": "localhost:8000",
+    "Connection": "keep-alive",
+    "sec-ch-ua": "\"Chromium\";v=\"137\", \"Not/A)Brand\";v=\"24\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Linux\"",
+    "Upgrade-Insecure-Requests": "1",
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "Sec-Fetch-Site": "none",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-User": "?1",
+    "Sec-Fetch-Dest": "document",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Accept-Language": "en-US,en;q=0.9"
+  },
+  "client_address": [
+    "127.0.0.1",
+    42548
+  ],
+  "command": "GET"
+}
+2025-06-22 12:06:41,359 - DEBUG - Current working directory: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core
+2025-06-22 12:06:41,360 - DEBUG - Translating path - Data: {
+  "original_path": "/lms-core-ai/dataset",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:06:41,360 - DEBUG - Normalized path: /lms-core-ai/dataset
+2025-06-22 12:06:41,361 - DEBUG - Handling lms-core-ai path - Data: {
+  "root_dir": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core",
+  "constructed_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset",
+  "path_exists": true,
+  "is_file": false
+}
+2025-06-22 12:06:41,362 - DEBUG - Translated path: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset
+2025-06-22 12:06:41,363 - DEBUG - File not found: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset
+2025-06-22 12:06:41,364 - DEBUG - Directory contents: - Data: {
+  "directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai",
+  "files": [
+    "notebooks",
+    ".gitignore",
+    "requirements",
+    "tests",
+    "dataset",
+    "requirements.txt",
+    "setup.py",
+    "services",
+    "docker-compose.yml",
+    "backend",
+    "ss_lms_core.egg-info",
+    ".venv",
+    "ml_pipeline",
+    "docs",
+    "README.md",
+    "Makefile",
+    "ss"
+  ]
+}
+2025-06-22 12:06:41,365 - DEBUG - Translating path - Data: {
+  "original_path": "/lms-core-ai/dataset",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:06:41,365 - DEBUG - Normalized path: /lms-core-ai/dataset
+2025-06-22 12:06:41,366 - DEBUG - Handling lms-core-ai path - Data: {
+  "root_dir": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core",
+  "constructed_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset",
+  "path_exists": true,
+  "is_file": false
+}
+2025-06-22 12:06:41,367 - INFO - 127.0.0.1 - "GET /lms-core-ai/dataset HTTP/1.1" 301 -
+2025-06-22 12:06:41,372 - DEBUG - Received GET request - Data: {
+  "path": "/lms-core-ai/dataset/",
+  "headers": {
+    "Host": "localhost:8000",
+    "Connection": "keep-alive",
+    "Upgrade-Insecure-Requests": "1",
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "Sec-Fetch-Site": "none",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-User": "?1",
+    "Sec-Fetch-Dest": "document",
+    "sec-ch-ua": "\"Chromium\";v=\"137\", \"Not/A)Brand\";v=\"24\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Linux\"",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Accept-Language": "en-US,en;q=0.9"
+  },
+  "client_address": [
+    "127.0.0.1",
+    42558
+  ],
+  "command": "GET"
+}
+2025-06-22 12:06:41,374 - DEBUG - Current working directory: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core
+2025-06-22 12:06:41,377 - DEBUG - Translating path - Data: {
+  "original_path": "/lms-core-ai/dataset/",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:06:41,378 - DEBUG - Normalized path: /lms-core-ai/dataset
+2025-06-22 12:06:41,379 - DEBUG - Handling lms-core-ai path - Data: {
+  "root_dir": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core",
+  "constructed_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset",
+  "path_exists": true,
+  "is_file": false
+}
+2025-06-22 12:06:41,379 - DEBUG - Translated path: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset
+2025-06-22 12:06:41,379 - DEBUG - File not found: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset
+2025-06-22 12:06:41,381 - DEBUG - Directory contents: - Data: {
+  "directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai",
+  "files": [
+    "notebooks",
+    ".gitignore",
+    "requirements",
+    "tests",
+    "dataset",
+    "requirements.txt",
+    "setup.py",
+    "services",
+    "docker-compose.yml",
+    "backend",
+    "ss_lms_core.egg-info",
+    ".venv",
+    "ml_pipeline",
+    "docs",
+    "README.md",
+    "Makefile",
+    "ss"
+  ]
+}
+2025-06-22 12:06:41,384 - DEBUG - Translating path - Data: {
+  "original_path": "/lms-core-ai/dataset/",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:06:41,386 - DEBUG - Normalized path: /lms-core-ai/dataset
+2025-06-22 12:06:41,389 - DEBUG - Handling lms-core-ai path - Data: {
+  "root_dir": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core",
+  "constructed_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset",
+  "path_exists": true,
+  "is_file": false
+}
+2025-06-22 12:06:41,390 - INFO - 127.0.0.1 - "GET /lms-core-ai/dataset/ HTTP/1.1" 200 -
+2025-06-22 12:06:41,444 - DEBUG - Received GET request - Data: {
+  "path": "/favicon.ico",
+  "headers": {
+    "Host": "localhost:8000",
+    "Connection": "keep-alive",
+    "sec-ch-ua-platform": "\"Linux\"",
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+    "sec-ch-ua": "\"Chromium\";v=\"137\", \"Not/A)Brand\";v=\"24\"",
+    "sec-ch-ua-mobile": "?0",
+    "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+    "Sec-Fetch-Site": "same-origin",
+    "Sec-Fetch-Mode": "no-cors",
+    "Sec-Fetch-Dest": "image",
+    "Referer": "http://localhost:8000/lms-core-ai/dataset/",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Accept-Language": "en-US,en;q=0.9"
+  },
+  "client_address": [
+    "127.0.0.1",
+    42562
+  ],
+  "command": "GET"
+}
+2025-06-22 12:06:41,448 - DEBUG - Current working directory: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core
+2025-06-22 12:06:41,449 - DEBUG - Translating path - Data: {
+  "original_path": "/favicon.ico",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:06:41,451 - DEBUG - Normalized path: /favicon.ico
+2025-06-22 12:06:41,452 - DEBUG - Using default path translation - Data: {
+  "translated_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/favicon.ico",
+  "path_exists": false,
+  "is_file": false
+}
+2025-06-22 12:06:41,453 - DEBUG - Translated path: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/favicon.ico
+2025-06-22 12:06:41,454 - DEBUG - File not found: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/favicon.ico
+2025-06-22 12:06:41,460 - DEBUG - Directory contents: - Data: {
+  "directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core",
+  "files": [
+    ".gitignore",
+    ".spyproject",
+    "server_debug.log",
+    ".git",
+    "README.md",
+    "server.py",
+    "frontend",
+    "lms-core-ai"
+  ]
+}
+2025-06-22 12:06:41,461 - DEBUG - Translating path - Data: {
+  "original_path": "/favicon.ico",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:06:41,461 - DEBUG - Normalized path: /favicon.ico
+2025-06-22 12:06:41,462 - DEBUG - Using default path translation - Data: {
+  "translated_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/favicon.ico",
+  "path_exists": false,
+  "is_file": false
+}
+2025-06-22 12:06:41,463 - ERROR - 127.0.0.1 - code 404, message File not found
+2025-06-22 12:06:41,464 - INFO - 127.0.0.1 - "GET /favicon.ico HTTP/1.1" 404 -
+2025-06-22 12:06:43,619 - DEBUG - Received GET request - Data: {
+  "path": "/lms-core-ai/dataset/processed/",
+  "headers": {
+    "Host": "localhost:8000",
+    "Connection": "keep-alive",
+    "sec-ch-ua": "\"Chromium\";v=\"137\", \"Not/A)Brand\";v=\"24\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Linux\"",
+    "Upgrade-Insecure-Requests": "1",
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "Sec-Fetch-Site": "same-origin",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-User": "?1",
+    "Sec-Fetch-Dest": "document",
+    "Referer": "http://localhost:8000/lms-core-ai/dataset/",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Accept-Language": "en-US,en;q=0.9"
+  },
+  "client_address": [
+    "127.0.0.1",
+    42566
+  ],
+  "command": "GET"
+}
+2025-06-22 12:06:43,621 - DEBUG - Current working directory: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core
+2025-06-22 12:06:43,622 - DEBUG - Translating path - Data: {
+  "original_path": "/lms-core-ai/dataset/processed/",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:06:43,623 - DEBUG - Normalized path: /lms-core-ai/dataset/processed
+2025-06-22 12:06:43,623 - DEBUG - Handling lms-core-ai path - Data: {
+  "root_dir": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core",
+  "constructed_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/processed",
+  "path_exists": true,
+  "is_file": false
+}
+2025-06-22 12:06:43,624 - DEBUG - Translated path: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/processed
+2025-06-22 12:06:43,625 - DEBUG - File not found: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/processed
+2025-06-22 12:06:43,626 - DEBUG - Directory contents: - Data: {
+  "directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset",
+  "files": [
+    "ml_model_responses.json",
+    "raw",
+    "learning_paths.json",
+    "processed"
+  ]
+}
+2025-06-22 12:06:43,628 - DEBUG - Translating path - Data: {
+  "original_path": "/lms-core-ai/dataset/processed/",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:06:43,628 - DEBUG - Normalized path: /lms-core-ai/dataset/processed
+2025-06-22 12:06:43,630 - DEBUG - Handling lms-core-ai path - Data: {
+  "root_dir": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core",
+  "constructed_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/processed",
+  "path_exists": true,
+  "is_file": false
+}
+2025-06-22 12:06:43,630 - INFO - 127.0.0.1 - "GET /lms-core-ai/dataset/processed/ HTTP/1.1" 200 -
+2025-06-22 12:06:44,700 - DEBUG - Received GET request - Data: {
+  "path": "/lms-core-ai/dataset/processed/weighted_scores.xlsx",
+  "headers": {
+    "Host": "localhost:8000",
+    "Connection": "keep-alive",
+    "sec-ch-ua": "\"Chromium\";v=\"137\", \"Not/A)Brand\";v=\"24\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Linux\"",
+    "Upgrade-Insecure-Requests": "1",
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "Sec-Fetch-Site": "same-origin",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-User": "?1",
+    "Sec-Fetch-Dest": "document",
+    "Referer": "http://localhost:8000/lms-core-ai/dataset/processed/",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Accept-Language": "en-US,en;q=0.9"
+  },
+  "client_address": [
+    "127.0.0.1",
+    42578
+  ],
+  "command": "GET"
+}
+2025-06-22 12:06:44,702 - DEBUG - Current working directory: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core
+2025-06-22 12:06:44,704 - DEBUG - Translating path - Data: {
+  "original_path": "/lms-core-ai/dataset/processed/weighted_scores.xlsx",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:06:44,704 - DEBUG - Normalized path: /lms-core-ai/dataset/processed/weighted_scores.xlsx
+2025-06-22 12:06:44,705 - DEBUG - Handling lms-core-ai path - Data: {
+  "root_dir": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core",
+  "constructed_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/processed/weighted_scores.xlsx",
+  "path_exists": true,
+  "is_file": true
+}
+2025-06-22 12:06:44,706 - DEBUG - Translated path: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/processed/weighted_scores.xlsx
+2025-06-22 12:06:44,708 - DEBUG - File exists: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/processed/weighted_scores.xlsx
+2025-06-22 12:06:44,709 - DEBUG - File size: 12511 bytes
+2025-06-22 12:06:44,710 - DEBUG - Translating path - Data: {
+  "original_path": "/lms-core-ai/dataset/processed/weighted_scores.xlsx",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:06:44,711 - DEBUG - Normalized path: /lms-core-ai/dataset/processed/weighted_scores.xlsx
+2025-06-22 12:06:44,713 - DEBUG - Handling lms-core-ai path - Data: {
+  "root_dir": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core",
+  "constructed_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/processed/weighted_scores.xlsx",
+  "path_exists": true,
+  "is_file": true
+}
+2025-06-22 12:06:44,715 - INFO - 127.0.0.1 - "GET /lms-core-ai/dataset/processed/weighted_scores.xlsx HTTP/1.1" 200 -
+2025-06-22 12:06:51,226 - DEBUG - Received GET request - Data: {
+  "path": "/lms-core-ai/dataset/raw/",
+  "headers": {
+    "Host": "localhost:8000",
+    "Connection": "keep-alive",
+    "sec-ch-ua": "\"Chromium\";v=\"137\", \"Not/A)Brand\";v=\"24\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Linux\"",
+    "Upgrade-Insecure-Requests": "1",
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "Sec-Fetch-Site": "same-origin",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-User": "?1",
+    "Sec-Fetch-Dest": "document",
+    "Referer": "http://localhost:8000/lms-core-ai/dataset/",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Accept-Language": "en-US,en;q=0.9"
+  },
+  "client_address": [
+    "127.0.0.1",
+    42590
+  ],
+  "command": "GET"
+}
+2025-06-22 12:06:51,227 - DEBUG - Current working directory: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core
+2025-06-22 12:06:51,228 - DEBUG - Translating path - Data: {
+  "original_path": "/lms-core-ai/dataset/raw/",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:06:51,230 - DEBUG - Normalized path: /lms-core-ai/dataset/raw
+2025-06-22 12:06:51,232 - DEBUG - Handling lms-core-ai path - Data: {
+  "root_dir": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core",
+  "constructed_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/raw",
+  "path_exists": true,
+  "is_file": false
+}
+2025-06-22 12:06:51,232 - DEBUG - Translated path: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/raw
+2025-06-22 12:06:51,233 - DEBUG - File not found: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/raw
+2025-06-22 12:06:51,234 - DEBUG - Directory contents: - Data: {
+  "directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset",
+  "files": [
+    "ml_model_responses.json",
+    "raw",
+    "learning_paths.json",
+    "processed"
+  ]
+}
+2025-06-22 12:06:51,239 - DEBUG - Translating path - Data: {
+  "original_path": "/lms-core-ai/dataset/raw/",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:06:51,240 - DEBUG - Normalized path: /lms-core-ai/dataset/raw
+2025-06-22 12:06:51,241 - DEBUG - Handling lms-core-ai path - Data: {
+  "root_dir": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core",
+  "constructed_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/raw",
+  "path_exists": true,
+  "is_file": false
+}
+2025-06-22 12:06:51,243 - INFO - 127.0.0.1 - "GET /lms-core-ai/dataset/raw/ HTTP/1.1" 200 -
+2025-06-22 12:06:52,186 - DEBUG - Received GET request - Data: {
+  "path": "/lms-core-ai/dataset/raw/Stundent_Response_Sheet.xlsx",
+  "headers": {
+    "Host": "localhost:8000",
+    "Connection": "keep-alive",
+    "sec-ch-ua": "\"Chromium\";v=\"137\", \"Not/A)Brand\";v=\"24\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Linux\"",
+    "Upgrade-Insecure-Requests": "1",
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "Sec-Fetch-Site": "same-origin",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-User": "?1",
+    "Sec-Fetch-Dest": "document",
+    "Referer": "http://localhost:8000/lms-core-ai/dataset/raw/",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Accept-Language": "en-US,en;q=0.9"
+  },
+  "client_address": [
+    "127.0.0.1",
+    41640
+  ],
+  "command": "GET"
+}
+2025-06-22 12:06:52,187 - DEBUG - Current working directory: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core
+2025-06-22 12:06:52,189 - DEBUG - Translating path - Data: {
+  "original_path": "/lms-core-ai/dataset/raw/Stundent_Response_Sheet.xlsx",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:06:52,190 - DEBUG - Normalized path: /lms-core-ai/dataset/raw/Stundent_Response_Sheet.xlsx
+2025-06-22 12:06:52,191 - DEBUG - Handling lms-core-ai path - Data: {
+  "root_dir": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core",
+  "constructed_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/raw/Stundent_Response_Sheet.xlsx",
+  "path_exists": true,
+  "is_file": true
+}
+2025-06-22 12:06:52,192 - DEBUG - Translated path: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/raw/Stundent_Response_Sheet.xlsx
+2025-06-22 12:06:52,192 - DEBUG - File exists: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/raw/Stundent_Response_Sheet.xlsx
+2025-06-22 12:06:52,193 - DEBUG - File size: 58481 bytes
+2025-06-22 12:06:52,193 - DEBUG - Translating path - Data: {
+  "original_path": "/lms-core-ai/dataset/raw/Stundent_Response_Sheet.xlsx",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:06:52,195 - DEBUG - Normalized path: /lms-core-ai/dataset/raw/Stundent_Response_Sheet.xlsx
+2025-06-22 12:06:52,196 - DEBUG - Handling lms-core-ai path - Data: {
+  "root_dir": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core",
+  "constructed_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/raw/Stundent_Response_Sheet.xlsx",
+  "path_exists": true,
+  "is_file": true
+}
+2025-06-22 12:06:52,199 - INFO - 127.0.0.1 - "GET /lms-core-ai/dataset/raw/Stundent_Response_Sheet.xlsx HTTP/1.1" 200 -
+2025-06-22 12:07:02,296 - DEBUG - Received GET request - Data: {
+  "path": "/",
+  "headers": {
+    "Host": "localhost:8000",
+    "Connection": "keep-alive",
+    "sec-ch-ua": "\"Chromium\";v=\"137\", \"Not/A)Brand\";v=\"24\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Linux\"",
+    "Upgrade-Insecure-Requests": "1",
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "Sec-Fetch-Site": "none",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-User": "?1",
+    "Sec-Fetch-Dest": "document",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Accept-Language": "en-US,en;q=0.9"
+  },
+  "client_address": [
+    "127.0.0.1",
+    41650
+  ],
+  "command": "GET"
+}
+2025-06-22 12:07:02,298 - DEBUG - Current working directory: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core
+2025-06-22 12:07:02,300 - DEBUG - Translating path - Data: {
+  "original_path": "/",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:07:02,300 - DEBUG - Normalized path: /
+2025-06-22 12:07:02,302 - DEBUG - Using default path translation - Data: {
+  "translated_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/",
+  "path_exists": true,
+  "is_file": false
+}
+2025-06-22 12:07:02,303 - DEBUG - Translated path: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/
+2025-06-22 12:07:02,305 - DEBUG - File not found: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/
+2025-06-22 12:07:02,307 - DEBUG - Directory contents: - Data: {
+  "directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core",
+  "files": [
+    ".gitignore",
+    ".spyproject",
+    "server_debug.log",
+    ".git",
+    "README.md",
+    "server.py",
+    "frontend",
+    "lms-core-ai"
+  ]
+}
+2025-06-22 12:07:02,309 - DEBUG - Translating path - Data: {
+  "original_path": "/",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:07:02,309 - DEBUG - Normalized path: /
+2025-06-22 12:07:02,311 - DEBUG - Using default path translation - Data: {
+  "translated_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/",
+  "path_exists": true,
+  "is_file": false
+}
+2025-06-22 12:07:02,313 - INFO - 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2025-06-22 12:07:07,387 - DEBUG - Received GET request - Data: {
+  "path": "/frontend/",
+  "headers": {
+    "Host": "localhost:8000",
+    "Connection": "keep-alive",
+    "sec-ch-ua": "\"Chromium\";v=\"137\", \"Not/A)Brand\";v=\"24\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Linux\"",
+    "Upgrade-Insecure-Requests": "1",
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "Sec-Fetch-Site": "same-origin",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-User": "?1",
+    "Sec-Fetch-Dest": "document",
+    "Referer": "http://localhost:8000/",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Accept-Language": "en-US,en;q=0.9"
+  },
+  "client_address": [
+    "127.0.0.1",
+    54062
+  ],
+  "command": "GET"
+}
+2025-06-22 12:07:07,388 - DEBUG - Current working directory: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core
+2025-06-22 12:07:07,389 - DEBUG - Translating path - Data: {
+  "original_path": "/frontend/",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:07:07,390 - DEBUG - Normalized path: /frontend
+2025-06-22 12:07:07,392 - DEBUG - Using default path translation - Data: {
+  "translated_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend",
+  "path_exists": true,
+  "is_file": false
+}
+2025-06-22 12:07:07,393 - DEBUG - Translated path: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend
+2025-06-22 12:07:07,394 - DEBUG - File not found: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend
+2025-06-22 12:07:07,394 - DEBUG - Directory contents: - Data: {
+  "directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core",
+  "files": [
+    ".gitignore",
+    ".spyproject",
+    "server_debug.log",
+    ".git",
+    "README.md",
+    "server.py",
+    "frontend",
+    "lms-core-ai"
+  ]
+}
+2025-06-22 12:07:07,395 - DEBUG - Translating path - Data: {
+  "original_path": "/frontend/",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:07:07,396 - DEBUG - Normalized path: /frontend
+2025-06-22 12:07:07,397 - DEBUG - Using default path translation - Data: {
+  "translated_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend",
+  "path_exists": true,
+  "is_file": false
+}
+2025-06-22 12:07:07,399 - INFO - 127.0.0.1 - "GET /frontend/ HTTP/1.1" 200 -
+2025-06-22 12:07:08,693 - DEBUG - Received GET request - Data: {
+  "path": "/frontend/learning_management_debug.html",
+  "headers": {
+    "Host": "localhost:8000",
+    "Connection": "keep-alive",
+    "sec-ch-ua": "\"Chromium\";v=\"137\", \"Not/A)Brand\";v=\"24\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Linux\"",
+    "Upgrade-Insecure-Requests": "1",
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "Sec-Fetch-Site": "same-origin",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-User": "?1",
+    "Sec-Fetch-Dest": "document",
+    "Referer": "http://localhost:8000/frontend/",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Accept-Language": "en-US,en;q=0.9"
+  },
+  "client_address": [
+    "127.0.0.1",
+    57740
+  ],
+  "command": "GET"
+}
+2025-06-22 12:07:08,694 - DEBUG - Current working directory: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core
+2025-06-22 12:07:08,695 - DEBUG - Translating path - Data: {
+  "original_path": "/frontend/learning_management_debug.html",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:07:08,697 - DEBUG - Normalized path: /frontend/learning_management_debug.html
+2025-06-22 12:07:08,697 - DEBUG - Using default path translation - Data: {
+  "translated_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend/learning_management_debug.html",
+  "path_exists": true,
+  "is_file": true
+}
+2025-06-22 12:07:08,699 - DEBUG - Translated path: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend/learning_management_debug.html
+2025-06-22 12:07:08,701 - DEBUG - File exists: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend/learning_management_debug.html
+2025-06-22 12:07:08,702 - DEBUG - File size: 53294 bytes
+2025-06-22 12:07:08,703 - DEBUG - Translating path - Data: {
+  "original_path": "/frontend/learning_management_debug.html",
+  "current_directory": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core"
+}
+2025-06-22 12:07:08,704 - DEBUG - Normalized path: /frontend/learning_management_debug.html
+2025-06-22 12:07:08,705 - DEBUG - Using default path translation - Data: {
+  "translated_path": "/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend/learning_management_debug.html",
+  "path_exists": true,
+  "is_file": true
+}
+2025-06-22 12:07:08,706 - INFO - 127.0.0.1 - "GET /frontend/learning_management_debug.html HTTP/1.1" 200 -
+2025-06-22 12:07:41,661 - INFO - Starting server with configuration:
+2025-06-22 12:07:41,662 - INFO - Root directory: /home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core
+2025-06-22 12:07:41,663 - INFO - Port: 8000
+2025-06-22 12:07:41,664 - INFO - Checking important file paths:
+2025-06-22 12:07:41,665 - INFO -   ml_model_responses: ✓ (/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/ml_model_responses.json)
+2025-06-22 12:07:41,666 - INFO -     Size: 2576 bytes
+2025-06-22 12:07:41,666 - INFO -     Last modified: 2025-06-22 01:39:09.032065
+2025-06-22 12:07:41,667 - INFO -   learning_paths: ✓ (/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/lms-core-ai/dataset/learning_paths.json)
+2025-06-22 12:07:41,668 - INFO -     Size: 2158 bytes
+2025-06-22 12:07:41,668 - INFO -     Last modified: 2025-06-22 01:39:09.032065
+2025-06-22 12:07:41,669 - INFO -   html_file: ✓ (/home/lokesh/ML_PROJECT/Shiksha-Sutram-LMS-AI-Core/frontend/learning_management_debug.html)
+2025-06-22 12:07:41,670 - INFO -     Size: 53294 bytes
+2025-06-22 12:07:41,671 - INFO -     Last modified: 2025-06-22 01:39:09.028065
+2025-06-22 12:07:41,673 - ERROR - Server error: [Errno 98] Address already in use
