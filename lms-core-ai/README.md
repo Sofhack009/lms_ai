@@ -189,4 +189,5 @@ Target: **80%+ coverage** across ML and API layers.
 
 For questions or collaboration, reach out to the core AI team via Slack or Jira.
 
-> *“Shiksha Sutram empowers every learner through intelligent guidance.”*
+> *“Shiksha Sutram empowers every learner through intelligent guidaan
+print("hello world")

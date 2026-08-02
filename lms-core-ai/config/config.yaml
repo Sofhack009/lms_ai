@@ -14,9 +14,9 @@ model:
   checkpoint_path: "model_checkpoint.keras"
 
 data:
-  train_path: "dataset/processed/weighted_scores.xlsx"
+  train_path: "dataset/processed/train_dataset.xlsx"
   test_path: "dataset/processed/test_dataset.xlsx"
-  valid_path: "dataset/processed/weighted_scores.xlsx"
+  valid_path: "dataset/processed/train_dataset.xlsx"
   label_column: "Student_Profile"
   labels: ["A", "B", "C", "D"]
   batch_size: 16
